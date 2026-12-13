@@ -184,5 +184,17 @@ futuro é declarado como tal, nunca com hash inventado.
   idêntica para o Pages e aviso de marca sem vínculo com terceiros.
 - Nenhum `CNAME`; nenhum aplicativo Android ou desktop publicado. Testes da
   árvore: 28 executados, 0 falhas, 0 erros.
-- Envio ao remoto e build do GitHub Pages são conferidos no relatório de
-  entrega.
+- Commit assinado da dupla: `b3fb3aac9a7e15074726103ea37592d07295c788`.
+  `git push origin master` concluído com exit 0: `4bd370c..b3fb3aa`.
+- No momento do envio, `origin/master` =
+  `b3fb3aac9a7e15074726103ea37592d07295c788`, igual ao `HEAD` local
+  (divergência `0 0`), com árvore limpa.
+- Testes reexecutados na árvore publicada: 28 executados, 0 falhas, 0 erros,
+  0 ignorados.
+- GitHub Pages: build do commit `b3fb3aa` = `built`; a página servida ficou
+  idêntica ao `docs/index.html` do `HEAD` (`sha256 00eb712b…`), e os vetores
+  `vagalume.svg`, `dupla-vagalume-farol.svg` e `mascote-farol.svg` responderam
+  200 com `sha256` igual ao local.
+- Este próprio registro é o commit seguinte, só de documentação, e também é
+  enviado; não altera código, página ou testes. O HEAD final é conferido no
+  relatório de entrega.
