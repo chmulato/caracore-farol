@@ -141,3 +141,24 @@ futuro é declarado como tal, nunca com hash inventado.
 - Este próprio registro é o commit seguinte, só de documentação, e também é
   enviado; não altera código, página ou testes. O HEAD final é conferido no
   relatório de entrega.
+
+## 2026-12-13 — Limites de plataforma documentados e publicados (`92807e8`)
+
+- Ajustes de documentação da auditoria de factibilidade aplicados em
+  `README.md`, `README_nerd.md` e `docs/index.html`: núcleo portável separado
+  dos módulos só de desktop, limites do Android (permissões, serviço em
+  primeiro plano, Doze, reconexão e tela apagada), SMS e correio (custo,
+  política do Play, Anatel 11/2026 e marcador não autenticado), varredura
+  Wi-Fi sem modo monitor e com throttling, e base SQLite WAL em disco local.
+- `git push origin master` concluído com exit 0: `bb27ce7..92807e8`.
+- No momento do envio, `origin/master` =
+  `92807e8e9b90bf46b8b136903e5007fe6cfedf5e`, igual ao `HEAD` local
+  (divergência `0 0`), com árvore limpa.
+- Testes da árvore medida: 28 executados, 0 falhas, 0 erros (só documentação,
+  nenhum arquivo de código tocado).
+- GitHub Pages: build do commit `92807e8` = `built`; a página servida ficou
+  idêntica ao `docs/index.html` do `HEAD` (`sha256 6d31bd8b…`) e passou a
+  exibir as notas novas.
+- Este próprio registro é o commit seguinte, só de documentação, e também é
+  enviado; não altera código, página ou testes. O HEAD final é conferido no
+  relatório de entrega.
