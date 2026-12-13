@@ -9,6 +9,11 @@ com o aparelho) e **Gaspar** (painel de desktop) — em uma única engenharia
 local-first: o celular que a pessoa já tem conversa com o computador que ela já
 tem, sem nuvem obrigatória, sem conta e sem modem externo.
 
+O trio se resolve assim: **Eco** faz a varredura de rádio local; **Gasparzinho**
+leva o SMS nativo do aparelho à ponte Bluetooth; **Gaspar** recebe no desktop,
+opera o rastreador SMTP/IMAP fora de banda, persiste em SQLite WAL e desenha o
+HUD do Farol.
+
 > **Estado desta base (2026-12-13):** o repositório entrega o núcleo testado —
 > modelo do mascote/HUD, contratos da ponte Bluetooth SPP, do correio de
 > rastreio e da base SQLite WAL. Ainda **não há aplicativo para instalar**: os
@@ -21,20 +26,23 @@ A jornada usa o **smartphone Android padrão** do usuário e o **computador
 (Windows 10/11 ou Linux)** que ele já possui:
 
 - o celular é pareado ao computador pelo perfil serial Bluetooth clássico
-  (**RFCOMM / SPP**), o mesmo usado por teclados e impressoras Bluetooth;
+  (**RFCOMM / SPP**), o mesmo usado por teclados e impressoras Bluetooth:
+  basta ligar o Bluetooth e parear, uma vez;
 - o SMS nativo do aparelho e a varredura de rádio local alimentam a ponte;
+- a varredura Wi-Fi olha o rádio do próprio celular; não exige roteador, rede
+  configurada ou internet;
 - o desktop mantém o canal pareado, o rastreio de e-mail e a base local.
 
-Não há modem, dongle, gateway ou assinatura adicional no caminho crítico. Se o
-Bluetooth do computador falhar, o rastreio por e-mail (SMTP/IMAP fora de banda)
-continua como segunda via.
+Não há placa adicional, dongle USB, modem, gateway ou assinatura no caminho
+crítico. Se o Bluetooth do computador falhar, o rastreio por e-mail (SMTP/IMAP
+fora de banda) continua como segunda via.
 
 ## Camadas do sistema
 
 | Camada | Responsabilidade |
 | --- | --- |
 | **Android** (smartphone padrão) | varredura de rádio local, SMS nativo e ponte Bluetooth RFCOMM/SPP |
-| **Desktop Windows/Linux** | canal Bluetooth pareado, rastreador SMTP/IMAP fora de banda, persistência SQLite WAL e HUD/protetor de tela com feixe giratório Azul, Amarelo e Vermelho |
+| **Desktop Windows/Linux** | recebe via Bluetooth pareado, opera o rastreador SMTP/IMAP fora de banda, persiste em SQLite WAL e exibe a camada visual/HUD com feixe giratório Azul, Amarelo e Vermelho |
 
 O núcleo Java deste repositório é a parte comum às duas camadas: ele não abre
 janela, não envia SMS e não disca sozinho. Os aplicativos das pontas consomem os
@@ -111,13 +119,24 @@ rastreio e a base SQLite WAL real em diretório temporário.
 O CaraCore Farol é um **utilitário gratuito e aberto** em
 <https://download.caracore.com.br>. Ele demonstra, em código público, a
 engenharia **local-first** da Cara Core Informática — o mesmo cuidado que
-sustenta o portfólio comercial: **PDV**, **Ink Agenda**, **Hub** e **CSO**.
+sustenta o portfólio comercial: **CaraCore PDV**, **Ink Agenda**,
+**CaraCore Hub** e **CaraCore CSO**.
 
 O projeto não substitui os produtos comerciais nem esconde a arquitetura atrás
 de uma vitrine: quem quiser conferir como o dado fica no aparelho lê o código e
 roda os testes.
 
-## Horizonte até 2028
+## Card de Produto 2028
+
+| Campo | Definição |
+| --- | --- |
+| Produto | **CaraCore Farol** |
+| Público | quem já tem smartphone Android e computador Windows 10/11 ou Linux |
+| Licença | `GPL-3.0-or-later` |
+| Horizonte | 2028 |
+| Promessa | SMS e presença local pela ponte Bluetooth pareada, sem hardware extra |
+| Fora de escopo | nuvem obrigatória, conta, modem/dongle e roteador Wi-Fi dedicado |
+| Vitrine | <https://download.caracore.com.br> |
 
 - **2026** — núcleo, contratos e testes (esta base).
 - **2027** — aplicativos Android e desktop, com a ponte SPP e o rastreio por
