@@ -82,3 +82,17 @@ futuro é declarado como tal, nunca com hash inventado.
 - Este próprio registro é o commit seguinte, só de documentação, e também é
   enviado; não altera código, página ou testes. O HEAD final e o estado do
   GitHub Pages são conferidos no relatório de entrega.
+
+## 2026-12-13 — CTA com links e rastreio da master
+
+- `README.md` passa a linkar os quatro produtos comerciais — CaraCore PDV,
+  Ink Agenda, CaraCore Hub e CaraCore CSO — para o portfólio
+  (`https://www.caracore.com.br`), com a mesma descrição curta usada em
+  `docs/index.html`. O CTA deixa de ser apenas nominal.
+- A branch local `master` passa a rastrear `origin/master`
+  (`git branch --set-upstream-to=origin/master master`): `git status` mostra à
+  frente/atrás e `git pull`/`git push` funcionam sem argumentos. É configuração
+  do clone; o remoto não muda por isso.
+- Testes da árvore: 28 executados, 0 falhas, 0 erros.
+- Esta entrada acompanha o commit que fecha a rodada; o hash, o push e o estado
+  final são conferidos no relatório de entrega.
