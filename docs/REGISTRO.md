@@ -377,3 +377,20 @@ futuro é declarado como tal, nunca com hash inventado.
   aponta para `chmulato.github.io`, ajuste que fica para pedido próprio.
 - Suíte: `./gradlew test` = `BUILD SUCCESSFUL` (29 casos, 0 falhas, 0 erros).
 - Commit assinado e push: registrados na entrada seguinte.
+
+## 2026-12-13 — Plano de desenvolvimento até 2028
+
+- `docs/PLANO_DESENVOLVIMENTO.md` criado (155 linhas, UTF-8 sem BOM, cabeçalho
+  `GPL-3.0-or-later` e alinhamento DCO), com visão e princípios, linha de base
+  medida em `a14a90b`, desenho MVC leve das telas do Farol e do Vagalume, fases
+  e marcos até 2028, riscos e portões de qualidade.
+  `sha256 293a910f…`.
+- Linha de base registrada no plano: Gradle multi-projeto em Java 21
+  (`:desktop` e `:android`), 29 testes verdes, `RastreadorCorreio` sobre
+  `CanalDeCorreio` com transporte SMTP/IMAP previsto e não implementado,
+  `:android` como `java-library` aguardando o Android Gradle Plugin e site em
+  `farol.caracore.com.br` via `docs/CNAME`.
+- `README_nerd.md` passa a apontar para o plano na abertura e na seção 10.
+- `README.md` e `docs/index.html` seguem intactos, com 0 termos técnicos.
+- Suíte: 29 casos, 0 falhas, 0 erros e `BUILD SUCCESSFUL`.
+- Commit assinado e push: registrados na entrada seguinte.

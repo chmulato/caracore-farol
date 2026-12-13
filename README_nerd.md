@@ -2,7 +2,9 @@
 
 Documento técnico da oficina aberta até 2028. Para a visão para leigos, volte ao
 [README.md](README.md). O histórico datado fica em
-[docs/REGISTRO.md](docs/REGISTRO.md).
+[docs/REGISTRO.md](docs/REGISTRO.md) e o plano de desenvolvimento, com fases,
+telas-alvo e critérios de pronto, fica em
+[docs/PLANO_DESENVOLVIMENTO.md](docs/PLANO_DESENVOLVIMENTO.md).
 
 ## 1. Escopo e estado
 
@@ -379,6 +381,8 @@ precisa respeitar:
   [CONTRIBUTING.md](CONTRIBUTING.md).
 - Todo arquivo de código leva o cabeçalho SPDX e o copyright exigidos.
 - Decisões e entregas datadas ficam em [docs/REGISTRO.md](docs/REGISTRO.md).
+- O plano de desenvolvimento, com os marcos até 2028, está em
+  [docs/PLANO_DESENVOLVIMENTO.md](docs/PLANO_DESENVOLVIMENTO.md).
 - Roadmap: 2026 (base e testes), 2027 (aplicativos Vagalume e Farol em aparelho
   real) e 2028 (consolidação e homologação pública). Datas são alvo de trabalho,
   não promessa de release.
