@@ -111,9 +111,8 @@ endereços públicos estão em **[README_nerd.md](README_nerd.md)**. O históric
 datado da oficina fica em **[docs/REGISTRO.md](docs/REGISTRO.md)**.
 
 A página pública do projeto está em
-**[chmulato.github.io/caracore-farol](https://chmulato.github.io/caracore-farol/)**,
-publicada diretamente a partir deste repositório. Ainda não há domínio próprio;
-esse endereço é o oficial enquanto o domínio do Farol não existir.
+**[farol.caracore.com.br](https://farol.caracore.com.br/)**, publicada a partir
+deste repositório. O endereço antigo `chmulato.github.io` redireciona para ele.
 
 ## Vitrine e portfólio
 

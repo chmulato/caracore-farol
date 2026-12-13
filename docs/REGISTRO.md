@@ -382,7 +382,7 @@ futuro é declarado como tal, nunca com hash inventado.
 
 - `docs/PLANO_DESENVOLVIMENTO.md` criado (155 linhas, UTF-8 sem BOM, cabeçalho
   `GPL-3.0-or-later` e alinhamento DCO), com visão e princípios, linha de base
-  medida em `a14a90b`, desenho MVC leve das telas do Farol e do Vagalume, fases
+  medida em `431c95f`, desenho MVC leve das telas do Farol e do Vagalume, fases
   e marcos até 2028, riscos e portões de qualidade.
   `sha256 293a910f…`.
 - Linha de base registrada no plano: Gradle multi-projeto em Java 21
@@ -393,4 +393,21 @@ futuro é declarado como tal, nunca com hash inventado.
 - `README_nerd.md` passa a apontar para o plano na abertura e na seção 10.
 - `README.md` e `docs/index.html` seguem intactos, com 0 termos técnicos.
 - Suíte: 29 casos, 0 falhas, 0 erros e `BUILD SUCCESSFUL`.
+- Commit assinado e push: registrados na entrada seguinte.
+
+## 2026-12-13 — Assinaturas reescritas, domínio no rodapé e envio forçado
+
+- A reescrita local corrigiu a assinatura dos commits criados a partir do
+  `CNAME`: `6001ddf → 5ac7970`, `a14a90b → 431c95f` e `f3b872a → 9c922d0`. As
+  árvores são idênticas par a par (`d74ab5b4…`, `7ca601d4…`, `9f8f7ae5…`), e os
+  24 commits até `9c922d0` carregam `Signed-off-by:`.
+- `README.md` passa a apontar `farol.caracore.com.br` como endereço oficial, com
+  nota de que `chmulato.github.io` redireciona. O `canonical` e o rodapé de
+  `docs/index.html` seguem o mesmo domínio; a camada leiga permanece sem jargão.
+- O plano teve a linha de base atualizada para `431c95f`, com novo
+  `sha256 330eb96f…`; a entrada de criação preserva o hash da versão original.
+- Sincronização com `origin/master` por `git push --force-with-lease`, porque o
+  remoto ainda estava na cadeia antiga (`f3b872a`), sem alterar árvores.
+- Suíte: `./gradlew test --rerun-tasks --no-build-cache` = 29 casos, 0 falhas e
+  0 erros; `./gradlew build` = `BUILD SUCCESSFUL`.
 - Commit assinado e push: registrados na entrada seguinte.

@@ -27,7 +27,7 @@ Toda contribuição entra por `git commit -s`, com a assinatura DCO
 - **Critério de pronto único:** testes verdes, sem regressão, DCO assinado e
   registro datado em `docs/REGISTRO.md`. Nenhuma fase fecha por aparência.
 
-## 2. Linha de base (2026-12-13, `a14a90b`)
+## 2. Linha de base (2026-12-13, `431c95f`)
 
 | Item | Estado medido |
 | --- | --- |
