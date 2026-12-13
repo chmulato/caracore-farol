@@ -96,3 +96,22 @@ futuro é declarado como tal, nunca com hash inventado.
 - Testes da árvore: 28 executados, 0 falhas, 0 erros.
 - Esta entrada acompanha o commit que fecha a rodada; o hash, o push e o estado
   final são conferidos no relatório de entrega.
+
+## 2026-12-13 — Envio do CTA com links comprovado (`7b2596f`)
+
+- `git push origin master` concluído com exit 0: `56b106d..7b2596f`.
+- No momento do envio, `origin/master` =
+  `7b2596fbcdd18d11fd0b6f33711c2baf54ed53a5`, igual ao `HEAD` local
+  (divergência `0 0`), com árvore limpa e a master local rastreando
+  `origin/master`.
+- Conteúdo enviado: só documentação (`README.md` e `docs/REGISTRO.md`), sem
+  alteração de código, página ou testes. Testes da árvore medida: 28
+  executados, 0 falhas, 0 erros.
+- GitHub Pages: build do commit `7b2596f` = `built`; o `/REGISTRO.md` servido
+  passou a exibir a entrada anterior.
+- O endereço `raw.githubusercontent.com` serviu a cópia antiga do README por
+  alguns minutos (cache do CDN); a API do GitHub, no mesmo instante, já
+  devolvia o texto novo. O raw refrescou sozinho logo depois.
+- Este próprio registro é o commit seguinte, só de documentação, e também é
+  enviado; não altera código, página ou testes. O HEAD final é conferido no
+  relatório de entrega.
