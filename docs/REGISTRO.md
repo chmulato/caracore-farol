@@ -70,3 +70,15 @@ futuro é declarado como tal, nunca com hash inventado.
 - Testes da árvore: 28 executados, 0 falhas, 0 erros.
 - Envio ao remoto autorizado nesta rodada; a prova com o hash real é
   registrada na entrada seguinte, depois do push.
+
+## 2026-12-13 — Página pública comprovada (`1722b61`)
+
+- `git push origin master` concluído com exit 0: `9e1184e..1722b61`.
+- No momento do envio, `origin/master` =
+  `1722b61ca86d97f6e0f5d7f87219b6c84c52e5f0`, igual ao `HEAD` local.
+- GitHub Pages segue publicando de `master`, pasta `/docs`, com HTTPS forçado e
+  sem `CNAME`; endereço oficial: <https://chmulato.github.io/caracore-farol/>.
+- Testes da árvore: 28 executados, 0 falhas, 0 erros. Árvore limpa.
+- Este próprio registro é o commit seguinte, só de documentação, e também é
+  enviado; não altera código, página ou testes. O HEAD final e o estado do
+  GitHub Pages são conferidos no relatório de entrega.
