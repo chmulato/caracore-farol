@@ -1,0 +1,71 @@
+# ============================================================================
+# CARACORE FAROL - .GITIGNORE
+# Stack: Java/Maven, Android/Gradle, Python, Node e SQLite.
+# O que e gerado se recria sozinho; o que e segredo nao tem segunda copia.
+# ============================================================================
+
+# --- Segredos e chaves: nunca versionar -------------------------------------
+secrets/
+credentials/
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+keystore.properties
+local.properties
+
+# --- Java / Maven ------------------------------------------------------------
+target/
+*.class
+hs_err_pid*.log
+replay_pid*.log
+
+# --- Android / Gradle --------------------------------------------------------
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+.idea/
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Node --------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# --- SQLite: bases locais e jornal WAL ---------------------------------------
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# --- Artefatos locais de build ----------------------------------------------
+out/
+dist/*.apk
+dist/*.exe
+dist/*.zip
+
+# --- Temporarios e sistema ---------------------------------------------------
+*.tmp
+*.bak
+*.swp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
