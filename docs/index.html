@@ -304,7 +304,8 @@
           </div>
         </li>
       </ol>
-      <p class="nota">Se o Bluetooth do computador falhar, o rastreio por e-mail (SMTP/IMAP) funciona como segunda via.</p>
+      <p class="nota">Na primeira vez, o Android pede permissões de Bluetooth, de aparelhos por perto e de notificações. Para o enlace continuar com a tela apagada, o aplicativo precisa de notificação fixa e de ficar fora da economia de bateria; a conexão pode cair ao se afastar e volta sozinha quando o sinal retorna.</p>
+      <p class="nota">O SMS é o do próprio celular: depende de permissão do Android e o envio pode ter custo pela operadora — não há disparo em massa. Se o Bluetooth falhar, o rastreio por e-mail (SMTP/IMAP) é a segunda via, mas exige configurar uma conta, pode atrasar e o conteúdo sai do aparelho.</p>
     </section>
 
     <section class="bloco">
@@ -332,7 +333,7 @@
       <h2>Três ideias, um farol</h2>
       <p>O Farol une frentes que nasceram separadas na Cara Core Informática:</p>
       <ul>
-        <li><strong>Eco</strong><span>Percebe o movimento e os aparelhos por perto.</span></li>
+        <li><strong>Eco</strong><span>Lê as redes e os sinais por perto pelo próprio celular — não é radar.</span></li>
         <li><strong>Gasparzinho</strong><span>Conversa com o celular, inclusive com o SMS do chip.</span></li>
         <li><strong>Gaspar</strong><span>Mostra a situação no computador e guarda o histórico local.</span></li>
       </ul>
@@ -342,6 +343,7 @@
       <h2>O que existe hoje</h2>
       <p>Esta é a <strong>base técnica</strong> do projeto: o modelo do mascote e do HUD, os contratos da ponte Bluetooth, do correio de rastreio e da base local já estão abertos e cobertos por testes automáticos.</p>
       <p><strong>Ainda não há aplicativo para instalar.</strong> Quando houver uma versão pronta, ela será publicada na vitrine. Nada aqui promete download que ainda não existe.</p>
+      <p class="nota">O histórico fica num arquivo local do computador. Mantenha-o em disco local: pasta sincronizada (OneDrive, Dropbox) quebra o modo WAL do SQLite.</p>
       <p class="links">
         <a href="https://github.com/chmulato/caracore-farol/blob/master/README_nerd.md">Especificação técnica</a>
         <a href="https://github.com/chmulato/caracore-farol/blob/master/docs/REGISTRO.md">Registro da oficina</a>

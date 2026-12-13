@@ -30,7 +30,8 @@ O **CaraCore Farol** unifica três frentes da Cara Core Informática:
   impressoras Bluetooth.
 - Sem placa adicional, dongle USB, modem ou roteador Wi-Fi dedicado.
 - A varredura Wi-Fi usa o rádio do próprio celular; não exige associação a uma
-  rede, internet ou roteador configurado.
+  rede, internet ou roteador configurado. O que essa varredura entrega, e o que
+  ela não entrega, está na seção 9.3.
 - O rastreio **SMTP/IMAP fora de banda** é a segunda via: roda fora do caminho
   crítico da ponte e não depende do Bluetooth para existir.
 
@@ -61,8 +62,12 @@ O **CaraCore Farol** unifica três frentes da Cara Core Informática:
 | **Android** | varredura de rádio local, SMS nativo e ponte RFCOMM/SPP |
 | **Desktop** | recebe o stream pareado, opera o correio assíncrono fora de banda, persiste em SQLite WAL e desenha a camada visual/HUD |
 
-O núcleo Java deste repositório é comum às duas pontas: ele não abre janela, não
-envia SMS e não disca. Os aplicativos consomem os contratos abaixo.
+Os pacotes `ponte`, `correio` e `comum` são portáveis entre desktop e Android:
+não abrem janela, não enviam SMS e não discam. Os pacotes `hud` e `persistencia`
+são, hoje, **só de desktop**: o HUD usa Java2D (`java.awt`) e a base usa JDBC
+(`sqlite-jdbc`), que não existem no Android. No Android, o HUD pede renderer
+próprio (Canvas/Compose) e a persistência pede Room/SQLite; os contratos de
+quadro, de correio e de CRC continuam os mesmos.
 
 ## 4. Contratos implementados
 
@@ -94,7 +99,10 @@ FAROL/1/TIPO/ID/QUANDO_MS/CRC32
 
 - O prefixo reconhecido é `FAROL/1/`.
 - O CRC32 cobre `FAROL/1/TIPO/ID/QUANDO_MS`.
-- Mensagem de terceiro é ignorada na coleta.
+- Mensagem de terceiro é ignorada na coleta por não casar com o marcador. O
+  marcador, porém, não é autenticado: quem tiver acesso à caixa postal e
+  conhecer o formato pode forjar um evento. A confiança do correio é a da conta
+  de e-mail; um HMAC por instalação é evolução prevista, ainda não implementada.
 - O transporte fica atrás da interface `CanalDeCorreio` (`enviar` e `receber`),
   de modo que SMTP e IMAP sejam trocáveis sem mudar o protocolo.
 
@@ -126,6 +134,9 @@ CREATE INDEX idx_eventos_quando ON eventos (quando_ms DESC, id DESC);
 - Leitura ordenada por instante e, em empate, pelo registro mais novo.
 - A base de produção mora no aparelho/computador do usuário. Este repositório
   nunca versiona base real, `-wal` ou `-shm`.
+- O arquivo deve ficar em disco local. Pasta sincronizada (OneDrive, Dropbox) ou
+  compartilhamento de rede quebra as garantias do WAL, porque `-wal` e `-shm`
+  dependem de memória compartilhada e de bloqueio de arquivo confiáveis.
 
 ## 5. HUD e protetor de tela
 
@@ -216,6 +227,64 @@ Uso em HTML:
   apenas quando o usuário configura esse canal.
 - O projeto está em base inicial: não há binário, instalador ou homologação de
   aparelho físico nesta etapa.
+
+### 9.1 Limites do Android
+
+O aplicativo Android ainda não existe; estes são os limites que o desenho
+precisa respeitar:
+
+- **Permissões em tempo de execução:** `BLUETOOTH_SCAN` e `BLUETOOTH_CONNECT`
+  (Android 12+), `NEARBY_WIFI_DEVICES` e `POST_NOTIFICATIONS` (Android 13+).
+  Ler SMS exige `READ_SMS`/`RECEIVE_SMS`; enviar exige `SEND_SMS`.
+- **Segundo plano:** Android 14+ exige serviço em primeiro plano com tipo
+  `connectedDevice` e a permissão `FOREGROUND_SERVICE_CONNECTED_DEVICE`, além
+  de uma das permissões de Bluetooth. Sem isso, o enlace cai com a tela apagada.
+- **Doze e economia de bateria:** o sistema e as camadas de fabricante podem
+  suspender o processo. O guia de primeira execução precisa pedir dispensa de
+  otimização de bateria e ensinar como reverter.
+- **Reconexão:** o enlace pode cair ao sair do alcance, ao trocar de rede ou
+  após suspensão. O cliente deve reconectar com espera crescente (backoff) e
+  tratar soquete obsoleto; não se promete "pareou e está pronto" sem esse
+  mecanismo.
+- **Tela apagada:** há relatos de enlace bloqueado com a tela desligada mesmo
+  com serviço em primeiro plano; o teste em aparelho real precisa cobrir isso.
+- **Fabricantes:** gerenciadores de bateria agressivos exigem whitelist manual;
+  a matriz de homologação deve listar os modelos testados.
+
+### 9.2 SMS e correio
+
+- **SMS:** o Farol lê o chip do usuário e não envia disparo em massa. Enviar SMS
+  tem custo por mensagem, depende do plano e da operadora, e chips pessoais
+  podem ser limitados por antispam. Desde 11/2026 a Anatel endureceu a
+  rastreabilidade e o bloqueio de SMS; o desenho mantém o Bluetooth como via
+  principal e o SMS apenas como fonte de eventos.
+- **Google Play:** as permissões de SMS são restritas a aplicativos que sejam o
+  handler padrão de SMS ou se enquadrem em isenções. A distribuição prevista é
+  por download direto (APK), o que evita essa regra, mas exige guia de
+  instalação e de atualização.
+- **Correio:** SMTP/IMAP exigem conta configurada, com senha de app ou OAuth2
+  conforme o provedor, e podem sofrer filtro antispam, atraso e bloqueio. O
+  conteúdo sai do aparelho quando o canal é ativado. O marcador `FAROL/1` não é
+  autenticado (ver 4.2).
+
+### 9.3 Wi-Fi
+
+- O Android entrega a lista de redes visíveis, não captura de quadros: não há
+  modo monitor nem visão de aparelhos que não se anunciam.
+- Varreduras são limitadas: cerca de quatro por 2 minutos em primeiro plano e
+  uma a cada 30 minutos em segundo plano. O desenho deve varrer por intervalo,
+  não continuamente.
+- MACs de redes e de aparelhos são aleatórios; "movimento" só pode ser inferido
+  por variação de sinal ou por sensores do próprio celular. O Eco lê o que o
+  Android permite — não é radar.
+
+### 9.4 Disco local para a base
+
+- O SQLite em WAL exige sistema de arquivos local. Em pasta sincronizada
+  (OneDrive, Dropbox) ou compartilhamento de rede, `-wal` e `-shm` não têm as
+  garantias de memória compartilhada e de bloqueio; a base pode corromper.
+- O instalador e o guia devem recusar ou avisar quando o caminho escolhido for
+  sincronizado.
 
 ## 10. Contribuição e registro
 

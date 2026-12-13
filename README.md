@@ -14,7 +14,7 @@
 O **CaraCore Farol** reúne três ideias que nasceram separadas na Cara Core
 Informática:
 
-- **Eco** — percebe o movimento e os aparelhos por perto.
+- **Eco** — lê as redes e os sinais próximos pelo próprio celular.
 - **Gasparzinho** — conversa com o celular, inclusive com o SMS do chip.
 - **Gaspar** — mostra a situação no computador e guarda o histórico.
 
@@ -30,10 +30,21 @@ de cor para avisar, sem palavras, como está a conexão com o celular.
 3. Deixe o celular por perto. Ele faz a leitura do ambiente e envia os avisos;
    o computador recebe, guarda e mostra o feixe.
 
+Na primeira vez, o Android pede permissões de Bluetooth, de aparelhos por perto
+e de notificações. Para o enlace continuar com a tela apagada, o aplicativo
+precisa de uma notificação fixa e de ficar fora da economia de bateria; mesmo
+assim, a conexão pode cair quando o celular se afasta ou muda de rede, e volta
+sozinha quando o sinal retorna.
+
 Não é preciso comprar placa, dongle, modem ou roteador Wi-Fi dedicado. Também
-não há conta nem assinatura. O SMS usado é o do próprio celular. Se o Bluetooth
-do computador falhar, o rastreio por e-mail (SMTP/IMAP) funciona como segunda
-via.
+não há conta nem assinatura. O SMS usado é o do próprio celular: ler e enviar
+depende de permissão do Android, e o envio pode ter custo pela operadora — o
+Farol não faz disparo em massa. Se o Bluetooth do computador falhar, o rastreio
+por e-mail (SMTP/IMAP) funciona como segunda via, mas exige configurar uma
+conta (com senha de app ou OAuth2), pode atrasar e o conteúdo sai do aparelho.
+
+A leitura do ambiente é a que o Android permite: lista de redes e sinais
+próximos — não é radar e não enxerga aparelhos que não se anunciam.
 
 Funciona com **Windows 10/11** e **Linux**.
 
@@ -54,6 +65,10 @@ repositório e cobertos por testes automáticos.
 **Ainda não há aplicativo para instalar.** Quando houver uma versão pronta, ela
 será publicada na vitrine [download.caracore.com.br](https://download.caracore.com.br).
 Nada aqui promete download que ainda não existe.
+
+O histórico fica num arquivo SQLite local do computador. Mantenha esse arquivo
+em disco local, não em pasta sincronizada (OneDrive, Dropbox), porque o modo WAL
+do SQLite espera disco local.
 
 ## Uma oficina aberta até 2028
 
