@@ -251,5 +251,18 @@ futuro é declarado como tal, nunca com hash inventado.
 - `README_nerd.md` documenta o arranjo `desktop/` + `android/`, o modelo P2P
   local-first e a honestidade do transporte SMTP/IMAP (previsto, não
   implementado); `README.md` e `docs/index.html` seguem sem jargão.
-- Este registro integra o commit do rearranjo; o HEAD final e o build do GitHub
-  Pages são conferidos no relatório de entrega.
+- Commit assinado do rearranjo:
+  `2f69f001187989b406f2048244de0b191f7505ae`. `git push origin master`
+  concluído com exit 0: `b1dc675..2f69f00`.
+- No momento do envio, `origin/master` =
+  `2f69f001187989b406f2048244de0b191f7505ae`, igual ao `HEAD` local
+  (divergência `0 0`), com árvore limpa.
+- Testes reexecutados com `mvn clean test` na raiz: 28 executados, 0 falhas,
+  0 erros, 0 ignorados e `BUILD SUCCESS`; 23/23 fontes Java com SPDX.
+- GitHub Pages: build do commit `2f69f00` = `built`; a página servida ficou
+  idêntica ao `docs/index.html` do `HEAD` (`sha256 afc96d35…`), o
+  `/REGISTRO.md` servido ficou idêntico ao local (`sha256 59ab6e56…`) e os três
+  vetores responderam 200 com `sha256` igual ao local.
+- Este próprio registro é o commit seguinte, só de documentação, e também é
+  enviado; não altera código, página ou testes. O HEAD final é conferido no
+  relatório de entrega.
