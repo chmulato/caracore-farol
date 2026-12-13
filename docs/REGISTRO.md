@@ -336,3 +336,24 @@ futuro é declarado como tal, nunca com hash inventado.
   Vagalume), 0 falhas, 0 erros e 0 ignorados. 25/25 fontes Java com SPDX;
   `LICENSE` íntegra (`sha256 3972dc97…`); sem `CNAME`; UTF-8 sem BOM.
 - Commit assinado e push: registrados na entrada seguinte.
+
+## 2026-12-13 — Verificação sem alterações (`fe03174`)
+
+- Passada de verificação sobre o build Gradle publicado em `fe03174`:
+  `git status --short` vazio e `HEAD` = `origin/master` =
+  `fe031742fe95f270f46d78fa3ce48d9a8f118bf6` (divergência `0 0`); nada a
+  commitar.
+- Testes forçados com `./gradlew test --no-build-cache --rerun-tasks`: 29
+  executados (28 do Farol e 1 do Vagalume), 0 falhas, 0 erros, 0 ignorados e
+  `BUILD SUCCESSFUL`.
+- GitHub Pages: build do commit `fe03174` = `built`
+  (`2026-12-13T22:40:30Z`), com `source: master:/docs`, HTTPS forçado e sem
+  `CNAME`; `docs/index.html` (`sha256 afc96d35…`) e `/REGISTRO.md`
+  (`sha256 ba44723f…`) servidos idênticos aos locais, e os três vetores
+  responderam 200 com `sha256` igual ao local.
+- Integridade reconferida: 25/25 fontes Java com SPDX, `LICENSE` com
+  `sha256 3972dc97…`, 0 `CNAME`, 0 termos técnicos em `README.md` e
+  `docs/index.html`, e 0 etiquetas no `HEAD`.
+- Este próprio registro é o commit seguinte, só de documentação, e também é
+  enviado; não altera código, página ou testes. O HEAD final é conferido no
+  relatório de entrega.
