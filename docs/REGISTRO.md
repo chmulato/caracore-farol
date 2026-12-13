@@ -198,3 +198,41 @@ futuro é declarado como tal, nunca com hash inventado.
 - Este próprio registro é o commit seguinte, só de documentação, e também é
   enviado; não altera código, página ou testes. O HEAD final é conferido no
   relatório de entrega.
+
+## 2026-12-13 — Limpeza leiga publicada (`cc62646`)
+
+- `README.md` e `docs/index.html` ficaram livres de siglas e jargão técnico
+  (RFCOMM/SPP, SMTP/IMAP, SQLite, WAL, Kotlin, Gradle, HUD, DCO, CNAME,
+  `master`/`docs` e local-first); os termos continuam no `README_nerd.md`, que
+  segue acessível pelo link “Especificação técnica”.
+- Commit assinado da limpeza:
+  `cc62646ee942ac1698d49b272a42498f240a7591`, filho de `4b22ba9`, com
+  `Signed-off-by` (14/14 commits assinados).
+- Estado medido: `origin/master` =
+  `cc62646ee942ac1698d49b272a42498f240a7591`, igual ao `HEAD` local
+  (divergência `0 0`), com árvore limpa.
+- Testes da árvore medida: 28 executados, 0 falhas, 0 erros, 0 pulados.
+- GitHub Pages: build do commit `cc62646` = `built`; a página servida ficou
+  idêntica ao `docs/index.html` do `HEAD` (`sha256 afc96d35…`) e sem os termos
+  técnicos no texto visível.
+- Esta entrada e a consolidação P2P seguinte são publicadas no commit de
+  documentação desta rodada; o HEAD final é conferido no relatório de entrega.
+
+## 2026-12-13 — Consolidação do foco ponto a ponto (P2P)
+
+- `README_nerd.md` passa a nomear explicitamente o modelo **ponto a ponto
+  (peer-to-peer / P2P) local-first**: par direto **Vagalume** (Android) ↔
+  **Farol** (desktop) por Bluetooth clássico RFCOMM/SPP, sem servidor central
+  proprietário nem hardware extra.
+- O correio fora de banda fica descrito como apoio opcional para atravessar
+  redes e NATs quando o alcance direto do Bluetooth não basta, sempre pela
+  conta de e-mail do próprio usuário.
+- Honestidade do código: o núcleo implementa o marcador, o protocolo e o
+  `RastreadorCorreio` sobre a interface `CanalDeCorreio`; o transporte
+  **SMTP/IMAP é previsto atrás da interface e ainda não está implementado**.
+- `README.md` e `docs/index.html` permanecem sem jargão técnico (P2P,
+  peer-to-peer, RFCOMM, SPP, SMTP, IMAP, SQLite, WAL, NAT, Kotlin, Gradle, HUD,
+  local-first, DCO, CNAME): 0 ocorrências.
+- Validação da árvore: UTF-8 sem BOM, LICENSE `GPL-3.0-or-later`, SPDX 23/23,
+  sem `CNAME` e 28 testes com 0 falhas. Commit assinado e Pages conferidos no
+  relatório de entrega.

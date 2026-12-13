@@ -7,12 +7,14 @@ Documento técnico da oficina aberta até 2028. Para a visão para leigos, volte
 ## 1. Escopo e estado
 
 O **CaraCore Farol** é uma dupla: uma perna móvel no Android e uma perna fixa no
-desktop.
+desktop, ligadas em modelo **ponto a ponto (peer-to-peer / P2P) local-first**:
+o par Vagalume ↔ Farol é direto, sem servidor central da Cara Core. O único
+apoio externo é opcional e usa a conta de e-mail do próprio usuário.
 
 | Lado | Nome | Papel | Base técnica | Estado |
 | --- | --- | --- | --- | --- |
 | **Android** | **Vagalume** | perna móvel; reúne **Eco + Gasparzinho** | Kotlin/Android padrão, SMS nativo, varredura BLE/Wi-Fi e socket/ponte serial Bluetooth **RFCOMM / SPP** | aplicativo ainda não publicado |
-| **Desktop** | **Farol** | perna fixa; reúne **Gaspar + HUD** | receptor Bluetooth **RFCOMM / SPP**, rastreador assíncrono **SMTP/IMAP** fora de banda, persistência **SQLite WAL** e HUD/protetor de tela | núcleo Java 21 implementado; aplicativo desktop não publicado |
+| **Desktop** | **Farol** | perna fixa; reúne **Gaspar + HUD** | receptor Bluetooth **RFCOMM / SPP**, rastreador assíncrono de correio fora de banda (transporte **SMTP/IMAP previsto**), persistência **SQLite WAL** e HUD/protetor de tela | núcleo Java 21 implementado; aplicativo desktop não publicado |
 
 As frentes originais continuam rastreáveis:
 
@@ -32,6 +34,10 @@ As frentes originais continuam rastreáveis:
 
 ## 2. Zero hardware extra
 
+- **Ponto a ponto (peer-to-peer / P2P) local-first:** o par direto é o
+  Vagalume (Android) ↔ Farol (desktop), pelo Bluetooth clássico RFCOMM / SPP.
+  Não há servidor central proprietário; o correio do próprio usuário é apoio
+  opcional para atravessar redes e NATs.
 - **Zero hardware externo:** nenhum acessório do projeto é necessário; o
   Vagalume usa os rádios do celular e o Farol usa o Bluetooth do computador.
 - **Vagalume (Android):** smartphone padrão, com SMS nativo pelo chip,
@@ -45,8 +51,11 @@ As frentes originais continuam rastreáveis:
 - A varredura **BLE/Wi-Fi** usa o rádio do próprio celular; não exige
   associação a uma rede, internet ou roteador configurado. O que essa varredura
   entrega, e o que ela não entrega, está na seção 9.3.
-- O rastreio **SMTP/IMAP fora de banda** é a segunda via do Farol: roda fora do
-  caminho crítico da ponte e não depende do Bluetooth para existir.
+- O rastreio por **correio fora de banda** (transporte SMTP/IMAP previsto) é a
+  segunda via do Farol: roda fora do caminho crítico da ponte, não depende do
+  Bluetooth para existir e serve para atravessar redes/NATs quando o enlace
+  direto não alcança — sempre pela conta de e-mail do próprio usuário, nunca por
+  servidor da Cara Core.
 
 ## 3. Arquitetura
 
@@ -65,7 +74,7 @@ As frentes originais continuam rastreáveis:
 | Farol (Desktop)                      |
 | Windows 10/11 ou Linux               |
 | - receptor RFCOMM/SPP                |
-| - rastreador SMTP/IMAP fora de banda |
+| - rastreador de correio fora de banda |
 | - persistencia SQLite WAL            |
 | - HUD e protetor de tela             |
 |   Azul/Amarelo/Vermelho              |
@@ -75,7 +84,7 @@ As frentes originais continuam rastreáveis:
 | Lado | Tecnologia prevista | Responsabilidade |
 | --- | --- | --- |
 | **Android — Vagalume** | Kotlin/Android padrão; SMS nativo; varredura BLE/Wi-Fi; socket/ponte serial Bluetooth RFCOMM/SPP | ler o que o Android permite, conversar com o SMS do chip e enviar eventos pela ponte pareada |
-| **Desktop — Farol** | núcleo Java 21; receptor RFCOMM/SPP; SMTP/IMAP fora de banda; SQLite WAL; HUD Java2D | receber o stream pareado, operar o correio assíncrono, persistir e desenhar a camada visual |
+| **Desktop — Farol** | núcleo Java 21; receptor RFCOMM/SPP; correio fora de banda (SMTP/IMAP previsto); SQLite WAL; HUD Java2D | receber o stream pareado, operar o correio assíncrono, persistir e desenhar a camada visual |
 
 Os pacotes `ponte`, `correio` e `comum` são portáveis entre desktop e Android:
 não abrem janela, não enviam SMS e não discam. Os pacotes `hud` e `persistencia`
@@ -107,7 +116,13 @@ Quadro com CRC divergente, cabeçalho desconhecido, tipo inválido ou campo
 faltando é recusado. O CRC32 protege contra corrupção de linha; **não é
 autenticação** — a confiança vem do pareamento Bluetooth.
 
-### 4.2 Correio de rastreio (SMTP/IMAP)
+### 4.2 Correio de rastreio (SMTP/IMAP previsto)
+
+O correio é a via **ponto a ponto (peer-to-peer / P2P) local-first** de apoio:
+a conversa continua entre o **Vagalume** e o **Farol**, sem servidor central
+proprietário. Quando o alcance direto do Bluetooth clássico (RFCOMM / SPP) não
+basta, o e-mail da conta do próprio usuário atravessa redes e NATs como segunda
+via.
 
 O assunto carrega o marcador; o corpo leva o texto:
 
@@ -121,8 +136,10 @@ FAROL/1/TIPO/ID/QUANDO_MS/CRC32
   marcador, porém, não é autenticado: quem tiver acesso à caixa postal e
   conhecer o formato pode forjar um evento. A confiança do correio é a da conta
   de e-mail; um HMAC por instalação é evolução prevista, ainda não implementada.
-- O transporte fica atrás da interface `CanalDeCorreio` (`enviar` e `receber`),
-  de modo que SMTP e IMAP sejam trocáveis sem mudar o protocolo.
+- O núcleo atual implementa o marcador, o protocolo e o `RastreadorCorreio`
+  sobre a interface `CanalDeCorreio` (`enviar` e `receber`). O transporte
+  **SMTP/IMAP é previsto atrás dessa interface e ainda não está implementado**;
+  não há cliente de rede de e-mail nesta base.
 
 ### 4.3 Persistência SQLite WAL
 
@@ -183,9 +200,13 @@ mvn test
 | --- | --- |
 | `br.com.caracore.farol.hud` | estados, cores, feixe, protetor de tela e pintor Java2D |
 | `br.com.caracore.farol.ponte` | envelope, tipos e codificador SPP |
-| `br.com.caracore.farol.correio` | marcador, canal e rastreador SMTP/IMAP |
+| `br.com.caracore.farol.correio` | marcador, protocolo e rastreador; transporte SMTP/IMAP previsto atrás de `CanalDeCorreio`, ainda não implementado |
 | `br.com.caracore.farol.persistencia` | evento e base SQLite WAL |
 | `br.com.caracore.farol.comum` | CRC32 hexadecimal |
+
+O `RastreadorCorreio` já implementa o marcador, o protocolo e a sincronização
+sobre `CanalDeCorreio`; o transporte **SMTP/IMAP é apenas previsto** e ainda não
+existe cliente de rede de e-mail no código.
 
 A suíte cobre 28 casos: HUD e renderização, ida e volta do quadro SPP com UTF-8,
 recusa de quadro adulterado, envio e coleta de correio e SQLite WAL real em
@@ -298,7 +319,8 @@ precisa respeitar:
   handler padrão de SMS ou se enquadrem em isenções. A distribuição prevista é
   por download direto (APK), o que evita essa regra, mas exige guia de
   instalação e de atualização.
-- **Correio:** SMTP/IMAP exigem conta configurada, com senha de app ou OAuth2
+- **Correio:** o transporte SMTP/IMAP, quando implementado, exigirá conta
+  configurada, com senha de app ou OAuth2
   conforme o provedor, e podem sofrer filtro antispam, atraso e bloqueio. O
   conteúdo sai do aparelho quando o canal é ativado. O marcador `FAROL/1` não é
   autenticado (ver 4.2).
