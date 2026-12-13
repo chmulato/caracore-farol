@@ -52,9 +52,11 @@ Não remova nem altere esse cabeçalho.
 
 - Não envie segredos, chaves, dados de clientes ou bases reais.
 - Não inclua material de terceiros sem licença compatível.
-- A marca, o mascote, a arte e os textos da Cara Core Informática não são
-  licenciados pela GPL e não têm vínculo com personagens, empresas ou marcas de
-  terceiros; veja a seção de licença no [README](README.md).
+- A marca, o nome e a identidade visual da Cara Core Informática permanecem
+  reservados e não têm vínculo com personagens, empresas ou marcas de
+  terceiros. O código e o vetor do mascote em `assets/` seguem a
+  `GPL-3.0-or-later`; a marca não é licenciada por ela. Veja a seção de licença
+  no [README](README.md).
 
 Ao contribuir, você concorda que a contribuição é distribuída sob
 `SPDX-License-Identifier: GPL-3.0-or-later`.

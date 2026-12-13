@@ -1,0 +1,43 @@
+# Registro da oficina — CaraCore Farol
+
+Histórico datado das decisões e entregas do projeto aberto até 2028. Cada
+entrada aponta para o commit quando ele já existe; o que depende de um commit
+futuro é declarado como tal, nunca com hash inventado.
+
+## 2026-12-13 — Abertura inicial (`e7c40a3`)
+
+- Repositório local criado na branch `master`, com `origin` apontando para
+  `https://github.com/chmulato/caracore-farol.git` (público).
+- `LICENSE` com o texto integral da GNU GPL v3 (35.149 bytes, idêntico ao
+  oficial).
+- `CONTRIBUTING.md` com DCO obrigatório (`git commit -s`) a partir de
+  2026-12-13.
+- `.gitignore` para Java/Maven, Android/Gradle, Python, Node e SQLite/WAL.
+- Núcleo Java 21: HUD do mascote, ponte SPP, correio de rastreio e SQLite WAL,
+  com 28 testes verdes.
+
+## 2026-12-13 — Alinhamento ao Card de Produto 2028 (`6ca3665`)
+
+- Zero hardware extra explicitado: Bluetooth pareado, sem placa, dongle, modem
+  ou roteador Wi-Fi dedicado.
+- Trio Eco + Gasparzinho + Gaspar com papéis explícitos.
+- CTA com os nomes comerciais: CaraCore PDV, Ink Agenda, CaraCore Hub e
+  CaraCore CSO.
+- Aviso de marca própria no `CONTRIBUTING.md`.
+
+## 2026-12-13 — Abertura da oficina: README leigo, guia técnico e mascote
+
+- `README.md` reescrito para leigos, com explicação sem jargão, três cores,
+  estado honesto da base, CTA e ponte para o guia técnico.
+- `README_nerd.md` criado com arquitetura, contratos SPP, correio SMTP/IMAP,
+  esquema SQLite WAL, HUD, endereços públicos e limites.
+- `assets/mascote-farol.svg` criado como vetor próprio, com cabeçalho SPDX,
+  copyright, licença GPL-3.0-or-later e aviso de marca sem vínculo com
+  personagens de terceiros.
+- Endereços padronizados sem DNS dedicado: GitHub, raw, jsDelivr e a vitrine
+  `download.caracore.com.br`.
+- `CONTRIBUTING.md` ajustado para separar o que é licenciado pela GPL (código e
+  vetor) do que permanece reservado (marca, nome e identidade visual).
+- Testes da árvore: 28 executados, 0 falhas, 0 erros.
+- Envio ao remoto autorizado nesta rodada. A prova com o hash real é registrada
+  na entrada seguinte, depois do push.
