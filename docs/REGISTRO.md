@@ -41,3 +41,15 @@ futuro é declarado como tal, nunca com hash inventado.
 - Testes da árvore: 28 executados, 0 falhas, 0 erros.
 - Envio ao remoto autorizado nesta rodada. A prova com o hash real é registrada
   na entrada seguinte, depois do push.
+
+## 2026-12-13 — Envio ao remoto comprovado (`0327331`)
+
+- `git push origin master` concluído com exit 0: branch `master` criada no
+  remoto público.
+- Prova no momento do envio: `origin/master` =
+  `032733165a9d3e2c73acfd4ce108142a8b9f853b`, igual ao `HEAD` local.
+- Árvore limpa e 28 testes verdes (0 falhas, 0 erros) na árvore medida.
+- Os endereços GitHub, raw e jsDelivr passam a resolver a partir deste envio.
+- Este próprio registro é o commit seguinte, só de documentação, também
+  enviado; não altera código nem testes. O HEAD final é conferido no relatório
+  de entrega.
