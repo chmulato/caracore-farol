@@ -266,3 +266,21 @@ futuro é declarado como tal, nunca com hash inventado.
 - Este próprio registro é o commit seguinte, só de documentação, e também é
   enviado; não altera código, página ou testes. O HEAD final é conferido no
   relatório de entrega.
+
+## 2026-12-13 — Fechamento do registro do rearranjo (`6aa5eb5`)
+
+- Commit assinado do registro:
+  `6aa5eb544678028471c94285f94195b8c4a19dd5`. `git push origin master`
+  concluído com exit 0: `2f69f00..6aa5eb5`.
+- No momento do envio, `origin/master` =
+  `6aa5eb544678028471c94285f94195b8c4a19dd5`, igual ao `HEAD` local
+  (divergência `0 0`), com árvore limpa.
+- Testes da árvore: 28 executados, 0 falhas, 0 erros, 0 ignorados e
+  `BUILD SUCCESS`; o commit do registro não toca código.
+- GitHub Pages: build do commit `6aa5eb5` = `built`; a página servida ficou
+  idêntica ao `docs/index.html` (`sha256 afc96d35…`), o `/REGISTRO.md` servido
+  ficou idêntico ao local (`sha256 4afcc80e…`) e os três vetores responderam
+  200 com `sha256` igual ao local.
+- Este próprio registro é o commit seguinte, só de documentação, e também é
+  enviado; não altera código, página ou testes. O HEAD final é conferido no
+  relatório de entrega.
