@@ -115,3 +115,29 @@ futuro é declarado como tal, nunca com hash inventado.
 - Este próprio registro é o commit seguinte, só de documentação, e também é
   enviado; não altera código, página ou testes. O HEAD final é conferido no
   relatório de entrega.
+
+## 2026-12-13 — Reauditoria final após as ressalvas (`87c6eec`)
+
+- Reauditoria READ-ONLY da bancada e da vitrine em `87c6eec`, já com as duas
+  ressalvas anteriores corrigidas e publicadas; tudo remedido do zero.
+- Repositório: `HEAD` = `origin/master` = `87c6eec` (divergência `0 0`),
+  árvore limpa e master local rastreando `origin/master`; 0 etiquetas e
+  nenhum `CNAME` local ou remoto.
+- Licença e DCO: `LICENSE` com `sha256 3972dc97…`, idêntico ao texto oficial
+  GPLv3; 8/8 commits com `Signed-off-by`; cabeçalho SPDX em 23/23 fontes
+  `.java`, no `pom.xml` e nos vetores.
+- Testes da árvore medida: 28 executados, 0 falhas, 0 erros, 0 pulados
+  (`BUILD SUCCESS`, 3,283 s).
+- README: mascote exibido, horizonte 2028, pareamento RFCOMM/SPP, Windows
+  10/11 e Linux, estado honesto e os quatro produtos linkados no portfólio;
+  todos os destinos respondem 200. Constantes do guia técnico batem com o
+  código.
+- GitHub Pages: build de `87c6eec` = `built`, `source: master:/docs`, HTTPS
+  forçado e sem `CNAME`; `index.html` e vetor do mascote servidos idênticos
+  aos do `HEAD`.
+- Veredito: **PRONTO PARA 2028**, sem ressalva aberta. Permanecem como
+  escolhas declaradas: nenhuma etiqueta de versão, nenhum domínio próprio e
+  nenhum binário publicado.
+- Este próprio registro é o commit seguinte, só de documentação, e também é
+  enviado; não altera código, página ou testes. O HEAD final é conferido no
+  relatório de entrega.
