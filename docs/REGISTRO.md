@@ -284,3 +284,24 @@ futuro é declarado como tal, nunca com hash inventado.
 - Este próprio registro é o commit seguinte, só de documentação, e também é
   enviado; não altera código, página ou testes. O HEAD final é conferido no
   relatório de entrega.
+
+## 2026-12-13 — Fechamento do registro anterior (`d0b4ac1`)
+
+- Commit assinado que publicou a entrada do `6aa5eb5`:
+  `d0b4ac1dcd1e4d73737a4b9660c1a86c855fc459`, com
+  `docs(registro): registra o HEAD 6aa5eb5, o Pages e os testes`.
+  `git push origin master` concluído com exit 0: `6aa5eb5..d0b4ac1`.
+- No momento do envio, `origin/master` =
+  `d0b4ac1dcd1e4d73737a4b9660c1a86c855fc459`, igual ao `HEAD` local
+  (divergência `0 0`), com árvore limpa.
+- Testes da árvore: 28 executados, 0 falhas, 0 erros, 0 ignorados e
+  `BUILD SUCCESS`; o commit do registro não toca código.
+- GitHub Pages: build do commit `d0b4ac1` = `built`
+  (`2026-12-13T21:10:15Z`), com `source: master:/docs`, HTTPS forçado e sem
+  `CNAME`; a página servida ficou idêntica ao `docs/index.html`
+  (`sha256 afc96d35…`), o `/REGISTRO.md` servido ficou idêntico ao local
+  (`sha256 61b04f87…`), já com a entrada do `6aa5eb5`, e os três vetores
+  responderam 200 com `sha256` igual ao local.
+- Este próprio registro é o commit seguinte, só de documentação, e também é
+  enviado; não altera código, página ou testes. O HEAD final é conferido no
+  relatório de entrega.
