@@ -30,8 +30,7 @@ mostrar, sem palavras, como está a conversa.
 Para os dois se falarem, basta o **Bluetooth** que já vem nos aparelhos. Você
 liga o Bluetooth no celular e no computador e pareia os dois uma única vez. É
 como apresentar um amigo ao outro: depois eles se reconhecem e conversam pelo
-mesmo tipo de caminho serial usado por teclados e impressoras Bluetooth
-(**RFCOMM / SPP**).
+mesmo tipo de pareamento usado por teclados e impressoras Bluetooth.
 
 Não é preciso comprar placa, dongle, modem ou roteador Wi-Fi dedicado. O
 computador precisa ter Bluetooth — algo que já vem em muitos modelos. Também não
@@ -46,8 +45,8 @@ há conta nem assinatura obrigatória.
    envia os avisos; o Farol recebe, guarda e mostra o feixe.
 
 Se o Bluetooth do computador falhar, o Farol ainda pode receber notícias por
-e-mail (**SMTP/IMAP**), como um carteiro de reserva. Isso é opcional, exige uma
-conta configurada, pode atrasar e faz o conteúdo sair do aparelho.
+e-mail, como um carteiro de reserva. Isso é opcional, exige uma conta
+configurada, pode atrasar e faz o conteúdo sair do aparelho.
 
 ## As três cores
 
@@ -61,11 +60,11 @@ conta configurada, pode atrasar e faz o conteúdo sair do aparelho.
 
 | Onde mora | Nome | O que faz |
 | --- | --- | --- |
-| Celular **Android** | **Vagalume** | A perna móvel. Reúne as ideias **Eco** e **Gasparzinho**: lê os sinais que o Android permite, conversa com o SMS do chip e envia os recadinhos pela ponte Bluetooth. |
-| Computador **Windows 10/11** ou **Linux** | **Farol** | A perna fixa. Reúne o núcleo **Gaspar** e o HUD: recebe a conversa, guarda na base local, opera o correio de reserva e gira o feixe Azul, Amarelo ou Vermelho. |
+| Celular **Android** | **Vagalume** | A perna móvel. Lê os sinais que o Android permite, conversa com o SMS do chip e envia os recadinhos pela ponte Bluetooth. |
+| Computador **Windows 10/11** ou **Linux** | **Farol** | A perna fixa. Recebe a conversa, guarda na caderneta local, usa o correio de reserva e gira o feixe Azul, Amarelo ou Vermelho. |
 
-Quando o aplicativo Android existir, ele será feito em **Kotlin/Android
-padrão**, sem hardware externo. O aplicativo desktop também usará o Bluetooth e
+Quando o aplicativo Android existir, ele usará apenas os recursos do próprio
+celular, sem hardware externo. O aplicativo desktop também usará o Bluetooth e
 a tela do próprio computador.
 
 ## O que a dupla ainda precisa combinar
@@ -80,8 +79,8 @@ radar e não enxerga aparelhos que não se anunciam.
 
 ## O que existe hoje
 
-Esta é a **base técnica** do projeto: o modelo do mascote e do HUD, os contratos
-da ponte Bluetooth, do correio de rastreio e da base local já estão no
+Esta é a **base técnica** do projeto: o desenho da dupla e do feixe, os formatos
+da conversa Bluetooth, do correio de reserva e da caderneta local já estão no
 repositório e cobertos por testes automáticos.
 
 **Ainda não há aplicativo para instalar** — nem o Vagalume Android, nem o Farol
@@ -89,17 +88,17 @@ desktop. Quando houver uma versão pronta, ela será publicada na vitrine
 [download.caracore.com.br](https://download.caracore.com.br). Nada aqui promete
 download que ainda não existe.
 
-O histórico do Farol fica num arquivo SQLite local do computador. Mantenha esse
-arquivo em disco local, não em pasta sincronizada (OneDrive, Dropbox), porque o
-modo WAL do SQLite espera disco local.
+O histórico do Farol fica num arquivo local do computador. Mantenha esse arquivo
+em disco local, não em pasta sincronizada (OneDrive, Dropbox), porque a
+sincronização pode corromper o arquivo.
 
 ## Uma oficina aberta até 2028
 
 O Farol é uma oficina pública: o código, as decisões e os testes ficam à vista,
-sob a licença **GPL-3.0-or-later**, com contribuições assinadas (DCO). O
+sob a licença **GPL-3.0-or-later**, com contribuições assinadas. O
 horizonte de trabalho é **2028**:
 
-- **2026** — base, contratos e testes.
+- **2026** — base, formatos e testes.
 - **2027** — aplicativos Android e desktop rodando em aparelho real.
 - **2028** — consolidação e homologação pública.
 
@@ -107,21 +106,20 @@ As datas são alvo de trabalho, não promessa de lançamento.
 
 ## Quer o detalhe técnico?
 
-A arquitetura dos dois lados, os formatos de mensagem, o esquema SQLite e os
+A arquitetura dos dois lados, os formatos de mensagem, a caderneta local e os
 endereços públicos estão em **[README_nerd.md](README_nerd.md)**. O histórico
 datado da oficina fica em **[docs/REGISTRO.md](docs/REGISTRO.md)**.
 
 A página pública do projeto está em
 **[chmulato.github.io/caracore-farol](https://chmulato.github.io/caracore-farol/)**,
-servida pelo GitHub Pages a partir de `master`/`docs`. Ainda não há domínio
-próprio nem `CNAME`; esse endereço é o oficial enquanto o DNS do Farol não
-existir.
+publicada diretamente a partir deste repositório. Ainda não há domínio próprio;
+esse endereço é o oficial enquanto o domínio do Farol não existir.
 
 ## Vitrine e portfólio
 
 O CaraCore Farol é um **utilitário gratuito e aberto** que mostra, na prática,
-a engenharia **local-first** da Cara Core Informática — os dados ficam no
-aparelho, sem depender de nuvem.
+a engenharia que mantém os dados no próprio aparelho, da Cara Core Informática
+— sem depender de nuvem.
 
 Conheça também os produtos comerciais da casa, no portfólio:
 
@@ -152,5 +150,5 @@ identidade visual permanecem reservados à Cara Core Informática (Leis nº
 
 ## Como contribuir
 
-Toda contribuição exige assinatura DCO (`git commit -s`) a partir de
-2026-12-13. As regras estão em [CONTRIBUTING.md](CONTRIBUTING.md).
+Toda contribuição precisa vir assinada pelo autor a partir de 2026-12-13. As
+regras estão em [CONTRIBUTING.md](CONTRIBUTING.md).

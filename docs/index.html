@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CaraCore Farol — Vagalume e Farol, projeto aberto até 2028</title>
-  <meta name="description" content="Vagalume, no celular Android, e Farol, no computador: uma dupla local-first que conversa por Bluetooth e mostra a conexão em três cores, sem hardware extra.">
+  <meta name="description" content="Vagalume, no celular Android, e Farol, no computador: uma dupla com os dados no próprio aparelho que conversa por Bluetooth e mostra a conexão em três cores, sem hardware extra.">
   <meta name="theme-color" content="#0B132B">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://chmulato.github.io/caracore-farol/">
@@ -291,7 +291,7 @@
       <a class="botao principal" href="https://download.caracore.com.br">Vitrine de downloads</a>
       <a class="botao" href="https://github.com/chmulato/caracore-farol">Ver o código</a>
     </p>
-    <p class="miudo">Windows 10/11 e Linux · pareamento Bluetooth RFCOMM/SPP · sem conta e sem nuvem obrigatória</p>
+    <p class="miudo">Windows 10/11 e Linux · pareamento Bluetooth único · sem conta e sem nuvem obrigatória</p>
   </header>
 
   <main id="conteudo">
@@ -309,7 +309,7 @@
           <span class="numero" aria-hidden="true">2</span>
           <div>
             <h3>Pareie uma vez</h3>
-            <p>Pelo perfil serial (RFCOMM/SPP), o mesmo usado por teclados e impressoras Bluetooth.</p>
+            <p>Como acontece com teclados e impressoras Bluetooth: o computador aprende o celular uma vez.</p>
           </div>
         </li>
         <li>
@@ -321,7 +321,7 @@
         </li>
       </ol>
       <p class="nota">Na primeira vez, o Android pede permissões de Bluetooth, de aparelhos por perto e de notificações. Para o enlace continuar com a tela apagada, o aplicativo precisa de notificação fixa e de ficar fora da economia de bateria; a conexão pode cair ao se afastar e volta sozinha quando o sinal retorna.</p>
-      <p class="nota">O SMS é o do próprio chip: depende de permissão do Android e o envio pode ter custo pela operadora — não há disparo em massa. Se o Bluetooth falhar, o rastreio por e-mail (SMTP/IMAP) é a segunda via do Farol, mas exige configurar uma conta, pode atrasar e o conteúdo sai do aparelho.</p>
+      <p class="nota">O SMS é o do próprio chip: depende de permissão do Android e o envio pode ter custo pela operadora — não há disparo em massa. Se o Bluetooth falhar, o e-mail é a segunda via do Farol, mas exige configurar uma conta, pode atrasar e o conteúdo sai do aparelho.</p>
     </section>
 
     <section class="bloco">
@@ -331,13 +331,13 @@
           <img class="ativo" src="assets/vagalume.svg" alt="Vagalume, um vaga-lume de luz amarela sobre um celular Android" width="128" height="128">
           <p class="papel">Perna móvel</p>
           <h3>Vagalume <span class="onde">Android</span></h3>
-          <p>Mora no celular. Reúne Eco e Gasparzinho: lê sinais de rádio e Wi-Fi que o Android permite, conversa com o SMS do chip e envia os avisos pela ponte Bluetooth. O aplicativo será feito em Kotlin/Android padrão, sem hardware externo.</p>
+          <p>Mora no celular. Lê sinais de rádio e Wi-Fi que o Android permite, conversa com o SMS do chip e envia os avisos pela ponte Bluetooth. O aplicativo usará apenas os recursos do próprio celular, sem hardware externo.</p>
         </article>
         <article class="lado">
           <img class="ativo" src="assets/mascote-farol.svg" alt="Farol estilizado com feixe de luz azul, amarelo e vermelho" width="128" height="128">
           <p class="papel">Perna fixa</p>
           <h3>Farol <span class="onde">Desktop</span></h3>
-          <p>Mora no computador Windows 10/11 ou Linux. Reúne Gaspar e o HUD: recebe a conversa, guarda em SQLite WAL, usa SMTP/IMAP como segunda via e gira o feixe Azul, Amarelo ou Vermelho.</p>
+          <p>Mora no computador Windows 10/11 ou Linux. Recebe a conversa, guarda na caderneta local, usa o e-mail como segunda via e gira o feixe Azul, Amarelo ou Vermelho.</p>
         </article>
       </div>
     </section>
@@ -365,9 +365,9 @@
 
     <section class="bloco">
       <h2>O que existe hoje</h2>
-      <p>Esta é a <strong>base técnica</strong> do projeto: o modelo do mascote e do HUD, os contratos da ponte Bluetooth, do correio de rastreio e da base local já estão abertos e cobertos por 28 testes automáticos.</p>
-      <p><strong>Ainda não há aplicativo para instalar.</strong> O Vagalume Android (Kotlin) e o Farol desktop ainda não foram publicados; não há projeto Gradle Android nem binário neste repositório. Quando houver uma versão pronta, ela será publicada na vitrine. Nada aqui promete download que ainda não existe.</p>
-      <p class="nota">O histórico do Farol fica num arquivo local do computador. Mantenha-o em disco local: pasta sincronizada (OneDrive, Dropbox) quebra o modo WAL do SQLite.</p>
+      <p>Esta é a <strong>base técnica</strong> do projeto: o desenho da dupla e do feixe, os formatos da conversa Bluetooth, do correio de reserva e da caderneta local já estão abertos e cobertos por 28 testes automáticos.</p>
+      <p><strong>Ainda não há aplicativo para instalar.</strong> O Vagalume Android e o Farol desktop ainda não foram publicados; não há aplicativo nem binário neste repositório. Quando houver uma versão pronta, ela será publicada na vitrine. Nada aqui promete download que ainda não existe.</p>
+      <p class="nota">O histórico do Farol fica num arquivo local do computador. Mantenha-o em disco local: pasta sincronizada (OneDrive, Dropbox) pode corromper o arquivo.</p>
       <p class="links">
         <a href="https://github.com/chmulato/caracore-farol/blob/master/README_nerd.md">Especificação técnica</a>
         <a href="https://github.com/chmulato/caracore-farol/blob/master/docs/REGISTRO.md">Registro da oficina</a>
@@ -377,7 +377,7 @@
 
     <section class="bloco">
       <h2>Da oficina ao portfólio</h2>
-      <p>A dupla é gratuita e aberta, e mostra na prática a engenharia <strong>local-first</strong> da Cara Core Informática. Conheça também os produtos comerciais da casa:</p>
+      <p>A dupla é gratuita e aberta, e mostra na prática a engenharia que mantém os dados no próprio aparelho, da Cara Core Informática. Conheça também os produtos comerciais da casa:</p>
       <div class="grade">
         <a class="produto" href="https://www.caracore.com.br">
           <h3>CaraCore PDV</h3>
@@ -407,7 +407,7 @@
   <footer>
     <p><strong>CaraCore Farol</strong> é projeto aberto da Cara Core Informática (CNPJ 23.969.028/0001-37), sob responsabilidade de Christian Vladimir Uhdre Mulato, em Campo Largo, Paraná. A dupla une <strong>Vagalume</strong>, no Android, e <strong>Farol</strong>, no desktop.</p>
     <p>Licença <a href="https://github.com/chmulato/caracore-farol/blob/master/LICENSE">GPL-3.0-or-later</a>. A marca, o nome e a identidade visual permanecem reservados. "CaraCore Farol", "Vagalume" e "Farol" são denominações próprias, sem vínculo com personagens, empresas ou marcas de terceiros.</p>
-    <p class="miudo">Atualizado em 2026-12-13 · página servida por GitHub Pages em <a href="https://chmulato.github.io/caracore-farol/">chmulato.github.io/caracore-farol</a> · ativos locais: <a href="assets/dupla-vagalume-farol.svg">dupla</a>, <a href="assets/vagalume.svg">Vagalume</a> e <a href="assets/mascote-farol.svg">mascote</a></p>
+    <p class="miudo">Atualizado em 2026-12-13 · página publicada em <a href="https://chmulato.github.io/caracore-farol/">chmulato.github.io/caracore-farol</a> · ativos locais: <a href="assets/dupla-vagalume-farol.svg">dupla</a>, <a href="assets/vagalume.svg">Vagalume</a> e <a href="assets/mascote-farol.svg">mascote</a></p>
   </footer>
 </body>
 </html>
