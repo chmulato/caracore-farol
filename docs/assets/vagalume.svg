@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Copyright (C) 2026 Cara Core Informatica - Christian Vladimir Uhdre Mulato
+
+  Vagalume, a perna movel do CaraCore Farol. Desenho vetorial proprio da Cara
+  Core Informatica. "CaraCore Farol", "Vagalume" e "Farol" sao denominacoes
+  proprias, sem vinculo com personagens, empresas ou marcas de terceiros. A
+  licenca GPL cobre este arquivo vetorial; a marca, o nome e a identidade
+  visual permanecem reservados.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-labelledby="titulo-vagalume descricao-vagalume">
+  <title id="titulo-vagalume">Vagalume, a perna movel do CaraCore Farol</title>
+  <desc id="descricao-vagalume">Celular Android estilizado com um vagalume de luz amarela na tela.</desc>
+
+  <defs>
+    <radialGradient id="brilho-vagalume" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F9A825" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F9A825" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="128" cy="128" r="124" fill="#0B132B"/>
+  <circle cx="128" cy="128" r="116" fill="none" stroke="#24345C" stroke-width="4"/>
+
+  <rect x="92" y="54" width="72" height="148" rx="15" fill="#111E3D" stroke="#9CC4FF" stroke-width="5"/>
+  <rect x="103" y="71" width="50" height="106" rx="7" fill="#0B132B" stroke="#24345C" stroke-width="2"/>
+  <circle cx="128" cy="190" r="4" fill="#24345C"/>
+
+  <circle cx="128" cy="120" r="48" fill="url(#brilho-vagalume)"/>
+
+  <path d="M121 118 C98 90 72 100 80 124 C87 145 108 143 121 132 Z"
+        fill="#CFE2FF" fill-opacity="0.42" stroke="#9CC4FF" stroke-width="2"/>
+  <path d="M135 118 C158 90 184 100 176 124 C169 145 148 143 135 132 Z"
+        fill="#CFE2FF" fill-opacity="0.42" stroke="#9CC4FF" stroke-width="2"/>
+
+  <path d="M119 118 L111 112 M118 124 L109 123 M119 130 L111 136"
+        stroke="#9CC4FF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M137 118 L145 112 M138 124 L147 123 M137 130 L145 136"
+        stroke="#9CC4FF" stroke-width="2" stroke-linecap="round"/>
+
+  <ellipse cx="128" cy="124" rx="10" ry="17" fill="#2A3B63" stroke="#BFD8FF" stroke-width="3"/>
+  <circle cx="128" cy="102" r="8" fill="#EAF0FF"/>
+  <circle cx="125" cy="102" r="1.5" fill="#0B132B"/>
+  <circle cx="131" cy="102" r="1.5" fill="#0B132B"/>
+  <path d="M124 96 C121 90 118 87 115 84 M132 96 C135 90 138 87 141 84"
+        fill="none" stroke="#EAF0FF" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="115" cy="84" r="2.5" fill="#F9A825"/>
+  <circle cx="141" cy="84" r="2.5" fill="#F9A825"/>
+
+  <circle cx="128" cy="143" r="17" fill="url(#brilho-vagalume)"/>
+  <ellipse cx="128" cy="143" rx="6.5" ry="9.5" fill="#F9A825"/>
+  <ellipse cx="128" cy="142" rx="3" ry="5" fill="#FFE6A3"/>
+</svg>

@@ -162,3 +162,27 @@ futuro é declarado como tal, nunca com hash inventado.
 - Este próprio registro é o commit seguinte, só de documentação, e também é
   enviado; não altera código, página ou testes. O HEAD final é conferido no
   relatório de entrega.
+
+## 2026-12-13 — Definição da dupla Vagalume + Farol
+
+- Dupla definida no projeto: **Vagalume** é a perna móvel, no celular Android,
+  unindo **Eco + Gasparzinho**; **Farol** é a perna fixa, no desktop Windows
+  10/11 e Linux, unindo **Gaspar + HUD**.
+- Vagalume: desenho-alvo em Kotlin/Android padrão, com SMS nativo, varredura
+  BLE/Wi-Fi e socket/ponte serial Bluetooth RFCOMM/SPP, sem hardware externo. O
+  aplicativo ainda não foi publicado e o repositório não contém fontes Kotlin.
+- Farol: receptor RFCOMM/SPP, rastreador SMTP/IMAP fora de banda, persistência
+  SQLite WAL e HUD/protetor de tela com feixe Azul (pareado/saudável), Amarelo
+  (negociando/buscando par) e Vermelho (alerta/contingência SMS ou enlace
+  perdido).
+- `README.md` reescrito como história da dupla para leigos; `README_nerd.md`
+  mapeia os dois lados e separa o que é desenho do que já existe; a página
+  `docs/index.html` apresenta Vagalume e Farol, mantendo horizonte 2028,
+  `GPL-3.0-or-later` e o CTA dos quatro produtos.
+- Novos vetores próprios em `assets/` e `docs/assets/`:
+  `vagalume.svg` e `dupla-vagalume-farol.svg`, com cabeçalho SPDX, cópia
+  idêntica para o Pages e aviso de marca sem vínculo com terceiros.
+- Nenhum `CNAME`; nenhum aplicativo Android ou desktop publicado. Testes da
+  árvore: 28 executados, 0 falhas, 0 erros.
+- Envio ao remoto e build do GitHub Pages são conferidos no relatório de
+  entrega.

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Copyright (C) 2026 Cara Core Informatica - Christian Vladimir Uhdre Mulato
+
+  Dupla do CaraCore Farol: Vagalume, no celular, e Farol, no computador.
+  Desenho vetorial proprio da Cara Core Informatica. "CaraCore Farol",
+  "Vagalume" e "Farol" sao denominacoes proprias, sem vinculo com personagens,
+  empresas ou marcas de terceiros. A licenca GPL cobre este arquivo vetorial; a
+  marca, o nome e a identidade visual permanecem reservados.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360"
+     role="img" aria-labelledby="titulo-dupla descricao-dupla">
+  <title id="titulo-dupla">Vagalume e Farol, a dupla do CaraCore Farol</title>
+  <desc id="descricao-dupla">Vagalume, no celular Android, e Farol, no computador, ligados por uma conversa Bluetooth pontilhada em azul, amarelo e vermelho.</desc>
+
+  <defs>
+    <radialGradient id="brilho-dupla" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F9A825" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F9A825" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="recorte-vagalume">
+      <circle cx="180" cy="180" r="120"/>
+    </clipPath>
+    <clipPath id="recorte-farol">
+      <circle cx="540" cy="180" r="120"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="180" cy="180" r="130" fill="#111E3D" stroke="#24345C" stroke-width="4"/>
+  <circle cx="540" cy="180" r="130" fill="#111E3D" stroke="#24345C" stroke-width="4"/>
+
+  <g clip-path="url(#recorte-vagalume)">
+    <circle cx="180" cy="158" r="62" fill="url(#brilho-dupla)"/>
+
+    <rect x="138" y="96" width="84" height="168" rx="17" fill="#111E3D" stroke="#9CC4FF" stroke-width="5"/>
+    <rect x="150" y="115" width="60" height="122" rx="8" fill="#0B132B" stroke="#24345C" stroke-width="2"/>
+    <circle cx="180" cy="252" r="4" fill="#24345C"/>
+
+    <path d="M172 156 C140 116 102 130 112 162 C122 190 152 186 172 170 Z"
+          fill="#CFE2FF" fill-opacity="0.42" stroke="#9CC4FF" stroke-width="2"/>
+    <path d="M188 156 C220 116 258 130 248 162 C238 190 208 186 188 170 Z"
+          fill="#CFE2FF" fill-opacity="0.42" stroke="#9CC4FF" stroke-width="2"/>
+
+    <path d="M168 154 L156 144 M167 162 L153 160 M168 170 L156 180"
+          stroke="#9CC4FF" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M192 154 L204 144 M193 162 L207 160 M192 170 L204 180"
+          stroke="#9CC4FF" stroke-width="2.5" stroke-linecap="round"/>
+
+    <ellipse cx="180" cy="164" rx="13" ry="23" fill="#2A3B63" stroke="#BFD8FF" stroke-width="3"/>
+    <circle cx="180" cy="133" r="10" fill="#EAF0FF"/>
+    <circle cx="176" cy="133" r="1.8" fill="#0B132B"/>
+    <circle cx="184" cy="133" r="1.8" fill="#0B132B"/>
+    <path d="M175 125 C171 117 167 113 163 109 M185 125 C189 117 193 113 197 109"
+          fill="none" stroke="#EAF0FF" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="163" cy="109" r="3" fill="#F9A825"/>
+    <circle cx="197" cy="109" r="3" fill="#F9A825"/>
+
+    <circle cx="180" cy="190" r="23" fill="url(#brilho-dupla)"/>
+    <ellipse cx="180" cy="190" rx="8" ry="12" fill="#F9A825"/>
+    <ellipse cx="180" cy="189" rx="3.5" ry="6.5" fill="#FFE6A3"/>
+  </g>
+  <circle cx="180" cy="180" r="120" fill="none" stroke="#24345C" stroke-width="3"/>
+
+  <path d="M322 180 C342 142 378 142 398 180"
+        fill="none" stroke="#9CC4FF" stroke-width="4" stroke-linecap="round"
+        stroke-dasharray="2 13" opacity="0.8"/>
+  <circle cx="340" cy="166" r="5" fill="#1565C0"/>
+  <circle cx="360" cy="153" r="5" fill="#F9A825"/>
+  <circle cx="380" cy="166" r="5" fill="#C62828"/>
+
+  <g clip-path="url(#recorte-farol)">
+    <path d="M540 118 L636 78 L636 126 Z" fill="#1565C0"/>
+    <path d="M540 122 L650 144 L650 194 Z" fill="#F9A825"/>
+    <path d="M540 126 L620 240 L620 290 Z" fill="#C62828"/>
+
+    <ellipse cx="540" cy="272" rx="58" ry="8" fill="#1E2A4A"/>
+    <path d="M520 132 L560 132 L574 254 L506 254 Z" fill="#E9EEF8"/>
+    <path d="M516.5 174 L563.5 174 L566.5 206 L513.5 206 Z" fill="#C62828"/>
+    <path d="M511.5 224 L568.5 224 L571.5 254 L508.5 254 Z" fill="#C62828"/>
+    <rect x="506" y="254" width="68" height="13" rx="6.5" fill="#E9EEF8"/>
+
+    <rect x="521" y="111" width="38" height="23" rx="3" fill="#E9EEF8"/>
+    <rect x="525" y="117" width="8" height="11" rx="1" fill="#F9A825"/>
+    <rect x="537" y="117" width="8" height="11" rx="1" fill="#1565C0"/>
+    <rect x="549" y="117" width="5" height="11" rx="1" fill="#C62828"/>
+    <path d="M520 111 Q540 86 560 111 Z" fill="#C62828"/>
+    <line x1="540" y1="86" x2="540" y2="75" stroke="#E9EEF8" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="540" cy="71" r="5" fill="#F9A825"/>
+  </g>
+  <circle cx="540" cy="180" r="120" fill="none" stroke="#24345C" stroke-width="3"/>
+</svg>

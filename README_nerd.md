@@ -6,61 +6,76 @@ Documento técnico da oficina aberta até 2028. Para a visão para leigos, volte
 
 ## 1. Escopo e estado
 
-O **CaraCore Farol** unifica três frentes da Cara Core Informática:
+O **CaraCore Farol** é uma dupla: uma perna móvel no Android e uma perna fixa no
+desktop.
 
-| Frente | Papel original | Papel no Farol |
+| Lado | Nome | Papel | Base técnica | Estado |
+| --- | --- | --- | --- | --- |
+| **Android** | **Vagalume** | perna móvel; reúne **Eco + Gasparzinho** | Kotlin/Android padrão, SMS nativo, varredura BLE/Wi-Fi e socket/ponte serial Bluetooth **RFCOMM / SPP** | aplicativo ainda não publicado |
+| **Desktop** | **Farol** | perna fixa; reúne **Gaspar + HUD** | receptor Bluetooth **RFCOMM / SPP**, rastreador assíncrono **SMTP/IMAP** fora de banda, persistência **SQLite WAL** e HUD/protetor de tela | núcleo Java 21 implementado; aplicativo desktop não publicado |
+
+As frentes originais continuam rastreáveis:
+
+| Frente | Papel original | Onde vive agora |
 | --- | --- | --- |
-| **Eco** | varredura e presença local | leitura do rádio local no Android |
-| **Gasparzinho** | ponte móvel com o aparelho | SMS nativo e enlace com o desktop |
-| **Gaspar** | painel de desktop | correio de rastreio, base local e HUD |
+| **Eco** | varredura e presença local | leitura de rádio do **Vagalume** |
+| **Gasparzinho** | ponte móvel com o aparelho | SMS nativo e enlace do **Vagalume** |
+| **Gaspar** | painel de desktop | correio, base local e HUD do **Farol** |
 
 - Licença: `GPL-3.0-or-later`, com DCO (`git commit -s`) a partir de
   2026-12-13.
 - Horizonte de trabalho: **2028**.
-- Estado desta base: núcleo Java 21 testado. Os aplicativos Android e desktop
-  ainda não foram publicados; nada neste documento deve ser lido como binário
-  disponível.
+- Estado desta base: núcleo Java 21 testado. **Nenhum aplicativo Android ou
+  desktop foi publicado**; as tecnologias dos dois lados são o desenho-alvo, não
+  código presente neste repositório. Nada neste documento deve ser lido como
+  binário disponível.
 
 ## 2. Zero hardware extra
 
-- Smartphone **Android padrão**: SMS nativo, Bluetooth e Wi-Fi.
-- Desktop **Windows 10/11** ou **Linux**.
+- **Zero hardware externo:** nenhum acessório do projeto é necessário; o
+  Vagalume usa os rádios do celular e o Farol usa o Bluetooth do computador.
+- **Vagalume (Android):** smartphone padrão, com SMS nativo pelo chip,
+  Bluetooth e Wi-Fi. O aplicativo previsto usa Kotlin/Android padrão, sem placa,
+  dongle, modem ou roteador Wi-Fi dedicado.
+- **Farol (Desktop):** Windows 10/11 ou Linux com Bluetooth; o projeto não pede
+  hardware adicional. O rádio do próprio computador faz o enlace.
 - Enlace pelo perfil serial Bluetooth clássico (**RFCOMM / SPP**), após um
   pareamento único feito pelo usuário. É o mesmo perfil usado por teclados e
   impressoras Bluetooth.
-- Sem placa adicional, dongle USB, modem ou roteador Wi-Fi dedicado.
-- A varredura Wi-Fi usa o rádio do próprio celular; não exige associação a uma
-  rede, internet ou roteador configurado. O que essa varredura entrega, e o que
-  ela não entrega, está na seção 9.3.
-- O rastreio **SMTP/IMAP fora de banda** é a segunda via: roda fora do caminho
-  crítico da ponte e não depende do Bluetooth para existir.
+- A varredura **BLE/Wi-Fi** usa o rádio do próprio celular; não exige
+  associação a uma rede, internet ou roteador configurado. O que essa varredura
+  entrega, e o que ela não entrega, está na seção 9.3.
+- O rastreio **SMTP/IMAP fora de banda** é a segunda via do Farol: roda fora do
+  caminho crítico da ponte e não depende do Bluetooth para existir.
 
 ## 3. Arquitetura
 
 ```text
-+--------------------------------+
-|  Smartphone Android            |
-|  - varredura de radio local    |
-|  - SMS nativo                  |
-|  - ponte Bluetooth RFCOMM/SPP  |
-+---------------+----------------+
-                |
-                |  Bluetooth pareado (SPP, stream)
-                v
-+--------------------------------+
-|  Desktop Windows/Linux         |
-|  - canal SPP pareado           |
-|  - rastreador SMTP/IMAP        |
-|  - persistencia SQLite WAL     |
-|  - HUD com feixe Azul/Amarelo/ |
-|    Vermelho e protetor de tela |
-+--------------------------------+
++--------------------------------------+
+| Vagalume (Android)                   |
+| Kotlin/Android padrao                |
+| - SMS nativo                         |
+| - varredura BLE/Wi-Fi                |
+| - socket/ponte RFCOMM/SPP            |
++------------------+-------------------+
+                   |
+                   | Bluetooth pareado (SPP, stream)
+                   v
++--------------------------------------+
+| Farol (Desktop)                      |
+| Windows 10/11 ou Linux               |
+| - receptor RFCOMM/SPP                |
+| - rastreador SMTP/IMAP fora de banda |
+| - persistencia SQLite WAL            |
+| - HUD e protetor de tela             |
+|   Azul/Amarelo/Vermelho              |
++--------------------------------------+
 ```
 
-| Camada | Responsabilidade |
-| --- | --- |
-| **Android** | varredura de rádio local, SMS nativo e ponte RFCOMM/SPP |
-| **Desktop** | recebe o stream pareado, opera o correio assíncrono fora de banda, persiste em SQLite WAL e desenha a camada visual/HUD |
+| Lado | Tecnologia prevista | Responsabilidade |
+| --- | --- | --- |
+| **Android — Vagalume** | Kotlin/Android padrão; SMS nativo; varredura BLE/Wi-Fi; socket/ponte serial Bluetooth RFCOMM/SPP | ler o que o Android permite, conversar com o SMS do chip e enviar eventos pela ponte pareada |
+| **Desktop — Farol** | núcleo Java 21; receptor RFCOMM/SPP; SMTP/IMAP fora de banda; SQLite WAL; HUD Java2D | receber o stream pareado, operar o correio assíncrono, persistir e desenhar a camada visual |
 
 Os pacotes `ponte`, `correio` e `comum` são portáveis entre desktop e Android:
 não abrem janela, não enviam SMS e não discam. Os pacotes `hud` e `persistencia`
@@ -68,6 +83,9 @@ são, hoje, **só de desktop**: o HUD usa Java2D (`java.awt`) e a base usa JDBC
 (`sqlite-jdbc`), que não existem no Android. No Android, o HUD pede renderer
 próprio (Canvas/Compose) e a persistência pede Room/SQLite; os contratos de
 quadro, de correio e de CRC continuam os mesmos.
+
+O transporte da dupla é Bluetooth **clássico** RFCOMM/SPP. A varredura BLE é
+apenas leitura de anúncios próximos; não é o canal que leva os quadros.
 
 ## 4. Contratos implementados
 
@@ -142,9 +160,9 @@ CREATE INDEX idx_eventos_quando ON eventos (quando_ms DESC, id DESC);
 
 | Estado | Cor | RGB | Uso |
 | --- | --- | --- | --- |
-| `AZUL` | azul | `#1565C0` | enlace saudável, sem pendência |
-| `AMARELO` | amarelo | `#F9A825` | fila ou enlace instável |
-| `VERMELHO` | vermelho | `#C62828` | ponte perdida ou erro que exige ação |
+| `AZUL` | azul | `#1565C0` | pareado e saudável: Vagalume e Farol estão se entendendo |
+| `AMARELO` | amarelo | `#F9A825` | negociando ou buscando par: o enlace ainda está sendo ajustado |
+| `VERMELHO` | vermelho | `#C62828` | alerta: enlace perdido ou contingência por SMS |
 
 - O feixe gira em passos padrão de **12°** (30 quadros por volta).
 - O pintor Java2D desenha fundo `#0B132B`, feixe com abertura de **36°**, raio de
@@ -173,6 +191,10 @@ A suíte cobre 28 casos: HUD e renderização, ida e volta do quadro SPP com UTF
 recusa de quadro adulterado, envio e coleta de correio e SQLite WAL real em
 diretório temporário.
 
+Este repositório não contém projeto Gradle Android nem fontes Kotlin: o lado
+**Vagalume** ainda é desenho de arquitetura e contratos. O código presente
+implementa o núcleo comum e os módulos de desktop.
+
 ## 7. Endereços públicos e CDNs (sem DNS próprio)
 
 Ainda **não existe DNS dedicado** do Farol (por exemplo,
@@ -182,6 +204,8 @@ endereços padrão abaixo:
 | Uso | Endereço |
 | --- | --- |
 | Página do projeto (GitHub Pages) | <https://chmulato.github.io/caracore-farol/> |
+| Dupla na página | <https://chmulato.github.io/caracore-farol/assets/dupla-vagalume-farol.svg> |
+| Vagalume na página | <https://chmulato.github.io/caracore-farol/assets/vagalume.svg> |
 | Mascote na página | <https://chmulato.github.io/caracore-farol/assets/mascote-farol.svg> |
 | Repositório | <https://github.com/chmulato/caracore-farol> |
 | Git (clone) | <https://github.com/chmulato/caracore-farol.git> |
@@ -196,8 +220,9 @@ Enquanto não houver etiqueta de versão, os endereços apontam para a branch
 nesta seção.
 
 A página é publicada pelo GitHub Pages a partir de `master`/`docs`, sem `CNAME`
-e sem domínio próprio. Para não depender de CDN externo, o mascote usado pela
-página é uma cópia idêntica do vetor: `docs/assets/mascote-farol.svg`.
+e sem domínio próprio. Para não depender de CDN externo, os vetores usados pela
+página são cópias idênticas dos originais: `docs/assets/mascote-farol.svg`,
+`docs/assets/vagalume.svg` e `docs/assets/dupla-vagalume-farol.svg`.
 
 Uso em HTML:
 
@@ -206,15 +231,24 @@ Uso em HTML:
      alt="CaraCore Farol" width="180">
 ```
 
-## 8. Mascote e marca
+## 8. Ativos visuais e marca
 
-- Arquivo: [`assets/mascote-farol.svg`](assets/mascote-farol.svg), vetorial e sem
-  dependência externa.
-- Cabeçalho SPDX `GPL-3.0-or-later` e copyright da Cara Core Informática.
-- As cores do mascote são as mesmas do HUD (`#1565C0`, `#F9A825`, `#C62828`).
-- **CaraCore Farol** é denominação própria, sem vínculo com personagens,
-  empresas ou marcas de terceiros. A GPL cobre o arquivo vetorial; a marca, o
-  nome e a identidade visual permanecem reservados.
+- [`assets/mascote-farol.svg`](assets/mascote-farol.svg): mascote do Farol,
+  vetorial e sem dependência externa.
+- [`assets/vagalume.svg`](assets/vagalume.svg): representação própria do
+  Vagalume, a perna móvel no Android.
+- [`assets/dupla-vagalume-farol.svg`](assets/dupla-vagalume-farol.svg): a dupla
+  completa, com o Vagalume no celular e o Farol no computador ligados pela
+  conversa Bluetooth.
+- Todos levam cabeçalho SPDX `GPL-3.0-or-later`, copyright da Cara Core
+  Informática e aviso de marca própria, sem vínculo com personagens, empresas ou
+  marcas de terceiros.
+- As cores dos vetores são as mesmas do HUD (`#1565C0`, `#F9A825`, `#C62828`).
+- As cópias em `docs/assets/` são idênticas às de `assets/` e existem para a
+  página funcionar sem CDN externo.
+- **CaraCore Farol**, **Vagalume** e **Farol** são denominações próprias. A GPL
+  cobre os arquivos vetoriais; a marca, o nome e a identidade visual permanecem
+  reservados.
 
 ## 9. Segurança, privacidade e limites
 
@@ -235,7 +269,9 @@ precisa respeitar:
 
 - **Permissões em tempo de execução:** `BLUETOOTH_SCAN` e `BLUETOOTH_CONNECT`
   (Android 12+), `NEARBY_WIFI_DEVICES` e `POST_NOTIFICATIONS` (Android 13+).
-  Ler SMS exige `READ_SMS`/`RECEIVE_SMS`; enviar exige `SEND_SMS`.
+  Ler SMS exige `READ_SMS`/`RECEIVE_SMS`; enviar exige `SEND_SMS`. A varredura
+  BLE usa `BLUETOOTH_SCAN` e entrega apenas anúncios visíveis; não autoriza
+  conectar a aparelhos desconhecidos.
 - **Segundo plano:** Android 14+ exige serviço em primeiro plano com tipo
   `connectedDevice` e a permissão `FOREGROUND_SERVICE_CONNECTED_DEVICE`, além
   de uma das permissões de Bluetooth. Sem isso, o enlace cai com a tela apagada.
@@ -267,16 +303,19 @@ precisa respeitar:
   conteúdo sai do aparelho quando o canal é ativado. O marcador `FAROL/1` não é
   autenticado (ver 4.2).
 
-### 9.3 Wi-Fi
+### 9.3 Bluetooth e Wi-Fi
 
+- O transporte da dupla é Bluetooth clássico **RFCOMM/SPP**. A varredura BLE é
+  leitura de anúncios próximos, não é radar e não substitui o enlace pareado.
 - O Android entrega a lista de redes visíveis, não captura de quadros: não há
-  modo monitor nem visão de aparelhos que não se anunciam.
+  modo monitor nem visão de aparelhos que não se anunciam. O mesmo vale para
+  BLE: só aparecem aparelhos que anunciam.
 - Varreduras são limitadas: cerca de quatro por 2 minutos em primeiro plano e
   uma a cada 30 minutos em segundo plano. O desenho deve varrer por intervalo,
   não continuamente.
 - MACs de redes e de aparelhos são aleatórios; "movimento" só pode ser inferido
-  por variação de sinal ou por sensores do próprio celular. O Eco lê o que o
-  Android permite — não é radar.
+  por variação de sinal ou por sensores do próprio celular. O Vagalume lê o que
+  o Android permite — não é radar.
 
 ### 9.4 Disco local para a base
 
@@ -292,6 +331,6 @@ precisa respeitar:
   [CONTRIBUTING.md](CONTRIBUTING.md).
 - Todo arquivo de código leva o cabeçalho SPDX e o copyright exigidos.
 - Decisões e entregas datadas ficam em [docs/REGISTRO.md](docs/REGISTRO.md).
-- Roadmap: 2026 (base e testes), 2027 (aplicativos em aparelho real) e 2028
-  (consolidação e homologação pública). Datas são alvo de trabalho, não promessa
-  de release.
+- Roadmap: 2026 (base e testes), 2027 (aplicativos Vagalume e Farol em aparelho
+  real) e 2028 (consolidação e homologação pública). Datas são alvo de trabalho,
+  não promessa de release.

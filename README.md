@@ -1,60 +1,82 @@
 <p align="center">
-  <img src="assets/mascote-farol.svg" alt="Mascote do CaraCore Farol: um farol com feixe tricolor" width="180">
+  <a href="assets/dupla-vagalume-farol.svg">
+    <img src="assets/dupla-vagalume-farol.svg" alt="Vagalume, no celular Android, e Farol, no computador, ligados por uma linha de conversa Bluetooth" width="460">
+  </a>
 </p>
 
 <h1 align="center">CaraCore Farol</h1>
 
 <p align="center">
-  <strong>O celular que você já tem vira sensor. O computador que você já tem vira painel.</strong><br>
+  <strong>Vagalume mora no celular. Farol mora no computador.</strong><br>
+  Juntos, eles conversam por Bluetooth para mostrar, em cores, como está a conexão.<br>
   Projeto aberto, gratuito e transparente até 2028.
 </p>
 
-## O que é
+<p align="center">
+  <a href="assets/mascote-farol.svg">Mascote e identidade visual</a>
+</p>
 
-O **CaraCore Farol** reúne três ideias que nasceram separadas na Cara Core
-Informática:
+## A história da dupla
 
-- **Eco** — lê as redes e os sinais próximos pelo próprio celular.
-- **Gasparzinho** — conversa com o celular, inclusive com o SMS do chip.
-- **Gaspar** — mostra a situação no computador e guarda o histórico.
+Imagine um **Vagalume** que mora dentro do celular Android. Ele usa os olhos e
+ouvidos que o celular já tem: percebe redes Wi-Fi e sinais Bluetooth por perto e
+pode ler e escrever o SMS do chip. Quando vê algo interessante, ele prepara um
+recadinho.
 
-Juntas, elas formam um farol: um feixe de luz gira na tela do computador e muda
-de cor para avisar, sem palavras, como está a conexão com o celular.
+Do outro lado existe o **Farol**, que mora no computador. Ele recebe os
+recadinhos, guarda tudo numa caderneta local e gira um feixe de luz na tela para
+mostrar, sem palavras, como está a conversa.
 
-## Como funciona, sem comprar nada
+Para os dois se falarem, basta o **Bluetooth** que já vem nos aparelhos. Você
+liga o Bluetooth no celular e no computador e pareia os dois uma única vez. É
+como apresentar um amigo ao outro: depois eles se reconhecem e conversam pelo
+mesmo tipo de caminho serial usado por teclados e impressoras Bluetooth
+(**RFCOMM / SPP**).
 
-1. Ligue o Bluetooth no celular Android e no computador.
-2. Pareie os dois uma única vez, pelo perfil serial de Bluetooth
-   (**RFCOMM / SPP**) — o mesmo tipo de pareamento usado por teclados e
-   impressoras Bluetooth.
-3. Deixe o celular por perto. Ele faz a leitura do ambiente e envia os avisos;
-   o computador recebe, guarda e mostra o feixe.
+Não é preciso comprar placa, dongle, modem ou roteador Wi-Fi dedicado. O
+computador precisa ter Bluetooth — algo que já vem em muitos modelos. Também não
+há conta nem assinatura obrigatória.
 
-Na primeira vez, o Android pede permissões de Bluetooth, de aparelhos por perto
-e de notificações. Para o enlace continuar com a tela apagada, o aplicativo
-precisa de uma notificação fixa e de ficar fora da economia de bateria; mesmo
-assim, a conexão pode cair quando o celular se afasta ou muda de rede, e volta
-sozinha quando o sinal retorna.
+## Como a dupla conversa, sem comprar nada
 
-Não é preciso comprar placa, dongle, modem ou roteador Wi-Fi dedicado. Também
-não há conta nem assinatura. O SMS usado é o do próprio celular: ler e enviar
-depende de permissão do Android, e o envio pode ter custo pela operadora — o
-Farol não faz disparo em massa. Se o Bluetooth do computador falhar, o rastreio
-por e-mail (SMTP/IMAP) funciona como segunda via, mas exige configurar uma
-conta (com senha de app ou OAuth2), pode atrasar e o conteúdo sai do aparelho.
+1. **Ligue o Bluetooth** no celular Android e no computador.
+2. **Pareie uma vez.** O Android pede permissões de Bluetooth, de aparelhos por
+   perto e de notificações.
+3. **Deixe o celular por perto.** O Vagalume observa o que o Android permite e
+   envia os avisos; o Farol recebe, guarda e mostra o feixe.
 
-A leitura do ambiente é a que o Android permite: lista de redes e sinais
-próximos — não é radar e não enxerga aparelhos que não se anunciam.
-
-Funciona com **Windows 10/11** e **Linux**.
+Se o Bluetooth do computador falhar, o Farol ainda pode receber notícias por
+e-mail (**SMTP/IMAP**), como um carteiro de reserva. Isso é opcional, exige uma
+conta configurada, pode atrasar e faz o conteúdo sair do aparelho.
 
 ## As três cores
 
-| Cor | O que significa |
+| Cor | O que a dupla está dizendo |
 | --- | --- |
-| **Azul** | Tudo certo: enlace saudável, sem pendências. |
-| **Amarelo** | Atenção: há fila ou o enlace está instável. |
-| **Vermelho** | Alerta: a ponte caiu ou algo exige ação. |
+| **Azul** | Pareado e saudável: Vagalume e Farol estão se entendendo. |
+| **Amarelo** | Negociando ou buscando par: a conversa ainda está sendo ajustada. |
+| **Vermelho** | Alerta: o enlace foi perdido ou entrou a contingência por SMS. |
+
+## Quem é quem
+
+| Onde mora | Nome | O que faz |
+| --- | --- | --- |
+| Celular **Android** | **Vagalume** | A perna móvel. Reúne as ideias **Eco** e **Gasparzinho**: lê os sinais que o Android permite, conversa com o SMS do chip e envia os recadinhos pela ponte Bluetooth. |
+| Computador **Windows 10/11** ou **Linux** | **Farol** | A perna fixa. Reúne o núcleo **Gaspar** e o HUD: recebe a conversa, guarda na base local, opera o correio de reserva e gira o feixe Azul, Amarelo ou Vermelho. |
+
+Quando o aplicativo Android existir, ele será feito em **Kotlin/Android
+padrão**, sem hardware externo. O aplicativo desktop também usará o Bluetooth e
+a tela do próprio computador.
+
+## O que a dupla ainda precisa combinar
+
+A ideia é simples, mas o Android tem regras. Para o Vagalume continuar acordado
+com a tela apagada, ele precisa de uma notificação fixa e de ficar fora da
+economia de bateria; mesmo assim, o enlace pode cair quando o celular se afasta
+e volta sozinho quando o sinal retorna. O SMS é o do próprio chip: depende de
+permissão e o envio pode ter custo pela operadora — não há disparo em massa. A
+leitura do ambiente é a que o Android entrega (redes e anúncios próximos); não é
+radar e não enxerga aparelhos que não se anunciam.
 
 ## O que existe hoje
 
@@ -62,13 +84,14 @@ Esta é a **base técnica** do projeto: o modelo do mascote e do HUD, os contrat
 da ponte Bluetooth, do correio de rastreio e da base local já estão no
 repositório e cobertos por testes automáticos.
 
-**Ainda não há aplicativo para instalar.** Quando houver uma versão pronta, ela
-será publicada na vitrine [download.caracore.com.br](https://download.caracore.com.br).
-Nada aqui promete download que ainda não existe.
+**Ainda não há aplicativo para instalar** — nem o Vagalume Android, nem o Farol
+desktop. Quando houver uma versão pronta, ela será publicada na vitrine
+[download.caracore.com.br](https://download.caracore.com.br). Nada aqui promete
+download que ainda não existe.
 
-O histórico fica num arquivo SQLite local do computador. Mantenha esse arquivo
-em disco local, não em pasta sincronizada (OneDrive, Dropbox), porque o modo WAL
-do SQLite espera disco local.
+O histórico do Farol fica num arquivo SQLite local do computador. Mantenha esse
+arquivo em disco local, não em pasta sincronizada (OneDrive, Dropbox), porque o
+modo WAL do SQLite espera disco local.
 
 ## Uma oficina aberta até 2028
 
@@ -84,9 +107,9 @@ As datas são alvo de trabalho, não promessa de lançamento.
 
 ## Quer o detalhe técnico?
 
-A arquitetura, os formatos de mensagem, o esquema SQLite e os endereços públicos
-estão em **[README_nerd.md](README_nerd.md)**. O histórico datado da oficina
-fica em **[docs/REGISTRO.md](docs/REGISTRO.md)**.
+A arquitetura dos dois lados, os formatos de mensagem, o esquema SQLite e os
+endereços públicos estão em **[README_nerd.md](README_nerd.md)**. O histórico
+datado da oficina fica em **[docs/REGISTRO.md](docs/REGISTRO.md)**.
 
 A página pública do projeto está em
 **[chmulato.github.io/caracore-farol](https://chmulato.github.io/caracore-farol/)**,
@@ -112,19 +135,20 @@ Downloads: [download.caracore.com.br](https://download.caracore.com.br)
 
 ## Licença e Propriedade Intelectual
 
-O código-fonte e o arquivo vetorial do mascote publicado em `assets/` são
-software livre sob a **GNU General Public License v3.0 ou posterior**
-(`GPL-3.0-or-later`), com o texto integral em [LICENSE](LICENSE).
+O código-fonte e os arquivos vetoriais publicados em `assets/` — o mascote, o
+Vagalume e a dupla — são software livre sob a **GNU General Public License v3.0
+ou posterior** (`GPL-3.0-or-later`), com o texto integral em [LICENSE](LICENSE).
 
 O projeto é mantido por **Cara Core Informática** (CNPJ 23.969.028/0001-37),
 sob responsabilidade de **Christian Vladimir Uhdre Mulato**, em Campo Largo,
 Paraná, Brasil.
 
-**CaraCore Farol** é denominação própria da Cara Core Informática. "Farol" é
-palavra de uso comum; o projeto não tem vínculo, patrocínio ou associação com
-personagens, empresas, produtos ou marcas de terceiros. A licença cobre o
-código e o vetor do mascote; a marca, o nome e a identidade visual permanecem
-reservados à Cara Core Informática (Leis nº 9.609/1998 e nº 9.610/1998).
+**CaraCore Farol**, **Vagalume** e **Farol** são denominações próprias da Cara
+Core Informática. "Farol" e "vagalume" são palavras de uso comum; o projeto não
+tem vínculo, patrocínio ou associação com personagens, empresas, produtos ou
+marcas de terceiros. A licença cobre o código e os vetores; a marca, o nome e a
+identidade visual permanecem reservados à Cara Core Informática (Leis nº
+9.609/1998 e nº 9.610/1998).
 
 ## Como contribuir
 
