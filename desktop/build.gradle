@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Cara Core Informatica - Christian Vladimir Uhdre Mulato
+
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    implementation 'org.xerial:sqlite-jdbc:3.51.2.0'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

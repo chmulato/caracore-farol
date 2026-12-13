@@ -305,3 +305,34 @@ futuro é declarado como tal, nunca com hash inventado.
 - Este próprio registro é o commit seguinte, só de documentação, e também é
   enviado; não altera código, página ou testes. O HEAD final é conferido no
   relatório de entrega.
+
+## 2026-12-13 — Migração para Java + Gradle nas duas frentes
+
+- Decisão oficial: **Vagalume (Android) e Farol (Desktop) são Java**, sob uma
+  única construção **Gradle multi-projeto**. Os `pom.xml` da raiz e de
+  `desktop/` foram removidos; não há dois sistemas de build concorrentes.
+- `settings.gradle` declara os projetos `:desktop` e `:android`; o
+  `build.gradle` da raiz aplica `java-library` aos dois, fixa
+  `sourceCompatibility`/`targetCompatibility` em Java 21, codificação UTF-8 e
+  `useJUnitPlatform()`.
+- Wrapper versionado: `gradlew`, `gradlew.bat`,
+  `gradle/wrapper/gradle-wrapper.jar` e `gradle-wrapper.properties` apontando
+  para a distribuição 8.11.1 (a mesma já presente no cache local); o
+  `.gitattributes` fixa LF no `gradlew` e CRLF no `gradlew.bat`.
+- `desktop/build.gradle` preserva `sqlite-jdbc` e `junit-jupiter`; os 23
+  arquivos Java e os 28 testes do Farol continuam intactos.
+- `android/build.gradle` usa `java-library` com um módulo Java do **Vagalume**
+  (`br.com.caracore.farol.vagalume.Vagalume`) e 1 teste; compila e testa sem
+  Android SDK instalado. A transição futura para o Android Gradle Plugin troca
+  apenas esse arquivo: `com.android.application` no lugar de `java-library`,
+  `sourceCompatibility`/`targetCompatibility` nas versões aceitas pelo AGP e
+  fontes mantidas em `src/main/java`, sem mudar de linguagem.
+- `README_nerd.md`, `desktop/README.md`, `android/README.md` e
+  `CONTRIBUTING.md` passam a instruir `./gradlew test` (no Windows,
+  `gradlew.bat test`); o `.gitignore` ganha o comentário que preserva o wrapper.
+  `README.md` e `docs/index.html` seguem intactos, sem jargão.
+- Validação: `./gradlew clean build` = `BUILD SUCCESSFUL`; `./gradlew test
+  --no-build-cache --rerun-tasks` executou 29 casos (28 do Farol e 1 do
+  Vagalume), 0 falhas, 0 erros e 0 ignorados. 25/25 fontes Java com SPDX;
+  `LICENSE` íntegra (`sha256 3972dc97…`); sem `CNAME`; UTF-8 sem BOM.
+- Commit assinado e push: registrados na entrada seguinte.

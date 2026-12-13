@@ -34,7 +34,8 @@ invalidados por causa dela.
 
 1. Abra uma branch a partir de `master`.
 2. Faça commits pequenos, cada um assinado com `git commit -s`.
-3. Rode `mvn test` e garanta a suíte verde antes de abrir o pull request.
+3. Rode `./gradlew test` (no Windows, `gradlew.bat test`) e garanta a suíte
+   verde antes de abrir o pull request.
 4. Descreva no pull request o que muda, por que muda e como foi testado.
 
 ## Cabeçalho obrigatório nos fontes

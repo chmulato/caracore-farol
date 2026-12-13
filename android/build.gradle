@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Cara Core Informatica - Christian Vladimir Uhdre Mulato
+
+// Vagalume: perna movel do CaraCore Farol, escrita em Java.
+//
+// Este modulo usa java-library para compilar e testar a logica portavel do
+// Vagalume na maquina de desenvolvimento, sem exigir o Android SDK instalado.
+// A transicao futura para o Android Gradle Plugin (AGP) troca somente este
+// arquivo: o plugin 'com.android.application' substitui 'java-library',
+// 'sourceCompatibility'/'targetCompatibility' passam a apontar para as versoes
+// aceitas pelo AGP e a pasta de fontes continua em src/main/java. O codigo
+// Java ja escrito nao muda de linguagem nessa transicao.
+
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

@@ -5,13 +5,14 @@
 
 # Farol (Desktop)
 
-Modulo Maven da perna fixa do CaraCore Farol, para Windows 10/11 e Linux.
+Modulo Gradle da perna fixa do CaraCore Farol, para Windows 10/11 e Linux.
 
 - `src/main/java`: nucleo comum, HUD, ponte SPP, correio e persistencia SQLite
   WAL.
 - `src/test/java`: 28 casos da suite.
-- Requisitos: JDK 21 e Maven 3.9+.
-- Na raiz do repositorio, `mvn test` monta este modulo e roda a suite.
+- Requisitos: JDK 21; o wrapper do Gradle vem versionado na raiz.
+- Na raiz do repositorio, `./gradlew test` (ou `gradlew.bat test`) monta este
+  modulo e roda a suite; `./gradlew build` compila as duas frentes.
 
 O nucleo atual implementa o marcador, o protocolo e o `RastreadorCorreio`
 sobre `CanalDeCorreio`; o transporte SMTP/IMAP e previsto atras da interface e

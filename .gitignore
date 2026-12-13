@@ -1,6 +1,6 @@
 # ============================================================================
 # CARACORE FAROL - .GITIGNORE
-# Duas pernas: Farol (Java/Maven, em desktop/) e Vagalume (Android, em android/).
+# Duas pernas: Farol (Java, em desktop/) e Vagalume (Java, em android/), sob Gradle.
 # O que e gerado se recria sozinho; o que e segredo nao tem segunda copia.
 # ============================================================================
 
@@ -18,7 +18,9 @@ credentials/
 keystore.properties
 local.properties
 
-# --- Java / Maven ------------------------------------------------------------
+# --- Java / Gradle -----------------------------------------------------------
+# O wrapper do Gradle e versionado: gradlew, gradlew.bat e
+# gradle/wrapper/gradle-wrapper.jar nao sao ignorados.
 target/
 *.class
 *.jar

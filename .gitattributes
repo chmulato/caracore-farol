@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Cara Core Informatica - Christian Vladimir Uhdre Mulato
+
+# O lancador do Gradle roda no bash e exige LF; o .bat exige CRLF.
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+
+# O jar do wrapper e binario.
+*.jar binary

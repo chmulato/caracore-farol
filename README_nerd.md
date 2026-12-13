@@ -13,8 +13,8 @@ apoio externo é opcional e usa a conta de e-mail do próprio usuário.
 
 | Lado | Nome | Papel | Base técnica | Estado |
 | --- | --- | --- | --- | --- |
-| **Android** | **Vagalume** | perna móvel; reúne **Eco + Gasparzinho** | Kotlin/Android padrão, SMS nativo, varredura BLE/Wi-Fi e socket/ponte serial Bluetooth **RFCOMM / SPP** | aplicativo ainda não publicado |
-| **Desktop** | **Farol** | perna fixa; reúne **Gaspar + HUD** | receptor Bluetooth **RFCOMM / SPP**, rastreador assíncrono de correio fora de banda (transporte **SMTP/IMAP previsto**), persistência **SQLite WAL** e HUD/protetor de tela | núcleo Java 21 implementado; aplicativo desktop não publicado |
+| **Android** | **Vagalume** | perna móvel; reúne **Eco + Gasparzinho** | módulo **Java** no Gradle, com SMS nativo, varredura BLE/Wi-Fi e socket/ponte serial Bluetooth **RFCOMM / SPP** | módulo Java compila e testa; aplicativo ainda não publicado |
+| **Desktop** | **Farol** | perna fixa; reúne **Gaspar + HUD** | receptor Bluetooth **RFCOMM / SPP**, rastreador assíncrono de correio fora de banda (transporte **SMTP/IMAP previsto**), persistência **SQLite WAL** e HUD/protetor de tela | núcleo Java 21 sob Gradle implementado e testado; aplicativo desktop não publicado |
 
 As frentes originais continuam rastreáveis:
 
@@ -27,10 +27,11 @@ As frentes originais continuam rastreáveis:
 - Licença: `GPL-3.0-or-later`, com DCO (`git commit -s`) a partir de
   2026-12-13.
 - Horizonte de trabalho: **2028**.
-- Estado desta base: núcleo Java 21 testado. **Nenhum aplicativo Android ou
-  desktop foi publicado**; as tecnologias dos dois lados são o desenho-alvo, não
-  código presente neste repositório. Nada neste documento deve ser lido como
-  binário disponível.
+- Estado desta base: as duas frentes são **Java**, compiladas pelo mesmo build
+  **Gradle multi-projeto**. O núcleo do Farol tem 28 testes; o módulo do
+  Vagalume compila e testa em Java puro, sem Android SDK. **Nenhum aplicativo
+  Android ou desktop foi publicado**; o aplicativo Android completo continua
+  desenho-alvo. Nada neste documento deve ser lido como binário disponível.
 
 ## 2. Zero hardware extra
 
@@ -41,8 +42,8 @@ As frentes originais continuam rastreáveis:
 - **Zero hardware externo:** nenhum acessório do projeto é necessário; o
   Vagalume usa os rádios do celular e o Farol usa o Bluetooth do computador.
 - **Vagalume (Android):** smartphone padrão, com SMS nativo pelo chip,
-  Bluetooth e Wi-Fi. O aplicativo previsto usa Kotlin/Android padrão, sem placa,
-  dongle, modem ou roteador Wi-Fi dedicado.
+  Bluetooth e Wi-Fi. O código da frente móvel é **Java**, no módulo `android/`
+  do mesmo build, sem placa, dongle, modem ou roteador Wi-Fi dedicado.
 - **Farol (Desktop):** Windows 10/11 ou Linux com Bluetooth; o projeto não pede
   hardware adicional. O rádio do próprio computador faz o enlace.
 - Enlace pelo perfil serial Bluetooth clássico (**RFCOMM / SPP**), após um
@@ -62,7 +63,7 @@ As frentes originais continuam rastreáveis:
 ```text
 +--------------------------------------+
 | Vagalume (Android)                   |
-| Kotlin/Android padrao                |
+| Java (Gradle)                        |
 | - SMS nativo                         |
 | - varredura BLE/Wi-Fi                |
 | - socket/ponte RFCOMM/SPP            |
@@ -83,7 +84,7 @@ As frentes originais continuam rastreáveis:
 
 | Lado | Tecnologia prevista | Responsabilidade |
 | --- | --- | --- |
-| **Android — Vagalume** | Kotlin/Android padrão; SMS nativo; varredura BLE/Wi-Fi; socket/ponte serial Bluetooth RFCOMM/SPP | ler o que o Android permite, conversar com o SMS do chip e enviar eventos pela ponte pareada |
+| **Android — Vagalume** | Java no Gradle; SMS nativo; varredura BLE/Wi-Fi; socket/ponte serial Bluetooth RFCOMM/SPP | ler o que o Android permite, conversar com o SMS do chip e enviar eventos pela ponte pareada |
 | **Desktop — Farol** | núcleo Java 21; receptor RFCOMM/SPP; correio fora de banda (SMTP/IMAP previsto); SQLite WAL; HUD Java2D | receber o stream pareado, operar o correio assíncrono, persistir e desenhar a camada visual |
 
 Os pacotes `ponte`, `correio` e `comum` são portáveis entre desktop e Android:
@@ -102,12 +103,13 @@ O repositório separa as duas pernas e mantém a governança na raiz:
 
 | Caminho | Conteúdo |
 | --- | --- |
-| raiz | `LICENSE`, `CONTRIBUTING.md`, `README.md`, `README_nerd.md`, `docs/`, `assets/`, `.gitignore` e o `pom.xml` agregador |
-| `desktop/` | módulo Maven do **Farol**: `pom.xml`, `src/main/java` e `src/test/java`; `mvn test` na raiz monta este módulo |
-| `android/` | marcador de escopo do **Vagalume**, com README licenciado; ainda sem Gradle, Kotlin ou binário |
+| raiz | `LICENSE`, `CONTRIBUTING.md`, `README.md`, `README_nerd.md`, `docs/`, `assets/`, `.gitignore`, `settings.gradle`, `build.gradle` e o wrapper (`gradlew`, `gradlew.bat`, `gradle/`) |
+| `desktop/` | módulo Gradle do **Farol**: `build.gradle`, `src/main/java` e `src/test/java`; `./gradlew test` na raiz monta este módulo |
+| `android/` | módulo Gradle do **Vagalume** em Java (`java-library`): `build.gradle`, `src/main/java` e `src/test/java`; compila e testa sem Android SDK |
 
-O módulo desktop mantém os 23 arquivos Java com SPDX e os 28 testes; a perna
-Android é desenho-alvo, não código presente.
+O módulo desktop mantém os 23 arquivos Java com SPDX e os 28 testes; o módulo
+android soma duas fontes Java com SPDX e 1 teste. O aplicativo Android completo
+continua desenho-alvo.
 
 ## 4. Contratos implementados
 
@@ -203,12 +205,14 @@ CREATE INDEX idx_eventos_quando ON eventos (quando_ms DESC, id DESC);
 
 ## 6. Base implementada
 
-Requisitos: **JDK 21** e **Maven 3.9+**. O comando é executado na raiz do
-repositório e monta o módulo `desktop/`.
+Requisitos: **JDK 21** e o **Gradle Wrapper** versionado (distribuição 8.11.1).
+O comando é executado na raiz do repositório e monta as duas frentes.
 
 ```bash
-mvn test
+./gradlew test
 ```
+
+No Windows, `gradlew.bat test`. Para compilar e testar tudo, `./gradlew build`.
 
 | Pacote | Conteúdo |
 | --- | --- |
@@ -222,13 +226,17 @@ O `RastreadorCorreio` já implementa o marcador, o protocolo e a sincronização
 sobre `CanalDeCorreio`; o transporte **SMTP/IMAP é apenas previsto** e ainda não
 existe cliente de rede de e-mail no código.
 
-A suíte cobre 28 casos: HUD e renderização, ida e volta do quadro SPP com UTF-8,
-recusa de quadro adulterado, envio e coleta de correio e SQLite WAL real em
-diretório temporário.
+A suíte do Farol cobre 28 casos: HUD e renderização, ida e volta do quadro SPP
+com UTF-8, recusa de quadro adulterado, envio e coleta de correio e SQLite WAL
+real em diretório temporário. O módulo `android/` acrescenta 1 caso que confirma
+a identidade do Vagalume; `./gradlew test` fecha 29 casos, 0 falhas e 0 erros.
 
-O diretório `android/` contém apenas o escopo do **Vagalume**: não há projeto
-Gradle, fontes Kotlin nem binário. O código presente implementa o núcleo comum e
-os módulos de desktop em `desktop/`.
+O diretório `android/` é o módulo Java do **Vagalume** (`java-library`): compila
+e testa no mesmo build, sem Android SDK. A transição para o Android Gradle Plugin
+troca apenas o `build.gradle` do módulo: o plugin `com.android.application`
+substitui `java-library`, `sourceCompatibility`/`targetCompatibility` passam a
+apontar para as versões aceitas pelo AGP e as fontes continuam em
+`src/main/java`, sem mudar de linguagem.
 
 ## 7. Endereços públicos e CDNs (sem DNS próprio)
 

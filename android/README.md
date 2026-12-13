@@ -5,8 +5,7 @@
 
 # Vagalume (Android) - escopo
 
-Diretorio reservado para a perna movel do CaraCore Farol. Ainda nao contem
-projeto Gradle, fontes Kotlin, manifesto Android nem dependencias.
+Modulo Gradle da perna movel do CaraCore Farol, escrito em Java.
 
 ## Papel no sistema ponto a ponto local-first
 
@@ -19,7 +18,14 @@ projeto Gradle, fontes Kotlin, manifesto Android nem dependencias.
 
 ## Estado
 
-Este e um marcador de escopo para o horizonte 2028. O aplicativo nao foi
-publicado e nao ha binario disponivel. Quando o projeto Android existir, ele
-tera README, build e instrucoes proprios neste diretorio, sob a mesma licenca
-`GPL-3.0-or-later` e o mesmo DCO do restante do repositorio.
+- `src/main/java`: identidade da perna movel em
+  `br.com.caracore.farol.vagalume.Vagalume`.
+- `src/test/java`: 1 caso que confirma a identidade do Vagalume.
+- O modulo usa `java-library` para compilar e testar na maquina de
+  desenvolvimento, sem exigir o Android SDK instalado.
+- A transicao futura para o Android Gradle Plugin troca apenas o
+  `build.gradle` deste modulo: o plugin `com.android.application` substitui
+  `java-library`, `sourceCompatibility`/`targetCompatibility` passam a apontar
+  para as versoes aceitas pelo AGP e as fontes continuam em `src/main/java`,
+  sem mudar de linguagem.
+- O aplicativo nao foi publicado e nao ha binario disponivel.

@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Cara Core Informatica - Christian Vladimir Uhdre Mulato
+
+rootProject.name = 'caracore-farol'
+
+include ':desktop'
+include ':android'
