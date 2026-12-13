@@ -170,6 +170,8 @@ endereços padrão abaixo:
 
 | Uso | Endereço |
 | --- | --- |
+| Página do projeto (GitHub Pages) | <https://chmulato.github.io/caracore-farol/> |
+| Mascote na página | <https://chmulato.github.io/caracore-farol/assets/mascote-farol.svg> |
 | Repositório | <https://github.com/chmulato/caracore-farol> |
 | Git (clone) | <https://github.com/chmulato/caracore-farol.git> |
 | Arquivo bruto (GitHub) | <https://raw.githubusercontent.com/chmulato/caracore-farol/master/assets/mascote-farol.svg> |
@@ -181,6 +183,10 @@ Enquanto não houver etiqueta de versão, os endereços apontam para a branch
 `master`, que é móvel. Para cache imutável, troque `master` pela etiqueta
 `@vX.Y.Z` quando ela existir. Se um DNS próprio for aprovado, ele entra apenas
 nesta seção.
+
+A página é publicada pelo GitHub Pages a partir de `master`/`docs`, sem `CNAME`
+e sem domínio próprio. Para não depender de CDN externo, o mascote usado pela
+página é uma cópia idêntica do vetor: `docs/assets/mascote-farol.svg`.
 
 Uso em HTML:
 

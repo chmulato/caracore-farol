@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Copyright (C) 2026 Cara Core Informatica - Christian Vladimir Uhdre Mulato
+
+  Mascote do CaraCore Farol. Desenho vetorial proprio da Cara Core Informatica.
+  "CaraCore Farol" e denominacao propria, sem vinculo com personagens, empresas
+  ou marcas de terceiros. A licenca GPL cobre este arquivo vetorial; a marca, o
+  nome e a identidade visual permanecem reservados.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"
+     role="img" aria-labelledby="titulo-farol descricao-farol">
+  <title id="titulo-farol">CaraCore Farol</title>
+  <desc id="descricao-farol">Farol estilizado com feixe de luz em azul, amarelo e vermelho.</desc>
+
+  <circle cx="256" cy="256" r="248" fill="#0B132B"/>
+  <circle cx="256" cy="256" r="236" fill="none" stroke="#24345C" stroke-width="4"/>
+
+  <g opacity="0.92">
+    <path d="M256 248 L440 130 L440 196 Z" fill="#1565C0"/>
+    <path d="M256 248 L460 232 L460 300 Z" fill="#F9A825"/>
+    <path d="M256 248 L440 340 L440 410 Z" fill="#C62828"/>
+  </g>
+
+  <circle cx="256" cy="248" r="30" fill="#F9A825" opacity="0.18"/>
+  <circle cx="256" cy="248" r="12" fill="#FFE6A3"/>
+
+  <path d="M238 258 L274 258 L286 400 L226 400 Z" fill="#E9EEF8"/>
+  <path d="M234.5 300 L277.5 300 L280 330 L232 330 Z" fill="#C62828"/>
+  <path d="M230.2 350 L281.8 350 L284.3 380 L227.7 380 Z" fill="#C62828"/>
+  <rect x="206" y="400" width="100" height="18" rx="9" fill="#E9EEF8"/>
+  <rect x="238" y="236" width="36" height="24" rx="3" fill="#E9EEF8"/>
+  <rect x="242" y="241" width="8" height="12" rx="1" fill="#F9A825"/>
+  <rect x="254" y="241" width="8" height="12" rx="1" fill="#1565C0"/>
+  <rect x="266" y="241" width="4" height="12" rx="1" fill="#C62828"/>
+  <path d="M234 236 Q256 196 278 236 Z" fill="#C62828"/>
+  <line x1="256" y1="196" x2="256" y2="184" stroke="#E9EEF8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="256" cy="180" r="5" fill="#F9A825"/>
+  <ellipse cx="256" cy="424" rx="64" ry="10" fill="#1E2A4A"/>
+</svg>

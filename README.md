@@ -73,6 +73,12 @@ A arquitetura, os formatos de mensagem, o esquema SQLite e os endereços públic
 estão em **[README_nerd.md](README_nerd.md)**. O histórico datado da oficina
 fica em **[docs/REGISTRO.md](docs/REGISTRO.md)**.
 
+A página pública do projeto está em
+**[chmulato.github.io/caracore-farol](https://chmulato.github.io/caracore-farol/)**,
+servida pelo GitHub Pages a partir de `master`/`docs`. Ainda não há domínio
+próprio nem `CNAME`; esse endereço é o oficial enquanto o DNS do Farol não
+existir.
+
 ## Vitrine e portfólio
 
 O CaraCore Farol é um **utilitário gratuito e aberto** que mostra, na prática,

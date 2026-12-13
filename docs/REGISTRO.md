@@ -53,3 +53,20 @@ futuro é declarado como tal, nunca com hash inventado.
 - Este próprio registro é o commit seguinte, só de documentação, também
   enviado; não altera código nem testes. O HEAD final é conferido no relatório
   de entrega.
+
+## 2026-12-13 — Página pública em GitHub Pages (`master`/`docs`)
+
+- GitHub Pages confirmado publicando de `master`, pasta `/docs`, com HTTPS
+  forçado e **sem `CNAME`** — nenhum domínio próprio é declarado enquanto o DNS
+  não existir.
+- `docs/index.html` criado em UTF-8 puro, sem BOM: apresentação leiga do
+  CaraCore Farol (horizonte 2028, `GPL-3.0-or-later`, Android pareado por
+  Bluetooth ao desktop, sem hardware extra), as três cores, estado honesto da
+  base e CTA para CaraCore PDV, Ink Agenda, CaraCore Hub e CaraCore CSO.
+- `docs/assets/mascote-farol.svg` criado como cópia idêntica do vetor de
+  `assets/` (mesmo SHA-256), para a página não depender de CDN externo.
+- `README.md` e `README_nerd.md` apontam para o endereço oficial
+  `https://chmulato.github.io/caracore-farol/`.
+- Testes da árvore: 28 executados, 0 falhas, 0 erros.
+- Envio ao remoto autorizado nesta rodada; a prova com o hash real é
+  registrada na entrada seguinte, depois do push.
