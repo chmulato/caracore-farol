@@ -1,6 +1,6 @@
 # ============================================================================
 # CARACORE FAROL - .GITIGNORE
-# Stack: Java/Maven, Android/Gradle, Python, Node e SQLite.
+# Duas pernas: Farol (Java/Maven, em desktop/) e Vagalume (Android, em android/).
 # O que e gerado se recria sozinho; o que e segredo nao tem segunda copia.
 # ============================================================================
 
@@ -21,31 +21,24 @@ local.properties
 # --- Java / Maven ------------------------------------------------------------
 target/
 *.class
-hs_err_pid*.log
-replay_pid*.log
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+*.war
+hs_err_pid*
+replay_pid*
 
 # --- Android / Gradle --------------------------------------------------------
 .gradle/
 build/
-captures/
-.externalNativeBuild/
+**/build/
+*.apk
+*.aab
+*.ap_
+*.dex
 .cxx/
-*.iml
-.idea/
+captures/
 
-# --- Python ------------------------------------------------------------------
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-
-# --- Node --------------------------------------------------------------------
-node_modules/
-npm-debug.log*
-yarn-error.log*
-
-# --- SQLite: bases locais e jornal WAL ---------------------------------------
+# --- Banco local e dados temporarios ----------------------------------------
 *.db
 *.db-wal
 *.db-shm
@@ -53,19 +46,36 @@ yarn-error.log*
 *.sqlite3
 *.sqlite-wal
 *.sqlite-shm
-
-# --- Artefatos locais de build ----------------------------------------------
-out/
-dist/*.apk
-dist/*.exe
-dist/*.zip
-
-# --- Temporarios e sistema ---------------------------------------------------
-*.tmp
-*.bak
-*.swp
 *.log
-.DS_Store
+tmp/
+temp/
+
+# --- IDEs e editores ---------------------------------------------------------
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.qoder/
+.cursor/
+
+# --- Sistemas operacionais ---------------------------------------------------
 Thumbs.db
-desktop.ini
-$RECYCLE.BIN/
+Desktop.ini
+ehthumbs.db
+.DS_Store
+
+# --- Saidas locais de empacotamento -----------------------------------------
+out/
+dist/
+
+# --- Ferramentas auxiliares --------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+node_modules/
+npm-debug.log*
+yarn-error.log*

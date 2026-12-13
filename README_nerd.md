@@ -96,6 +96,19 @@ quadro, de correio e de CRC continuam os mesmos.
 O transporte da dupla é Bluetooth **clássico** RFCOMM/SPP. A varredura BLE é
 apenas leitura de anúncios próximos; não é o canal que leva os quadros.
 
+### 3.1 Arranjo do repositório
+
+O repositório separa as duas pernas e mantém a governança na raiz:
+
+| Caminho | Conteúdo |
+| --- | --- |
+| raiz | `LICENSE`, `CONTRIBUTING.md`, `README.md`, `README_nerd.md`, `docs/`, `assets/`, `.gitignore` e o `pom.xml` agregador |
+| `desktop/` | módulo Maven do **Farol**: `pom.xml`, `src/main/java` e `src/test/java`; `mvn test` na raiz monta este módulo |
+| `android/` | marcador de escopo do **Vagalume**, com README licenciado; ainda sem Gradle, Kotlin ou binário |
+
+O módulo desktop mantém os 23 arquivos Java com SPDX e os 28 testes; a perna
+Android é desenho-alvo, não código presente.
+
 ## 4. Contratos implementados
 
 ### 4.1 Ponte Bluetooth SPP
@@ -190,7 +203,8 @@ CREATE INDEX idx_eventos_quando ON eventos (quando_ms DESC, id DESC);
 
 ## 6. Base implementada
 
-Requisitos: **JDK 21** e **Maven 3.9+**.
+Requisitos: **JDK 21** e **Maven 3.9+**. O comando é executado na raiz do
+repositório e monta o módulo `desktop/`.
 
 ```bash
 mvn test
@@ -212,9 +226,9 @@ A suíte cobre 28 casos: HUD e renderização, ida e volta do quadro SPP com UTF
 recusa de quadro adulterado, envio e coleta de correio e SQLite WAL real em
 diretório temporário.
 
-Este repositório não contém projeto Gradle Android nem fontes Kotlin: o lado
-**Vagalume** ainda é desenho de arquitetura e contratos. O código presente
-implementa o núcleo comum e os módulos de desktop.
+O diretório `android/` contém apenas o escopo do **Vagalume**: não há projeto
+Gradle, fontes Kotlin nem binário. O código presente implementa o núcleo comum e
+os módulos de desktop em `desktop/`.
 
 ## 7. Endereços públicos e CDNs (sem DNS próprio)
 

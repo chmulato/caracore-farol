@@ -236,3 +236,20 @@ futuro é declarado como tal, nunca com hash inventado.
 - Validação da árvore: UTF-8 sem BOM, LICENSE `GPL-3.0-or-later`, SPDX 23/23,
   sem `CNAME` e 28 testes com 0 falhas. Commit assinado e Pages conferidos no
   relatório de entrega.
+
+## 2026-12-13 — Rearranjo profissional: Desktop e Android
+
+- `.gitignore` reorganizado por stack (Java/Maven, Android/Gradle, SQLite,
+  IDEs e sistemas operacionais), com exceção explícita para preservar
+  `gradle-wrapper.jar` se o wrapper Android vier a ser usado.
+- O `pom.xml` da raiz virou agregador de governança; o módulo `desktop/`
+  recebeu `pom.xml` e `src/` por `git mv`, mantendo `mvn test` na raiz.
+- Os 23 arquivos Java seguem com SPDX `GPL-3.0-or-later`; a suíte permanece
+  com 28 testes, 0 falhas e `BUILD SUCCESS`.
+- `android/README.md` registra o escopo do Vagalume para 2028, sem projeto
+  Gradle, fontes Kotlin, dependências ou binário inventados.
+- `README_nerd.md` documenta o arranjo `desktop/` + `android/`, o modelo P2P
+  local-first e a honestidade do transporte SMTP/IMAP (previsto, não
+  implementado); `README.md` e `docs/index.html` seguem sem jargão.
+- Este registro integra o commit do rearranjo; o HEAD final e o build do GitHub
+  Pages são conferidos no relatório de entrega.
