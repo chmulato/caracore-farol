@@ -357,3 +357,23 @@ futuro é declarado como tal, nunca com hash inventado.
 - Este próprio registro é o commit seguinte, só de documentação, e também é
   enviado; não altera código, página ou testes. O HEAD final é conferido no
   relatório de entrega.
+
+## 2026-12-13 — Domínio próprio `farol.caracore.com.br`
+
+- `docs/CNAME` criado com o conteúdo exato `farol.caracore.com.br`, em UTF-8
+  sem BOM e com quebra de linha LF; não há outro `CNAME` na raiz e o
+  `.gitignore` não bloqueia o arquivo.
+- DNS conferido antes do envio: `farol.caracore.com.br` resolve para
+  `2606:50c0:8001::153`, endereço do GitHub Pages, coerente com o `CNAME` para
+  `chmulato.github.io`.
+- GitHub Pages pela API autenticada: branch padrão `master`, publicação de
+  `master`/`docs` e `cname` = `farol.caracore.com.br`. A primeira tentativa de
+  forçar HTTPS foi recusada com `The certificate does not exist yet`
+  (HTTP 404); o certificado ficou em `authorization_pending`. O HTTPS forçado
+  será ligado quando o certificado for aprovado.
+- `README_nerd.md` §7 passa a listar o domínio próprio como endereço principal,
+  com `chmulato.github.io` como alternativa; `README.md` e `docs/index.html`
+  seguem intactos e sem jargão. O `<link rel="canonical">` da página ainda
+  aponta para `chmulato.github.io`, ajuste que fica para pedido próprio.
+- Suíte: `./gradlew test` = `BUILD SUCCESSFUL` (29 casos, 0 falhas, 0 erros).
+- Commit assinado e push: registrados na entrada seguinte.

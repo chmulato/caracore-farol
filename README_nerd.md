@@ -238,18 +238,21 @@ substitui `java-library`, `sourceCompatibility`/`targetCompatibility` passam a
 apontar para as versões aceitas pelo AGP e as fontes continuam em
 `src/main/java`, sem mudar de linguagem.
 
-## 7. Endereços públicos e CDNs (sem DNS próprio)
+## 7. Domínio próprio, endereços públicos e CDNs
 
-Ainda **não existe DNS dedicado** do Farol (por exemplo,
-`farol.caracore.com.br` não está configurado). Até essa decisão, use os
-endereços padrão abaixo:
+O domínio próprio **`farol.caracore.com.br`** está configurado. No DNS de
+`caracore.com.br` (Registro.br), o registro `CNAME` aponta para
+`chmulato.github.io`; no repositório, `docs/CNAME` declara o mesmo nome ao
+GitHub Pages. A página é servida em <https://farol.caracore.com.br/>, e os
+endereços `chmulato.github.io` passam a redirecionar para o domínio próprio.
 
 | Uso | Endereço |
 | --- | --- |
-| Página do projeto (GitHub Pages) | <https://chmulato.github.io/caracore-farol/> |
-| Dupla na página | <https://chmulato.github.io/caracore-farol/assets/dupla-vagalume-farol.svg> |
-| Vagalume na página | <https://chmulato.github.io/caracore-farol/assets/vagalume.svg> |
-| Mascote na página | <https://chmulato.github.io/caracore-farol/assets/mascote-farol.svg> |
+| Página do projeto | <https://farol.caracore.com.br/> |
+| Dupla na página | <https://farol.caracore.com.br/assets/dupla-vagalume-farol.svg> |
+| Vagalume na página | <https://farol.caracore.com.br/assets/vagalume.svg> |
+| Mascote na página | <https://farol.caracore.com.br/assets/mascote-farol.svg> |
+| Alternativa (GitHub Pages) | <https://chmulato.github.io/caracore-farol/> |
 | Repositório | <https://github.com/chmulato/caracore-farol> |
 | Git (clone) | <https://github.com/chmulato/caracore-farol.git> |
 | Arquivo bruto (GitHub) | <https://raw.githubusercontent.com/chmulato/caracore-farol/master/assets/mascote-farol.svg> |
@@ -259,12 +262,13 @@ endereços padrão abaixo:
 
 Enquanto não houver etiqueta de versão, os endereços apontam para a branch
 `master`, que é móvel. Para cache imutável, troque `master` pela etiqueta
-`@vX.Y.Z` quando ela existir. Se um DNS próprio for aprovado, ele entra apenas
-nesta seção.
+`@vX.Y.Z` quando ela existir.
 
-A página é publicada pelo GitHub Pages a partir de `master`/`docs`, sem `CNAME`
-e sem domínio próprio. Para não depender de CDN externo, os vetores usados pela
-página são cópias idênticas dos originais: `docs/assets/mascote-farol.svg`,
+A página é publicada pelo GitHub Pages a partir de `master`/`docs`, com
+`docs/CNAME` fixando `farol.caracore.com.br`. O certificado TLS do domínio é
+emitido pelo próprio GitHub Pages; o HTTPS forçado é ligado quando ele fica
+pronto. Para não depender de CDN externo, os vetores usados pela página são
+cópias idênticas dos originais: `docs/assets/mascote-farol.svg`,
 `docs/assets/vagalume.svg` e `docs/assets/dupla-vagalume-farol.svg`.
 
 Uso em HTML:
