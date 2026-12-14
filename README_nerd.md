@@ -334,8 +334,8 @@ propostos: `RoteadorDeEnvelopes`, `FilaDeReenvio`, `GeradorDeIdentificador`,
 `ResumoDeEnvelope`, `SeletorDeRota`, `MaquinaDeCores`, `FatosDoEnlace`,
 `Orcamento`. Limite de módulo medido em `android/build.gradle`: o `:android` só
 declara as duas dependências de teste e **nenhuma** dependência de projeto, então
-o envelope do R4 mora no `:desktop` até a frente de telefonia abrir o item de
-custo correspondente.
+o resumo do R4 — que recebe o `EnvelopePonte` do `:desktop` — mora no `:desktop`
+até a frente de telefonia abrir o item de custo correspondente.
 
 Regras transversais aceitas como portão de qualquer onda: **T1** nenhum campo novo
 em `EnvelopePonte` por pedido de produto (mudança exige item na seção 3.2 e na
