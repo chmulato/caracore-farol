@@ -53,6 +53,11 @@ As frentes originais continuam rastreáveis:
 - Enlace pelo perfil serial Bluetooth clássico (**RFCOMM / SPP**), após um
   pareamento único feito pelo usuário. É o mesmo perfil usado por teclados e
   impressoras Bluetooth.
+- **Enlace bidirecional:** o perfil serial é um canal duplex, e o contrato da
+  dupla usa os dois sentidos. O Vagalume sobe `EVENTO`/`SMS`; quem recebe desce
+  `ACK` com o mesmo `identificador`; `PING` pode ser iniciado por qualquer lado.
+  Nada disso acopla a dupla a regra de negócio de terceiros: continua P2P
+  local-first, sem servidor central.
 - A varredura **BLE/Wi-Fi** usa o rádio do próprio celular; não exige
   associação a uma rede, internet ou roteador configurado. O que essa varredura
   entrega, e o que ela não entrega, está na seção 9.3.
@@ -73,12 +78,12 @@ As frentes originais continuam rastreáveis:
 | - socket/ponte RFCOMM/SPP            |
 +------------------+-------------------+
                    |
-                   | Bluetooth pareado (SPP, stream)
+                   | Bluetooth pareado (SPP, stream duplex nos dois sentidos)
                    v
 +--------------------------------------+
 | Farol (Desktop)                      |
 | Windows 10/11 ou Linux               |
-| - receptor RFCOMM/SPP                |
+| - receptor/emissor RFCOMM/SPP        |
 | - rastreador de correio fora de banda |
 | - persistencia SQLite WAL            |
 | - HUD e protetor de tela             |
@@ -88,8 +93,8 @@ As frentes originais continuam rastreáveis:
 
 | Lado | Tecnologia prevista | Responsabilidade |
 | --- | --- | --- |
-| **Android — Vagalume** | Java no Gradle; SMS nativo; varredura BLE/Wi-Fi; socket/ponte serial Bluetooth RFCOMM/SPP | ler o que o Android permite, conversar com o SMS do chip e enviar eventos pela ponte pareada |
-| **Desktop — Farol** | núcleo Java 21; receptor RFCOMM/SPP; correio fora de banda (SMTP/IMAP previsto); SQLite WAL; HUD Java2D | receber o stream pareado, operar o correio assíncrono, persistir e desenhar a camada visual |
+| **Android — Vagalume** | Java no Gradle; SMS nativo; varredura BLE/Wi-Fi; socket/ponte serial Bluetooth RFCOMM/SPP **duplex** | ler o que o Android permite, conversar com o SMS do chip, enviar eventos pela ponte pareada e tratar `PING`/`ACK` no sentido inverso |
+| **Desktop — Farol** | núcleo Java 21; transceptor RFCOMM/SPP; correio fora de banda (SMTP/IMAP previsto); SQLite WAL; HUD Java2D | receber e responder no stream pareado, operar o correio assíncrono nos dois sentidos, persistir e desenhar a camada visual |
 
 Os pacotes `ponte`, `correio` e `comum` são portáveis entre desktop e Android:
 não abrem janela, não enviam SMS e não discam. Os pacotes `hud` e `persistencia`
@@ -159,6 +164,21 @@ FAROL/1|TIPO|ID|QUANDO_MS|CRC32|CORPO_BASE64
 - `CRC32`: oito dígitos hexadecimais sobre o cabeçalho e o corpo em Base64.
 - `CORPO_BASE64`: texto UTF-8 em Base64, até 2.048 bytes antes da codificação.
 
+O mesmo quadro trafega **nos dois sentidos** do enlace — o perfil serial é duplex
+e o `CodificadorSpp` é simétrico (`codificar`, `decodificar`, `decodificarLote`):
+
+| Tipo | Direção | Uso |
+| --- | --- | --- |
+| `EVENTO` | Vagalume → Farol | fato observado que entra na base local |
+| `SMS` | Vagalume → Farol | evento lido no chip do aparelho do usuário |
+| `PING` | Vagalume ↔ Farol | sonda de enlace; qualquer ponta pode iniciar |
+| `ACK` | receptor → emissor | confirmação com o **mesmo** `identificador` do quadro confirmado |
+
+A confirmação é por envelope, não por conexão: reentrega em qualquer camada não
+duplica evento porque o `identificador` é a chave de idempotência da base. O
+laço automático de resposta (`PING` → `ACK` sem intervenção) ainda não tem
+código: é trabalho da Fase 2 do plano.
+
 Quadro com CRC divergente, cabeçalho desconhecido, tipo inválido ou campo
 faltando é recusado. O CRC32 protege contra corrupção de linha; **não é
 autenticação** — a confiança vem do pareamento Bluetooth.
@@ -184,7 +204,10 @@ FAROL/1/TIPO/ID/QUANDO_MS/CRC32
   conhecer o formato pode forjar um evento. A confiança do correio é a da conta
   de e-mail; um HMAC por instalação é evolução prevista, ainda não implementada.
 - O núcleo atual implementa o marcador, o protocolo e o `RastreadorCorreio`
-  sobre a interface `CanalDeCorreio` (`enviar` e `receber`). O transporte
+  sobre a interface `CanalDeCorreio` (`enviar` e `receber`). Os dois métodos
+  existem porque o canal de apoio também é **bidirecional**: a ponta que fala
+  envia o envelope marcado e a que atende coleta e filtra; `ACK` viaja pelo mesmo
+  caminho com o mesmo `identificador`. O transporte
   **SMTP/IMAP é previsto atrás dessa interface e ainda não está implementado**;
   não há cliente de rede de e-mail nesta base.
 
@@ -262,6 +285,21 @@ A suíte do Farol cobre 28 casos: HUD e renderização, ida e volta do quadro SP
 com UTF-8, recusa de quadro adulterado, envio e coleta de correio e SQLite WAL
 real em diretório temporário. O módulo `android/` acrescenta 1 caso que confirma
 a identidade do Vagalume; `./gradlew test` fecha 29 casos, 0 falhas e 0 erros.
+
+### 6.1 Dependências externas do build
+
+Inventário medido no grafo resolvido em 2026-12-14 — **três** artefatos, e só:
+
+| Artefato | Escopo Gradle | Licença (POM) | Papel |
+| --- | --- | --- | --- |
+| `org.xerial:sqlite-jdbc:3.51.2.0` | `implementation` (só `:desktop`) | Apache-2.0 | caderneta local do Farol (SQLite em WAL, idempotência por identificador) |
+| `org.junit.jupiter:junit-jupiter:5.10.2` | `testImplementation` (os dois módulos) | EPL-2.0 | os 29 casos; nada vai para o produto |
+| `org.junit.platform:junit-platform-launcher` | `testRuntimeOnly` (os dois módulos) | EPL-2.0 | lançador que o `useJUnitPlatform()` exige; versão **não declarada**, resolvida em **1.10.2** pela BOM do Jupiter |
+
+A justificativa escrita exigida pela regra de dependências — problema resolvido,
+alternativas consideradas e custo de manutenção de cada uma — está na
+**seção 6.1** de [docs/PLANO_DESENVOLVIMENTO.md](docs/PLANO_DESENVOLVIMENTO.md),
+junto da regra que barra biblioteca nova sem esse registro.
 
 O diretório `android/` é o módulo Java do **Vagalume** (`java-library`): compila
 e testa no mesmo build, sem Android SDK. A transição para o Android Gradle Plugin

@@ -130,6 +130,28 @@ GSM-7 em três segmentos concatenados). Regras que atravessam as fases:
    a dupla é plano de transporte/sinalização e devolve o envelope limpo ao
    consumidor.
 
+**Direcionalidade: a dupla é bidirecional.** A comunicação entre **Vagalume** e
+**Farol** suporta sinalização nos dois sentidos — troca de envelopes/eventos e
+sinais de controle e de confirmação — e o modelo P2P local-first não muda por
+isso: continua sem servidor central, sem conta obrigatória e sem acoplamento a
+regra de negócio de outros sistemas. Os quatro tipos já definidos em
+`br.com.caracore.farol.ponte.TipoDeMensagem`:
+
+| Tipo | Direção | Papel |
+| --- | --- | --- |
+| `EVENTO` | Vagalume → Farol | fato observado que entra na caderneta do Farol |
+| `SMS` | Vagalume → Farol | evento lido no chip do próprio aparelho (fonte de eventos) |
+| `PING` | Vagalume ↔ Farol (qualquer ponta pode iniciar) | sonda de enlace, alimenta a cor do feixe |
+| `ACK` | receptor → emissor | confirmação de recebimento com o **mesmo** `identificador` |
+
+O contrato é simétrico nos dois canais já testados: `CodificadorSpp` codifica e
+decodifica (inclusive em lote) e o `RastreadorCorreio` envia e coleta. A
+confirmação é por **envelope**, não por conexão — quem recebe grava o
+`identificador` e devolve `ACK` com o mesmo `identificador` —, de modo que
+reentrega por qualquer camada não duplica evento. O que ainda **não** existe é o
+laço automático de resposta (rotina que escuta `PING` e devolve `ACK` sem
+intervenção) e o soquete que leve esses quadros; ambos são trabalho de Fase 2.
+
 ## 4. Fases e marcos até 2028
 
 As datas são alvo de trabalho, não promessa de release.
@@ -158,8 +180,10 @@ As datas são alvo de trabalho, não promessa de release.
   **mDNS / DNS-SD**, acionada quando os dois estiverem na mesma rede e o
   pareamento serial não for necessário. Continua sendo enlace local, sem
   servidor da casa.
-- **Pronto quando:** duas pontas trocam quadros em aparelho físico, com
-  reconexão e idempotência provadas.
+- **Pronto quando:** duas pontas trocam quadros **nos dois sentidos** em aparelho
+  físico — subida de `EVENTO`/`SMS` e descida de `ACK` com o mesmo
+  `identificador`, com `PING` iniciável por qualquer lado —, com reconexão e
+  idempotência provadas.
 
 ### Fase 3 — Contingência fora de banda (2028, 1º semestre)
 
@@ -194,7 +218,11 @@ As datas são alvo de trabalho, não promessa de release.
 ## 6. Portões de qualidade
 
 - `./gradlew test` sem falhas nem erros; `./gradlew build` limpo.
-- Nenhuma dependência nova sem justificativa neste plano.
+- Nenhuma dependência nova sem justificativa neste plano (seção 6.1, com o
+  inventário medido das três que já existem).
+- Tipo novo de envelope só entra com **direção declarada** (Vagalume → Farol,
+  Farol → Vagalume ou ambos) e com o comportamento do receptor escrito na
+  seção 3.3.
 - SPDX em todo fonte, `LICENSE` íntegra e DCO em todo commit.
 - `README.md` e `docs/index.html` sem termos técnicos.
 - Registro datado com números medidos, nunca promessa.
@@ -202,6 +230,87 @@ As datas são alvo de trabalho, não promessa de release.
   decisão guardada só em pasta de ferramenta de IA/IDE conta como não decidida.
 - Camada de comunicação nova só entra com padrão aberto nomeado (RFC/3GPP) e com
   o envelope da seção 3.3 preservado.
+
+### 6.1 Justificativa escrita das dependências externas existentes
+
+A regra da seção 1 exige, para cada biblioteca externa, **problema resolvido**,
+**alternativas consideradas** e **custo de manutenção**. O inventário abaixo foi
+medido no grafo resolvido do Gradle (`./gradlew :desktop:dependencies
+--configuration runtimeClasspath` e `testRuntimeClasspath`, e o equivalente em
+`:android`) em 2026-12-14, lendo as licenças dos POMs em cache.
+
+**Inventário medido: 3 artefatos.** Dois foram nomeados na auditoria; o terceiro
+(`junit-platform-launcher`) aparece no grafo e passa a ter justificativa própria.
+Não há quarto artefato no build.
+
+#### `org.xerial:sqlite-jdbc:3.51.2.0` — `implementation`, só em `:desktop`
+
+- **Problema resolvido:** a caderneta do Farol precisa ser arquivo único,
+  consultável por instante e por tipo, com escrita resistente a queda de energia
+  e com **chave de idempotência** que não duplique evento reentregue. O
+  `BaseFarol` usa `PRAGMA journal_mode=WAL`, `synchronous=NORMAL`,
+  `busy_timeout=5000` e índice único sobre o identificador — comportamento que
+  arquivo texto não entrega e que a estação do usuário teria de reconstruir.
+- **Alternativas consideradas:** (1) H2 ou HSQLDB em arquivo — motores Java
+  puros, porém com pegada maior e o arquivo deixaria de ser o SQLite
+  copiável/inspecionável que o suporte da casa usa; (2) Derby embutido — veio
+  junto do JDK até o Java 9, saiu da distribuição, e o peso não se justifica
+  para quatro consultas; (3) formato próprio em JSON/CSV — transação, índice,
+  bloqueio e recuperação ficariam por nossa conta, o que significa reimplementar
+  journaling com uma pessoa mantendo; (4) JPA/Hibernate sobre SQLite — camada de
+  abstração pesada para o volume real do Farol e traria dependências transitivas
+  novas; (5) JNI próprio contra o SQLite — custo de manutenção inaceitável.
+- **Custo de manutenção:** uma linha de versão fixa no `desktop/build.gradle`.
+  O grafo de execução do `:desktop` traz **somente** este artefato, sem
+  transitivas. O `BaseFarolTest` abre SQLite real em diretório temporário, então
+  troca de versão é validada pela própria suíte. Risco específico declarado: o
+  jar embuta bibliotecas nativas por plataforma — trocar JDK ou sistema
+  operacional exige re-medir (inclusive no empacotamento). Licença lida no POM:
+  **Apache License 2.0**, tratada como compatível com a `GPL-3.0-or-later`
+  (classificação da FSF); a palavra final sobre distribuição é do dono.
+- **Saída registrada:** se um dia o SQLite pesar, o caminho é isolar o
+  `BaseFarol` atrás de uma interface (o desenho já separa `persistencia/`), não
+  reescrever o protocolo.
+
+#### `org.junit.jupiter:junit-jupiter:5.10.2` — `testImplementation`, nos dois módulos
+
+- **Problema resolvido:** os 29 casos precisam de asserção igual/lançamento,
+  `@TempDir` para o banco real, execução em plataforma e descoberta por
+  anotação. É o que sustenta o portão "sem regressão" da seção 6: recusa de
+  quadro adulterado, ida e volta do envelope, ordenação e contagem na base.
+- **Alternativas consideradas:** (1) JUnit 4 — API legada, sem `@TempDir`
+  nativo, e o Gradle pediria outra configuração de plataforma; (2) TestNG —
+  resolve, mas é menos padrão em projeto Java novo e não traz ganho para estes
+  casos; (3) AssertJ sobre JUnit — asserções encadeadas agradáveis ao custo de
+  mais uma biblioteca, enquanto a JDK e o Jupiter já cobrem o que os testes usam;
+  (4) scripts de teste sem framework — perderia a régua comparável que o registro
+  cita em cada passada.
+- **Custo de manutenção:** zero no produto (não entra em `implementation` e não
+  é empacotado). A versão é única para os dois módulos e a BOM
+  `org.junit:junit-bom:5.10.2` alinha `api`, `params` e `engine`, então atualizar
+  é mexer em uma string em cada `build.gradle` e rodar `--rerun-tasks
+  --no-build-cache`. Licença lida no POM: **Eclipse Public License v2.0**; como o
+  escopo é só teste, nada é distribuído com o Farol.
+
+#### `org.junit.platform:junit-platform-launcher` — `testRuntimeOnly`, nos dois módulos
+
+- **Por que está aqui:** a partir das versões atuais do Gradle, o lançador da
+  plataforma JUnit precisa estar no classpath de execução de teste; sem ele a
+  suíte não começa. É consequência de usar `useJUnitPlatform()`, não uma escolha
+  de funcionalidade.
+- **Alternativas consideradas:** declarar versão fixa (a BOM do Jupiter já
+  resolve **1.10.2**, e fixar por conta criaria risco de divergir da família) ou
+  usar outro motor de teste (não: os casos são Jupiter).
+- **Custo de manutenção:** zero no produto. A versão **não é nomeada** no
+  `build.gradle`; por isso este plano grava a versão **resolvida medida** (1.10.2
+  em 2026-12-14) e registra que, se a BOM sair do grafo, a responsabilidade pela
+  versão passa a ser nossa. Licença lida no POM: **Eclipse Public License v2.0**.
+
+**Regra para dependência nova:** abrir item nesta seção 6.1 com os três campos
+(problema resolvido, alternativas consideradas, custo de manutenção), a licença
+lida no POM, o escopo Gradle pretendido (`implementation`,
+`testImplementation`, `testRuntimeOnly`) e o efeito sobre a `GPL-3.0-or-later`.
+Sem esse item escrito, a dependência não entra no build.
 
 ## 7. Fora de escopo até 2028
 

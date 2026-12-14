@@ -563,3 +563,65 @@ futuro é declarado como tal, nunca com hash inventado.
 - Suíte: `./gradlew test --rerun-tasks --no-build-cache` = 29 casos, 0 falhas e
   0 erros; `./gradlew build` = `BUILD SUCCESSFUL`.
 - Commit assinado e push: registrados na entrada seguinte.
+
+## 2026-12-14 — Achados D1 e D2 do validador: direcionalidade e dependências
+
+- Fechamento da entrada anterior: `3e81dd5` foi enviado (`90ca978..3e81dd5`,
+  avanço rápido), `origin/master` == `HEAD`, árvore limpa, 29/29 commits com
+  `Signed-off-by:` no censo commit a commit e build do Pages **built** para o
+  próprio `3e81dd5` (sem o atraso de rótulo visto antes). No ar, `/` = 18.904 B
+  (`f42f46a9…`) e `/REGISTRO.md` = 34.305 B (`189c1303…`) batem com os blobs do
+  `HEAD`; três entradas datadas de 2026-12-14.
+- **D1 — direcionalidade explícita.** A dupla passa a declarar, nos três
+  documentos técnicos, que a comunicação **Vagalume ↔ Farol é bidirecional por
+  contrato**: `EVENTO` e `SMS` sobem do Vagalume para o Farol; `ACK` desce do
+  receptor para o emissor com o **mesmo** `identificador`; `PING` pode ser
+  iniciado por qualquer lado. Em `AGENTS.md` a declaração entra na §1
+  (identidade e fronteiras), na tabela de direção da §4 e na tabela "existe hoje ×
+  é contrato"; no plano, na §3.3 com a tabela de tipos; na especificação, na §2
+  (novo item "Enlace bidirecional"), no diagrama da §3 (`stream duplex`,
+  transceptor em vez de só receptor), na §4.1 (tabela de direção) e na §4.2 (o
+  canal de correio tem `enviar` **e** `receber` pelo mesmo motivo).
+- Prova citada, não presumida: `CodificadorSpp` é simétrico (`codificar`,
+  `decodificar`, `decodificarLote`) e os casos `quadroComCorpoVazioFunciona`
+  (`PING`), `loteIgnoraLinhasVazias` (`ACK` + `EVENTO`), `crcRecusaCorpoAlterado`
+  (`SMS`) e os registros de `PING`/`ACK` em `BaseFarolTest` existem no código
+  testado. O que **não** existe — e passa a estar escrito como contrato: o laço
+  automático que escuta `PING` e devolve `ACK` sem intervenção, e o soquete que
+  leva esses quadros (Fase 2). A Fase 2 teve o critério de pronto reescrito para
+  exigir os **dois sentidos** em aparelho físico.
+- O achado não abre porta para negócio de terceiros: a bidirecionalidade fica
+  dentro do plano de transporte/sinalização, em P2P local-first, sem servidor
+  central, e a §6 do plano ganhou o portão "tipo novo só entra com direção
+  declarada e comportamento do receptor escrito".
+- **D2 — justificativa escrita das dependências externas.** O inventário foi
+  **medido** no grafo resolvido do Gradle, com licenças lidas dos POMs em cache:
+  o build tem **três** artefatos, não dois. Além dos dois nomeados na auditoria,
+  existe `org.junit.platform:junit-platform-launcher` em `testRuntimeOnly` nos
+  dois módulos — declarado **sem versão** e resolvido em **1.10.2** pela BOM do
+  Jupiter, consequência do `useJUnitPlatform()`. Cada um dos três ganhou
+  problema resolvido, alternativas consideradas (quatro ou cinco por item) e
+  custo de manutenção em `docs/PLANO_DESENVOLVIMENTO.md` §6.1, com a licença
+  Apache-2.0 (SQLite JDBC) e EPL-2.0 (os dois itens de teste), o efeito sobre a
+  `GPL-3.0-or-later` e a regra que barra dependência nova sem esse registro.
+- A especificação passa a ter a §6.1 própria, com o quadro dos três artefatos, a
+  coluna de escopo Gradle e a referência à justificativa do plano — memória
+  aberta, portanto, e não só resposta de auditoria.
+- Tamanhos e hashes medidos nesta passada: `AGENTS.md` 209 linhas / 13.529 B /
+  `sha256 38345e8f…` (era 185 linhas); `README_nerd.md` 472 linhas / 26.645 B /
+  `sha256 9757a796…` (era 434); `docs/PLANO_DESENVOLVIMENTO.md` 322 linhas /
+  18.760 B / `sha256 207eb5c5…` (era 213).
+- Vitrine leiga intocada: `git diff -- README.md docs/index.html` = **vazio**,
+  com varredura dos 19 termos proibidos em texto visível = **0** nos dois
+  arquivos. SPDX 25/25 nos fontes Java; cabeçalho SPDX `GPL-3.0-or-later`
+  presente em `AGENTS.md` e no plano (a regra da casa pede SPDX em todo fonte de
+  código, e `README_nerd.md`/`docs/REGISTRO.md` seguem sem cabeçalho, como já
+  estavam antes desta passada). UTF-8 sem BOM, sem mojibake e sem caractere
+  invisível nos quatro documentos tocados; nenhuma linha em UTF-8 falhou ao
+  decodificar.
+- Nenhum arquivo de código alterado nesta passada.
+- Suíte forçada: `./gradlew test build --rerun-tasks --no-build-cache` =
+  `BUILD SUCCESSFUL` com **8 actionable tasks: 8 executed** (`FROM-CACHE` ou
+  `UP-TO-DATE` não é execução), e a soma dos XML de `:desktop` e `:android` dá
+  **29 casos, 0 falhas, 0 erros**.
+- Commit assinado e push: registrados na entrada seguinte.

@@ -30,6 +30,14 @@ se a regra não está em Markdown rastreado, ela conta como não decidida.
   central da Cara Core, não há conta obrigatória, não há telemetria.
 - **Zero hardware extra**: só os rádios do celular e o Bluetooth do computador.
   Sem dongle, placa, modem ou roteador dedicado.
+- **Comunicação bidirecional por contrato:** a conversa dos dois lados **vai e
+  volta**. `SMS` e `EVENTO` sobem do Vagalume para o Farol; `PING` e `ACK`
+  trafegam **nos dois sentidos** como sonda de enlace e confirmação de entrega.
+  O código já é simétrico nos dois canais: `CodificadorSpp` tem `codificar` e
+  `decodificar`/`decodificarLote`, e `RastreadorCorreio` tem `enviar` e
+  `sincronizar`/`coletar`. Bidirecional **não** é exceção para regra de negócio:
+  continua sendo plano de transporte e sinalização entre as duas pontas, em P2P
+  local-first, sem servidor central e sem repassar estado a terceiros.
 - **Agnóstico de negócio:** Vagalume e Farol falam **apenas entre si** como
   plano de transporte e sinalização. Eles entregam um **envelope limpo** para os
   aplicativos/sistemas clientes; nenhuma regra de PDV, agenda, ponto de
@@ -52,6 +60,7 @@ se a regra não está em Markdown rastreado, ela conta como não decidida.
 | Mensagem de commit | **ASCII puro**, sem acento, sem emoji |
 | Site | `https://farol.caracore.com.br/` (GitHub Pages `master:/docs`, `docs/CNAME`, HTTPS forçado) |
 | Aplicativos | **nenhum** APK, instalador ou binário publicado |
+| Dependências externas | exatamente **3** artefatos no grafo resolvido: `org.xerial:sqlite-jdbc:3.51.2.0` (`implementation`, só `:desktop`) e, apenas em teste, `org.junit.jupiter:junit-jupiter:5.10.2` com `org.junit.platform:junit-platform-launcher` (resolvido em **1.10.2** pela própria BOM). Justificativa escrita — problema, alternativas e custo de manutenção — na §6.1 de `docs/PLANO_DESENVOLVIMENTO.md`. Biblioteca nova sem essa justificativa registrada não entra |
 
 Comandos da casa:
 
@@ -102,6 +111,20 @@ Campos do envelope (`br.com.caracore.farol.ponte.EnvelopePonte`):
 | `quandoMillis` | instante positivo em ms | ordenação e auditoria |
 | `corpo` | UTF-8 com até **2.048 bytes** | carga útil compacta |
 
+Direcionalidade declarada por tipo (`br.com.caracore.farol.ponte.TipoDeMensagem`):
+
+| Tipo | Direção | Função | Prova na base |
+| --- | --- | --- | --- |
+| `EVENTO` | Vagalume → Farol | fato observado que entra na caderneta local | `CodificadorSppTest.loteIgnoraLinhasVazias` (ida e volta) |
+| `SMS` | Vagalume → Farol | evento lido do chip do próprio aparelho | `CodificadorSppTest.crcRecusaCorpoAlterado` usa quadro `SMS` |
+| `PING` | qualquer ponta → outra | sonda de enlace: "você está me ouvindo?" | `CodificadorSppTest.quadroComCorpoVazioFunciona` e `BaseFarolTest` (persistido) |
+| `ACK` | receptor → emissor | confirmação de recebimento, que fecha a idempotência | `CodificadorSppTest.loteIgnoraLinhasVazias` e `BaseFarolTest` (persistido) |
+
+Nenhum tipo novo entra sem dizer a direção e o que faz a ponta que o recebe. A
+confirmação é **por envelope, não por conexão**: quem recebe grava o
+`identificador` e devolve `ACK` com o mesmo `identificador`, então reentrega por
+qualquer camada não duplica evento.
+
 Tradução por transporte, mantendo o mesmo envelope:
 
 - **SPP (camada 1):** uma linha ASCII, `FAROL/1|TIPO|ID|QUANDO_MS|CRC32|CORPO_BASE64`
@@ -133,6 +156,7 @@ Invariantes que qualquer transporte novo tem de respeitar:
 | Existe e roda | Contrato escrito, código não existe |
 | --- | --- |
 | codificação/decodificação do quadro SPP com CRC, limites e rejeição de quadro inválido | abertura do socket RFCOMM, pareamento e reconexão em aparelho real |
+| os quatro tipos do envelope (`SMS`, `PING`, `ACK`, `EVENTO`) e a ida e volta testada nos dois canais | laço automático de resposta: quem recebe um `PING` e devolve `ACK` sem intervenção |
 | marcador de correio, `CanalDeCorreio` e fluxo de coleta do `RastreadorCorreio` | cliente SMTPS/IMAPS atrás da interface |
 | HUD de três cores, feixe, protetor de tela, base SQLite em WAL | telas do Farol e do Vagalume, instaladores, APK |
 | módulo Vagalume como `java-library` com 1 teste | Android Gradle Plugin, permissões, serviço em primeiro plano, SMS nativo |
