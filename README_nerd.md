@@ -168,6 +168,31 @@ neste repositório, nenhum é requisito de build, e a dupla continua P2P
 local-first: sem servidor central da casa, sem conta obrigatória, sem telemetria
 para fora.
 
+### 3.4 Vantagem principal por produto e escopo enxuto
+
+A §3.3 diz o que a dupla **oferece**; aqui entra **uma** vantagem por produto — o
+motivo objetivo de usar a dupla em cada casa — e a régua que impede o produto de
+inchar. Tabela com ensaio e detalhes na seção 4.3 de
+[docs/PLANO_DESENVOLVIMENTO.md](docs/PLANO_DESENVOLVIMENTO.md).
+
+| Produto | A vantagem principal | Ensaio medível que a prova |
+| --- | --- | --- |
+| **CaraCore PDV** | caixa que não trava quando a rede cai, com o estado do enlace ao celular sinalizado no computador sem atrapalhar a venda | venda simulada com rede e enlace em queda: nada perdido, nenhum diálogo sobre a venda |
+| **Ink Agenda** | avisos locais e discretos sem nuvem paga, para equipe de ~10 pessoas com agenda e financeiro no próprio ambiente | aviso com a internet desligada; sem janela ativa, sem som, sem trocar de tela |
+| **CaraCore Hub** | aviso de chegada com retorno de confirmação, reduzindo a dúvida no balcão, condomínio ou ponto de retirada | `ACK` com o mesmo `identificador` e reentrega que não gera segunda anotação |
+| **CaraCore CSO Transportes** | elo direto entre base e celular de quem está na rua, com contingência por SMS nativo quando a internet móvel falha | sinal em área de sombra sem dados móveis, com a cor correta na base |
+
+- **Escopo enxuto:** recurso novo precisa apontar para uma das quatro vantagens ou
+  para uma frente F1–F3; sem isso, fica fora do escopo até 2028.
+- **Agnosticismo preservado:** vantagem de produto não entra no envelope, na base
+  `eventos`, no assunto do correio nem nas telas da dupla — que seguem tratando de
+  enlace, pareamento, histórico e contingência.
+- **Etapa:** esta é a fixação das **vantagens de negócio**. A etapa seguinte grava
+  as **regras tecnológicas de construção** (assinatura que o consumidor chama,
+  teste por vantagem, portão anti-regressão, ordem das ondas). Nada disso existe
+  ainda em código: censo dos tokens de fila, gerador de identificador e laço
+  automático = **0 ocorrências** em `desktop/src` e `android/src` (ver §4.4).
+
 ## 4. Contratos implementados
 
 As seções 4.1 e 4.2 detalham as camadas 1 e 2 da matriz da seção 3.2. As camadas

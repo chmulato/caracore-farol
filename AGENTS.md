@@ -180,6 +180,29 @@ A tabela é o contrato de oferta: o que a dupla entrega para cada produto e o qu
 - Nenhum dos quatro produtos vive neste repositório e nenhum é requisito de
   build do Farol. A oferta é unilateral: quem quiser usa.
 
+### 4.2 Uma vantagem principal por produto (régua anti-inflação)
+
+Capacidade é o menu; **vantagem** é o motivo de pedir a dupla. Uma por produto,
+com o ensaio que a demonstra (detalhe na seção 4.3 de
+`docs/PLANO_DESENVOLVIMENTO.md`):
+
+| Produto | A vantagem principal | Ensaio que prova |
+| --- | --- | --- |
+| **CaraCore PDV** | caixa que **não trava quando a rede cai**, com o estado da ligação ao celular sinalizado no computador sem atrapalhar a venda | fechar a rede e o enlace e concluir uma passada sem perder nada |
+| **Ink Agenda** | **avisos locais e discretos sem nuvem paga** para equipe pequena (~10 pessoas) | aviso com internet desligada; sem janela ativa, sem som, sem sair da tela em uso |
+| **CaraCore Hub** | **aviso de chegada com retorno de confirmação**, que derruba a dúvida no balcão/portaria/retirada | `ACK` com o mesmo `identificador` e reentrega que não vira duas anotações |
+| **CaraCore CSO Transportes** | **elo direto base ↔ celular da rua com contingência por SMS** | sinal em área de sombra, sem dados móveis, com a cor certa na base |
+
+- **Escopo enxuto:** recurso que não protege nenhuma das quatro vantagens nem
+  serve a uma frente F1–F4 do plano não entra no escopo até 2028.
+- Vantagem **não** vira campo de protocolo: ela é entregue pelas frentes e pelo
+  `corpo` opaco. As telas do Farol e do Vagalume continuam sendo de enlace
+  (painel, pareamento, histórico/contingência), nunca de negócio.
+- **Etapa atual:** as vantagens estão **fixadas** nesta memória aberta. A próxima
+  etapa escreve as **regras tecnológicas de construção** (interface chamada,
+  teste por vantagem, portão anti-regressão e ordem das ondas). Antes disso, vale
+  o que está nas seções 3, 4 e 5 deste arquivo e no plano.
+
 ## 5. O que existe hoje × o que é contrato
 
 | Existe e roda | Contrato escrito, código não existe |

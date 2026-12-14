@@ -702,3 +702,80 @@ futuro é declarado como tal, nunca com hash inventado.
   de código) — correção em pedido aparte; os nomes de classe de F1–F3 são
   **propostos** e só viram realidade com teste e entrada datada própria.
 - Commit assinado e push: registrados na entrada seguinte.
+
+## 2026-12-14 — Quatro vantagens de negócio fixadas (uma por produto)
+
+- Fechamento da entrada anterior: `3cd48eb` foi enviado (`ebc0166..3cd48eb`,
+  avanço rápido), `origin/master` == `HEAD`, `git status --short` = 0 linhas e o
+  censo commit a commit deu **31/31** com `Signed-off-by:`. Pages `building` →
+  `built` (20:02:30Z). No ar, batendo com os blobs do `HEAD` após normalizar
+  CRLF: `/` = 18.904 B (`f42f46a945e1`), `/REGISTRO.md` = 44.370 B
+  (`53403665a993`), `/PLANO_DESENVOLVIMENTO.md` = 25.969 B (`10a06f2f44a3`) — com
+  as quatro chaves das seções novas presentes no arquivo servido.
+- Desvio da passada anterior, agora registrado: a primeira versão da mensagem de
+  commit levou uma palavra com acento (`ocorrências`), contra a regra de **ASCII
+  puro**. Corrigido com `git commit --amend -s` da **mesma árvore** **antes** do
+  push — prova: `git diff --stat HEAD@{1} HEAD` = vazio, corpo final com **0**
+  bytes não-ASCII e exatamente **1** assinatura. Fica a regra prática que a casa
+  ainda não tinha escrita: `--amend` **sem** `-s` descarta a assinatura, então a
+  conferência é no corpo final do commit, não na intenção de quem digitou.
+- **O que esta entrada fixa:** **uma** vantagem principal por produto, com o
+  ensaio medível que a demonstra, e o critério de escopo enxuto que impede o
+  Farol/Vagalume de inchar. A §4.2 do plano (mapa produto × capacidade) continua
+  válida; a §4.3 **estreita** para uma frase por produto e amarra cada vantagem a
+  um teste:
+  - **CaraCore PDV** — caixa que **não trava quando a rede cai**: operação local
+    estável e estado da ligação com o celular sinalizado no computador sem
+    atrapalhar a venda. Ensaio: fechar rede e enlace e concluir uma passada sem
+    perder nada, sem diálogo sobre a tela de venda.
+  - **Ink Agenda** — **avisos locais e discretos sem nuvem paga** para equipe de
+    ~10 pessoas com agenda e financeiro no próprio ambiente. Ensaio: aviso com a
+    internet desligada, sem janela ativa, sem som e sem sair da tela em uso.
+  - **CaraCore Hub** — **aviso de chegada com retorno de confirmação**, que
+    derruba a dúvida no balcão, condomínio ou ponto de retirada mesmo com
+    oscilação. Ensaio: `ACK` com o mesmo `identificador` e reentrega que não vira
+    segunda anotação.
+  - **CaraCore CSO Transportes** — **elo direto base ↔ celular de quem está na
+    rua, com contingência por SMS**: o aviso segue vivo quando a internet móvel
+    falha. Ensaio: sinal em área de sombra sem dados móveis, com a cor correta na
+    base.
+- **Critério de escopo enxuto** (cinco regras na §4.3 do plano): uma vantagem por
+  produto; nenhuma tela de negócio dentro da dupla; vantagem nenhuma virando
+  campo de protocolo; demonstrável ou não conta; custo de manutenção de uma
+  pessoa só. Entraram também um risco novo na §5 (pressão de produto para inflar
+  o Farol) e um portão novo na §6 (entrega sem ponta em uma das quatro vantagens
+  ou em F1–F4 não entra).
+- **Marca de etapa:** esta etapa **fixa as vantagens de negócio** e não escreve
+  regra de construção. A **próxima etapa** traduz cada vantagem em **regras
+  tecnológicas de construção** — assinatura que o consumidor chama, teste que
+  prova a vantagem, portão anti-regressão e ordem das ondas. Enquanto ela não
+  existir, vale o que está nas seções 4.1/4.2/4.3, 5 e 6 do plano e em
+  `AGENTS.md`.
+- Espelhos na memória aberta: `AGENTS.md` ganhou a **§4.2** "Uma vantagem
+  principal por produto (régua anti-inflação)" com o quadro resumido e a marca de
+  etapa; `README_nerd.md` ganhou a **§3.4** com o mesmo quadro em versão técnica,
+  ligando cada vantagem à §4.4 (superfície real × proposto) e reafirmando o censo
+  **0 ocorrências** de fila, gerador de identificador e laço automático em
+  `desktop/src` e `android/src`.
+- Nada de código alterado: nenhum `.java` tocado, nenhuma dependência nova, os
+  nomes `RoteadorDeEnvelopes`, `FilaDeReenvio`, `GeradorDeIdentificador`,
+  `PonteSpp`, `CanalTcp`, `CanalSmtpImaps` e `SmsNativo` continuam **propostos**.
+- Tamanhos e hashes medidos, todos com **zero linhas removidas** (+89 no total):
+  `AGENTS.md` 268 linhas / 18.411 B / `sha256 af45ba704ac9…` (+23; era 245 /
+  16.631); `README_nerd.md` 542 linhas / 32.621 B / `sha256 d93ea1ceabb1…` (+25;
+  era 517 / 30.493); `docs/PLANO_DESENVOLVIMENTO.md` 421 linhas / 29.592 B /
+  `sha256 d219d7a215c0…` (+41; era 380 / 25.969). Ordem conferida: §4.1, §4.2,
+  §4.3 antes da §5 no plano; §4.1 e §4.2 antes da §5 em `AGENTS.md`; §3.1 a §3.4
+  antes da §4 na especificação.
+- Vitrine leiga intocada: `git diff -- README.md docs/index.html` = **vazio**, com
+  varredura dos 19 termos proibidos em texto visível = **0** nos dois arquivos.
+  UTF-8 sem BOM, sem mojibake e sem caractere invisível nos quatro documentos;
+  SPDX `GPL-3.0-or-later` em `AGENTS.md` e no plano; 25/25 fontes Java com SPDX.
+- Suíte forçada: `./gradlew test build --rerun-tasks --no-build-cache` =
+  `BUILD SUCCESSFUL` com **8 actionable tasks: 8 executed**, soma dos XML =
+  **29 casos, 0 falhas, 0 erros**.
+- Pendências declaradas: a etapa de **regras tecnológicas de construção** ainda
+  não foi escrita; os ensaios das quatro vantagens dependem de F1–F3 e de
+  aparelho real, então estão registrados como **critério de pronto**, não como
+  resultado; `README_nerd.md` e `docs/REGISTRO.md` seguem sem cabeçalho SPDX.
+- Commit assinado e push: registrados na entrada seguinte.

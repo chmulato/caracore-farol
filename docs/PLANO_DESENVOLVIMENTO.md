@@ -256,6 +256,43 @@ futuro):
    deles: a dupla continua P2P local-first, sem servidor central da casa, sem
    conta obrigatória e sem telemetria para fora.
 
+### 4.3 Vantagem principal por produto e critério de escopo enxuto
+
+A seção 4.2 lista capacidades; aqui entra **uma só vantagem por produto** — a
+razão pela qual o dono daquele produto chamaria a dupla. É a régua anti-inflação:
+recurso que não protege nenhuma das quatro vantagens não entra no escopo até 2028.
+
+| Produto | **A** vantagem principal (uma frase) | Como se demonstra (ensaio medível) | Frentes que a sustentam |
+| --- | --- | --- | --- |
+| **CaraCore PDV** | caixa que **não trava quando a rede cai**: a operação local segue estável e o computador sinaliza o estado da ligação com o celular sem atrapalhar a venda | vender uma passada simulando queda de rede/internet e queda do enlace; nada se perde e o sinal muda de cor sem pop-up sobre a venda | F1, F3 |
+| **Ink Agenda** | **avisos locais e discretos sem nuvem paga**, servindo equipe pequena (~10 pessoas) com agenda e financeiro no próprio ambiente | disparar aviso com a internet desligada e conferir que chegou; medir discrição (sem janela ativa, sem som, sem sair da tela em uso) | F1, F3 |
+| **CaraCore Hub** | **aviso confiável de chegada de encomenda com retorno de confirmação**, derrubando a dúvida no balcão, condomínio ou retirada mesmo com oscilação | entregar aviso e devolver `ACK` com o mesmo `identificador`; reentregar o mesmo aviso e conferir que não vira duas anotações | F1, F2, F3 |
+| **CaraCore CSO Transportes** | **elo direto entre a base e o celular de quem está na rua, com contingência por SMS**: o aviso continua vivo quando a internet móvel falha | mandar sinal em área de sombra sem dados móveis e provar a saída por SMS nativo, com a base mostrando a cor certa | F1, F2, F3 |
+
+**Critério de escopo enxuto** (o que segura o produto pequeno):
+
+1. **Uma vantagem por produto.** Recurso novo tem de apontar para a vantagem de um
+   dos quatro ou para uma frente F1–F4; sem essa ponta, não entra.
+2. **Nenhuma tela de negócio dentro do Farol ou do Vagalume.** As telas previstas
+   são painel do enlace, pareamento e histórico/contingência — não caixa, agenda,
+   encomenda ou frota.
+3. **Nenhuma vantagem virando campo de protocolo.** Vantagem se entrega pelas
+   frentes F1–F4 e pelo `corpo` opaco, nunca por campo novo no quadro, no banco
+   ou no assunto (regras da fronteira na seção 4.2).
+4. **Demonstrável ou não conta.** Cada vantagem tem um ensaio medível na tabela
+   acima; o portão da seção 6 exige número medido, não intenção.
+5. **Custo de uma pessoa só.** Entregas pequenas, medidas e datadas; sem
+   dependência nova (seção 6.1), sem serviço de terceiro no caminho crítico, sem
+   hardware extra.
+
+**Marca de etapa.** Esta etapa **fixa as vantagens de negócio** dos quatro
+produtos na memória aberta do repositório — nada aqui é regra de construção
+ainda. A **próxima etapa** traduz cada vantagem fixada em **regras tecnológicas de
+construção**: interface e assinatura que o consumidor chama, o teste que prova a
+vantagem, o portão que impede a regressão e a ordem das ondas de entrega. Enquanto
+a etapa de regras não existir, o que vale é o que está nas seções 4.1, 4.2, 5 e 6
+deste plano e em `AGENTS.md`.
+
 ## 5. Riscos e limites conhecidos
 
 | Risco | Mitigação prevista |
@@ -266,6 +303,7 @@ futuro):
 | Custo e política de SMS | SMS apenas como fonte de eventos; sem disparo em massa |
 | Base WAL em pasta sincronizada | recusar ou avisar caminho sincronizado na instalação |
 | Manutenção por uma pessoa | entregas pequenas, medidas e datadas; nada de ramo privado |
+| Pressão de produto para inflar o Farol com recurso de negócio | **uma** vantagem por produto (seção 4.3); recurso sem ponta nas quatro vantagens ou em F1–F4 não entra |
 
 ## 6. Portões de qualidade
 
@@ -287,6 +325,9 @@ futuro):
   abrindo campo novo no quadro SPP, na tabela `eventos` ou no assunto
   `FAROL/1/...`. Capacidade nova entra por interface e por frente das seções
   4.1/4.2, com a tabela produto × capacidade respeitada.
+- **Escopo enxuto:** entrega nova aponta para **uma** das quatro vantagens da
+  seção 4.3 ou para uma frente F1–F4 da seção 4.1. Sem essa ponta, não entra — e
+  o ensaio medível da vantagem é parte do critério de pronto.
 
 ### 6.1 Justificativa escrita das dependências externas existentes
 
