@@ -144,6 +144,30 @@ a transportar resumo, nunca o corpo cheio. Nenhum transporte carrega regra de
 negócio de aplicativos clientes: a dupla é plano de transporte e sinalização e
 devolve o envelope limpo a quem consome.
 
+### 3.3 Camada de consumidores: PDV, Ink Agenda, Hub e CSO Transportes
+
+A infraestrutura foi desenhada para servir **quatro produtos da casa** sem que
+nenhum deles entre no protocolo. O produto aparece **só** como texto livre dentro
+de `corpo` (até 2.048 bytes, resumido na contingência por SMS) e como
+`identificador` escolhido por ele — a integração é **por chamada à interface**,
+não por campo novo. As frentes F1–F4 e o critério de pronto de cada uma estão na
+seção 4.1 de [docs/PLANO_DESENVOLVIMENTO.md](docs/PLANO_DESENVOLVIMENTO.md).
+
+| Produto | Capacidade agregada que o faz escolher a dupla | Frente | Estado |
+| --- | --- | --- | --- |
+| **CaraCore PDV** (caixa local-first) | fila local resiliente a queda de rede/internet, sinalização discreta na tela sem interromper a venda, contingência fora de banda/SMS, zero hardware extra no balcão | F1, F3 | oferta descrita; adaptador **fora** deste repositório |
+| **Ink Agenda** (agenda + financeiro) | avisos e alertas locais sem nuvem paga, operação discreta em equipe de ~10 pessoas, tolerância a oscilação de rede no estúdio, isolamento total dos dados de cliente e cobrança | F1, F3 | idem |
+| **CaraCore Hub** (guarda-pacotes / PUDO) | despacho rápido de aviso de chegada, confirmação de retorno por `ACK`/`PING` para fechar dúvida no balcão ou portaria, travessia por correio atrás de NAT/firewall, operação local sem central proprietária | F1, F2, F3 | idem |
+| **CaraCore CSO Transportes** (entrega) | canal direto base ↔ celular do entregador, contingência por SMS nativo (3GPP **TS 23.040**) em área de sombra sem dados móveis, leitura visual imediata do estado (Azul/Amarelo/Vermelho) na base | F1, F2, F3 | idem |
+
+O que **não** trafega: item de venda, valor, cupom, nome de cliente, compromisso,
+código de rastreio, morador, placa, rota, frete ou carga. A cor do feixe descreve
+o **enlace** (Azul saudável, Amarelo negociando ou alternando rota, Vermelho
+contingência/alerta), nunca estado de negócio. Nenhum dos quatro produtos está
+neste repositório, nenhum é requisito de build, e a dupla continua P2P
+local-first: sem servidor central da casa, sem conta obrigatória, sem telemetria
+para fora.
+
 ## 4. Contratos implementados
 
 As seções 4.1 e 4.2 detalham as camadas 1 e 2 da matriz da seção 3.2. As camadas
@@ -242,6 +266,26 @@ CREATE INDEX idx_eventos_quando ON eventos (quando_ms DESC, id DESC);
 - O arquivo deve ficar em disco local. Pasta sincronizada (OneDrive, Dropbox) ou
   compartilhamento de rede quebra as garantias do WAL, porque `-wal` e `-shm`
   dependem de memória compartilhada e de bloqueio de arquivo confiáveis.
+
+### 4.4 Fronteira do consumidor: o que o produto recebe
+
+Superfície real em `ebc0166` (medida no código, com os 29 casos verdes):
+
+| Entrega | Assinatura existente | Para que serve ao produto |
+| --- | --- | --- |
+| envelope limpo | `record EnvelopePonte(TipoDeMensagem tipo, String identificador, long quandoMillis, String corpo)` | o fato bruto, sem nenhum campo de PDV, agenda, encomenda ou frota |
+| confirmação de gravação | `boolean BaseFarol.registrar(EventoFarol)` | `true` = gravou agora, `false` = reentrega do mesmo `identificador`: o produto sabe se duplicou |
+| consulta | `List<EventoFarol> ultimos(int limite)`, `long total()`, `String modoDeJornal()` | histórico e contagem para a própria tela do consumidor |
+| estado do enlace | `enum EstadoDoFarol { AZUL, AMARELO, VERMELHO }` + `CoresDoFarol.corDo` | sinal visual do **enlace**, não do negócio |
+| correio fora de banda | `interface CanalDeCorreio { enviar(EnvelopeDeCorreio); receber(); }` + `RastreadorCorreio.enviar/coletar/sincronizar` | segunda via pela conta do usuário |
+
+Previsto (nome de classe **proposto**, ainda não existe): `ponte/RoteadorDeEnvelopes`
+— laço que grava, devolve `ACK` com o mesmo `identificador` e atende `PING` —,
+`persistencia/FilaDeReenvio` com `PENDENTE`/`ENVIADO`/`CONFIRMADO`, teto de
+tentativas e escolha de rota, e `ponte/GeradorDeIdentificador`. O censo em
+`desktop/src` e `android/src` para `UUID`, `ThreadLocalRandom`, `tentativa`,
+`backoff`, `reenvio`, `PENDENTE`, `CONFIRMADO` é **0 ocorrência**, então nada
+disso pode ser descrito como implementado.
 
 ## 5. HUD e protetor de tela
 

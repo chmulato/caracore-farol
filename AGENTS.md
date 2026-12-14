@@ -43,6 +43,13 @@ se a regra não está em Markdown rastreado, ela conta como não decidida.
   aplicativos/sistemas clientes; nenhuma regra de PDV, agenda, ponto de
   retirada ou frota entra no protocolo da dupla. Produtos comerciais da casa são
   repositórios separados e o Farol não depende deles.
+- **Os quatro produtos são consumidores, não donos do protocolo:** **CaraCore
+  PDV**, **Ink Agenda**, **CaraCore Hub** e **CaraCore CSO Transportes** usam a
+  dupla como **infraestrutura** — fila idempotente local, sinalização
+  bidirecional, contingência fora de banda e sinal visual. Cada um aparece no
+  protocolo apenas como texto livre dentro de `corpo` e como `identificador`
+  escolhido por ele; capacidade nova de produto entra **por interface**, nunca
+  por campo novo (ver §4.1 e a seção 4.2 do plano).
 - Horizonte de trabalho declarado: **até 2028**. Datas são alvo, não promessa de
   release.
 
@@ -151,6 +158,28 @@ Invariantes que qualquer transporte novo tem de respeitar:
    futuro, de HMAC por instalação (previsto, não implementado).
 4. **Nenhuma regra de negócio de cliente** dentro do envelope.
 
+### 4.1 Fronteira com os produtos consumidores
+
+A tabela é o contrato de oferta: o que a dupla entrega para cada produto e o que
+**jamais** entra no envelope, na tabela `eventos` ou no assunto `FAROL/1/...`.
+
+| Produto | O que recebe da dupla | Frente do plano | O que fica fora do protocolo |
+| --- | --- | --- | --- |
+| **CaraCore PDV** | fila local que sobrevive a queda de rede/internet, aviso discreto na tela sem interromper a venda, contingência por correio/SMS, zero hardware no balcão | F1, F3 | item de venda, valor, cupom, cliente, campo de caixa |
+| **Ink Agenda** | alerta local sem nuvem paga, operação discreta em equipe pequena, tolerância a oscilação de rede, isolamento do dado financeiro/de cliente | F1, F3 | nome de cliente, compromisso, título ou valor de cobrança |
+| **CaraCore Hub** | aviso de chegada, `ACK`/`PING` que fecha a dúvida no balcão/portaria, travessia por correio atrás de NAT/firewall, operação sem central proprietária | F1, F2, F3 | código de rastreio, morador, volume, imagem de encomenda |
+| **CaraCore CSO Transportes** | canal direto base ↔ celular do entregador, SMS nativo em área de sombra sem dados móveis, leitura imediata pelo feixe Azul/Amarelo/Vermelho | F1, F2, F3 | placa, rota, frete, carga, destinatário final |
+
+- As **F1–F4** são as frentes de construção listadas na seção 4.1 de
+  `docs/PLANO_DESENVOLVIMENTO.md`: F1 contrato agnóstico + laço `PING`/`ACK`,
+  F2 camadas de transporte aberto, F3 fila local + *fallback* + telemetria
+  visual, F4 justificativa formal de dependência.
+- A cor do feixe é telemetria do **enlace** (Azul saudável, Amarelo
+  negociando ou alternando rota, Vermelho contingência/alerta), nunca estado de
+  negócio.
+- Nenhum dos quatro produtos vive neste repositório e nenhum é requisito de
+  build do Farol. A oferta é unilateral: quem quiser usa.
+
 ## 5. O que existe hoje × o que é contrato
 
 | Existe e roda | Contrato escrito, código não existe |
@@ -160,6 +189,8 @@ Invariantes que qualquer transporte novo tem de respeitar:
 | marcador de correio, `CanalDeCorreio` e fluxo de coleta do `RastreadorCorreio` | cliente SMTPS/IMAPS atrás da interface |
 | HUD de três cores, feixe, protetor de tela, base SQLite em WAL | telas do Farol e do Vagalume, instaladores, APK |
 | módulo Vagalume como `java-library` com 1 teste | Android Gradle Plugin, permissões, serviço em primeiro plano, SMS nativo |
+| idempotência **de gravação**: `BaseFarol.registrar` usa `INSERT OR IGNORE` e devolve `true` na primeira escrita, `false` na reentrega | fila **de reenvio** com estado por envelope (`PENDENTE`/`ENVIADO`/`CONFIRMADO`), teto de tentativas e escolha de rota |
+| oferta descrita para quatro produtos consumidores (§4.1) | adaptador interno de qualquer um desses produtos — e não deve existir aqui |
 | site e domínio próprios publicados | nada publicado de aplicativo |
 
 Ao descrever o projeto, use essas palavras: **previsto**, **contrato**,
@@ -199,6 +230,10 @@ que qualquer um destes termos apareça no **texto visível** desses dois arquivo
    `sha256` do conteúdo servido contra o blob do `HEAD`.
 7. Se uma decisão existir só em ferramenta de IA, ela **não existe** para o
    projeto: escreva-a aqui.
+8. Consumidor novo (produto da casa ou de terceiro) entra **pela interface** de
+   entrega do envelope, nunca por campo novo no quadro SPP, na tabela `eventos`
+   ou no assunto do correio. A matriz produto × capacidade está na §4.1 e as
+   frentes de construção F1–F4 na seção 4.1 do plano.
 
 ## 8. Referências
 

@@ -32,6 +32,11 @@ Toda contribuição entra por `git commit -s`, com a assinatura DCO
   ferramenta de IA ou de IDE não é fonte de verdade e nada crítico fica só lá.
 - **Só padrões abertos:** cada camada de comunicação é padrão público e
   implementável sem serviço proprietário da casa (ver seção 3.3).
+- **Sem regra de domínio no protocolo:** a dupla entrega **capacidades e
+  contratos agnósticos** — fila idempotente, sinalização bidirecional,
+  contingência e sinal visual — para PDV, Ink Agenda, Hub e CSO Transportes.
+  Nenhum campo de venda, agenda, encomenda ou transporte entra no envelope (ver
+  seção 4.2).
 
 ## 2. Linha de base (2026-12-13, `431c95f`)
 
@@ -204,6 +209,53 @@ As datas são alvo de trabalho, não promessa de release.
 - **Pronto quando:** instalação limpa e atualização preservam a base, com
   documentação de limites e nenhum segredo versionado.
 
+### 4.1 Frentes de construção da infraestrutura (F1–F4)
+
+O núcleo Java 21 + Gradle 8.11.1 (`:desktop` e `:android`) entrega aos quatro
+produtos da casa **infraestrutura de comunicação**, não funcionalidade deles. As
+frentes abaixo dizem **o que construir**, com o estado medido em `ebc0166` (25
+fontes Java, 29 casos) e a prova que fecha cada frente. Nome de classe aqui é
+**proposto**: nada fora da linha "existe" foi escrito.
+
+| Frente | O que construir | Existe hoje (medido) | Fase | Prova de pronto |
+| --- | --- | --- | --- | --- |
+| **F1 — contrato agnóstico e sinalização bidirecional** | `GeradorDeIdentificador` e `RoteadorDeEnvelopes` em `ponte/`: fonte única do `identificador`, laço que grava, devolve `ACK` com o **mesmo** `identificador` e atende `PING` sem intervenção. Um só roteador servindo SPP, TCP, correio e SMS — o transporte chama o roteador, o roteador não conhece transporte | `EnvelopePonte` valida os quatro campos (corpo ≤ 2.048 B, `identificador` `[A-Za-z0-9._-]{1,64}`); `CodificadorSpp` é simétrico; `BaseFarol.registrar` usa `INSERT OR IGNORE` e devolve `true`/`false`. **Não há** gerador de identificador nem laço automático: censo `UUID`, `ThreadLocalRandom`, `tentativa`, `backoff`, `reenvio` = **0 ocorrências** em `desktop/src` e `android/src` | 1 (contrato interno do painel) → 2 (laço em aparelho real) | teste com duas instâncias do roteador trocando o mesmo envelope 3×: **1** registro na base e **1** `ACK` por `identificador`; suíte cresce sem regressão dos 29 casos |
+| **F2 — camadas de transporte aberto** | `PonteSpp` (abrir enlace pareado + reconexão com espera crescente) em `:desktop/ponte/`; `CanalTcp` + descoberta **mDNS/DNS-SD** reusando `CodificadorSpp` **sem mudar o envelope**; `CanalSmtpImaps` implementando os dois métodos de `CanalDeCorreio`; no `:android`, `SmsNativo` levando **resumo + `identificador`** dentro do orçamento de 140 octetos | só contrato: interface `CanalDeCorreio` tem `enviar`/`receber`, `RastreadorCorreio` monta e filtra pelo marcador do assunto; **zero** cliente SMTP/IMAPS, **zero** soquete, **zero** rotina de telefonia | 2 (camada 1) → 3 (camadas 2 e 3) | o mesmo quadro percorre os quatro canais e o `identificador` chega **idêntico**; nenhum campo de produto aparece no quadro, no SQL ou no assunto |
+| **F3 — fila local, política de fallback e telemetria visual** | `FilaDeReenvio` sobre a base WAL com estado por envelope (`PENDENTE`/`ENVIADO`/`CONFIRMADO`), teto de tentativas com espera crescente e escolha de rota por disponibilidade medida (serial → LAN → correio → SMS); transição de `EstadoDoFarol` **dirigida por fato** do enlace, com contagem do dia lida por `BaseFarol.total`/`ultimos` | `BaseFarol` abre SQLite com `journal_mode=WAL`, `synchronous=NORMAL`, `busy_timeout=5000` e índice único no identificador; `EstadoDoFarol` tem `AZUL`/`AMARELO`/`VERMELHO` com `CoresDoFarol.corDo`; **não existe** fila, política de reenvio nem relógio de transição | 1 (fila e cor) → 2 (rota alternativa) → 3 (contingência) | cair a rota ativa **não** perde envelope (nada marcado como confirmado sem `ACK`); reentrega não duplica; a cor muda só por fato medido, provado em teste headless do pintor |
+| **F4 — justificativa formal das dependências (D2)** | manter a §6.1 como portão: cada artefato com problema resolvido, alternativas consideradas, custo de manutenção e licença lida no POM | **fechada em `ebc0166`**: inventário medido de **3** artefatos (`sqlite-jdbc 3.51.2.0` Apache-2.0; `junit-jupiter 5.10.2` e `junit-platform-launcher` 1.10.2 EPL-2.0) | contínua | nenhuma dependência nova prevista para F1–F3: TCP/mDNS pela JDK (`java.net`), SPP e SMS pela API da plataforma; se isso mudar, abre item na §6.1 **antes** de entrar no build |
+
+D1 (direcionalidade) e D2 (dependências) chegaram a este ponto assim: D1 foi
+declarado nos três documentos técnicos em `ebc0166` e vira **código** na frente
+F1; D2 já está escrito na §6.1 e vira **portão permanente** na F4.
+
+### 4.2 Mapa produto × capacidade (e o que nunca entra no protocolo)
+
+| Produto | Capacidade da dupla que faz valer a pena | Frente | O que **não** entra no envelope, no banco ou no assunto do correio |
+| --- | --- | --- | --- |
+| **CaraCore PDV** (caixa local-first) | fila que atravessa queda de rede/internet, aviso discreto na tela sem interromper a venda, contingência fora de banda/SMS, zero hardware extra no balcão | F1, F3 | item de venda, valor, cupom, cliente, qualquer campo de caixa |
+| **Ink Agenda** (agenda com financeiro) | alerta local sem nuvem paga, operação discreta em equipe pequena (~10 pessoas), tolerância a oscilação de rede no estúdio, isolamento total do dado de cliente e cobrança | F1, F3 | nome de cliente, compromisso, título ou valor de cobrança |
+| **CaraCore Hub** (guarda-pacotes / PUDO) | aviso de chegada com despacho rápido, `ACK`/`PING` que fecha a dúvida no balcão ou portaria, travessia por correio atrás de NAT/firewall, operação sem central proprietária | F1, F2, F3 | código de rastreio, morador, volume, imagem de encomenda |
+| **CaraCore CSO Transportes** (entrega) | canal direto base ↔ celular do entregador, SMS nativo (`3GPP TS 23.040`) em área de sombra sem dados móveis, leitura imediata do estado pelo feixe Azul/Amarelo/Vermelho, base agnóstica para evoluir *offline-first* até 2028 | F1, F2, F3 | placa, rota, frete, carga, destinatário final |
+
+**Regras da fronteira** (válidas para os quatro e para qualquer consumidor
+futuro):
+
+1. O produto aparece **só** como texto livre dentro de `corpo` (até 2.048 bytes;
+   resumido na contingência por SMS) e como `identificador` escolhido por ele —
+   nunca como campo novo do quadro, da tabela `eventos` ou do assunto
+   `FAROL/1/...`.
+2. Consumidor se integra **chamando** o roteador/a fila (interface), não
+   editando `TipoDeMensagem` nem o `CodificadorSpp`.
+3. Tipo novo de sinal exige direção declarada e comportamento do receptor
+   escrito (§6 e §3.3); produto não cria tipo "de venda", "de encomenda" ou
+   "de frota".
+4. A cor do feixe é telemetria do **enlace** (Azul saudável, Amarelo
+   negociando/alternando rota, Vermelho contingência ou alerta), não estado de
+   negócio de nenhum produto.
+5. Nenhum dos quatro produtos está neste repositório, e o Farol não depende
+   deles: a dupla continua P2P local-first, sem servidor central da casa, sem
+   conta obrigatória e sem telemetria para fora.
+
 ## 5. Riscos e limites conhecidos
 
 | Risco | Mitigação prevista |
@@ -230,6 +282,11 @@ As datas são alvo de trabalho, não promessa de release.
   decisão guardada só em pasta de ferramenta de IA/IDE conta como não decidida.
 - Camada de comunicação nova só entra com padrão aberto nomeado (RFC/3GPP) e com
   o envelope da seção 3.3 preservado.
+- **Regra anti-vazamento de domínio:** produto consumidor (PDV, Ink Agenda, Hub,
+  CSO Transportes ou terceiro) se integra **chamando** o roteador/a fila, nunca
+  abrindo campo novo no quadro SPP, na tabela `eventos` ou no assunto
+  `FAROL/1/...`. Capacidade nova entra por interface e por frente das seções
+  4.1/4.2, com a tabela produto × capacidade respeitada.
 
 ### 6.1 Justificativa escrita das dependências externas existentes
 

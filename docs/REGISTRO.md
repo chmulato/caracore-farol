@@ -625,3 +625,80 @@ futuro é declarado como tal, nunca com hash inventado.
   `UP-TO-DATE` não é execução), e a soma dos XML de `:desktop` e `:android` dá
   **29 casos, 0 falhas, 0 erros**.
 - Commit assinado e push: registrados na entrada seguinte.
+
+## 2026-12-14 — Plano de construção da infraestrutura para os quatro produtos
+
+- Fechamento da entrada anterior: `ebc0166` foi enviado (`3e81dd5..ebc0166`,
+  avanço rápido), `origin/master` == `HEAD`, `git status --short` = 0 linhas,
+  censo commit a commit = **30/30** com `Signed-off-by:` e build do Pages
+  `building` → `built` (19:46:50Z). No ar, batendo byte a byte com os blobs do
+  `HEAD` após normalizar CRLF: `/` = 18.904 B (`f42f46a945e1`), `/REGISTRO.md` =
+  38.775 B (`12153a8e991b`), `/PLANO_DESENVOLVIMENTO.md` = 18.760 B
+  (`207eb5c5b070`).
+- Medida própria corrigida antes do push: o primeiro rascunho desta casa de
+  mensagens levou uma linha `Signed-off-by:` **falsa** no corpo (erro meu ao
+  digitar). Foi corrigido com `--amend` da **mesma árvore** (`git diff HEAD@{1}
+  HEAD --stat` = vazio) **antes** de qualquer envio, sem força; o SHA publicado é
+  o certo, com exatamente **1** assinatura válida. A armadilha fica registrada:
+  `git commit --amend` **sem** `-s` descarta a assinatura, então a conferência é
+  no corpo final, não na intenção.
+- **O que esta entrada acrescenta:** o plano de construção da infraestrutura, ou
+  seja, o que o núcleo Java 21 + Gradle 8.11.1 (`:desktop`, `:android`) tem de
+  entregar para que valha a pena usar a dupla em cada produto — **sem** que regra
+  de PDV, agenda, encomenda ou transporte entre no protocolo.
+- **Frentes F1–F4** (plano, seção 4.1 nova): **F1** contrato agnóstico + laço
+  bidirecional (nomes propostos `GeradorDeIdentificador`, `RoteadorDeEnvelopes`);
+  **F2** camadas de transporte aberto (`PonteSpp`, `CanalTcp` + mDNS/DNS-SD
+  reusando `CodificadorSpp`, `CanalSmtpImaps` atrás de `CanalDeCorreio`,
+  `SmsNativo` com resumo + `identificador`); **F3** fila local sobre a base WAL
+  (`FilaDeReenvio` com `PENDENTE`/`ENVIADO`/`CONFIRMADO`), política de *fallback*
+  com teto de tentativas e cor dirigida por fato do enlace; **F4** dependências
+  como portão permanente (nada novo para F1–F3: TCP/mDNS pela JDK, SPP e SMS pela
+  API da plataforma).
+- Honestidade medida, não presumida: o censo nos dois módulos
+  (`grep -rn --include='*.java'` em `desktop/src` e `android/src`) dá **0**
+  ocorrências para `UUID`, `ThreadLocalRandom`, `tentativa`, `backoff`, `reenvio`,
+  `PENDENTE`, `CONFIRMADO`, `RoteadorDeEnvelopes` e `FilaDeReenvio`. O que
+  **existe** e é citado como prova: `EnvelopePonte` com as quatro validações,
+  `CodificadorSpp` simétrico, `BaseFarol.registrar` com `INSERT OR IGNORE`
+  devolvendo `true`/`false` (idempotência **de gravação**, não de reenvio),
+  `CanalDeCorreio` com `enviar`/`receber`, `EstadoDoFarol` com três constantes e
+  `CoresDoFarol.corDo`.
+- **Mapa produto × capacidade** (plano, seção 4.2; espelho em `AGENTS.md` §4.1 e
+  `README_nerd.md` §3.3): **PDV** (fila resiliente, aviso discreto, contingência,
+  zero hardware — F1/F3), **Ink Agenda** (alerta local sem nuvem paga, operação
+  discreta, isolamento do dado financeiro — F1/F3), **Hub** (aviso de chegada,
+  `ACK`/`PING` no balcão/portaria, travessia por correio atrás de NAT — F1/F2/F3)
+  e **CSO Transportes** (canal base ↔ entregador, SMS nativo em área de sombra,
+  leitura visual imediata — F1/F2/F3). A coluna negativa é explícita em cada
+  linha: item de venda, valor, cupom, nome de cliente, compromisso, código de
+  rastreio, morador, placa, rota, frete e carga **não** trafegam.
+- **Regra anti-vazamento de domínio** entrou nos portões (plano, §6) e nas regras
+  de trabalho (`AGENTS.md` §7, item 8): consumidor se integra **chamando** a
+  interface, nunca abrindo campo novo no quadro, na tabela `eventos` ou no
+  assunto `FAROL/1/...`; a cor do feixe descreve o **enlace**, não o negócio.
+- Documentação de fronteira: `README_nerd.md` ganhou a **§4.4** com a superfície
+  real que o produto recebe (assinaturas lidas no código) separada do que é
+  **proposto**, e `AGENTS.md` §5 passou a ter duas linhas novas — idempotência de
+  gravação (existe) × fila de reenvio (contrato), e "nenhum adaptador de produto
+  vive neste repositório".
+- Tamanhos e hashes medidos nesta passada, todos com **zero linhas removidas**:
+  `AGENTS.md` 245 linhas / 16.631 B / `sha256 c493cc966959…` (+35; era 209 /
+  13.529); `README_nerd.md` 517 linhas / 30.493 B / `sha256 7bdbc4fe1e32…` (+44;
+  era 472 / 26.645); `docs/PLANO_DESENVOLVIMENTO.md` 380 linhas / 25.969 B /
+  `sha256 10a06f2f44a3…` (+57; era 322 / 18.760). Ordem das seções conferida por
+  lista de cabeçalhos (`grep -n '^#'`): no plano, 4.1 e 4.2 dentro da seção 4 e
+  antes da 5; na especificação, 3.3 e 4.4 nos lugares certos.
+- Vitrine leiga intocada: `git diff -- README.md docs/index.html` = **vazio** e a
+  varredura dos 19 termos proibidos em texto visível continua **0** nos dois.
+  UTF-8 sem BOM, sem mojibake e sem caractere invisível nos quatro documentos;
+  SPDX `GPL-3.0-or-later` presente em `AGENTS.md` e no plano; 25/25 fontes Java
+  com SPDX; nenhum arquivo de código alterado.
+- Suíte forçada: `./gradlew test build --rerun-tasks --no-build-cache` =
+  `BUILD SUCCESSFUL` com **8 actionable tasks: 8 executed**, soma dos XML =
+  **29 casos, 0 falhas, 0 erros**.
+- Pendências declaradas: `README_nerd.md` e `docs/REGISTRO.md` seguem sem
+  cabeçalho SPDX (estado pré-existente; a regra da casa pede SPDX em todo fonte
+  de código) — correção em pedido aparte; os nomes de classe de F1–F3 são
+  **propostos** e só viram realidade com teste e entrada datada própria.
+- Commit assinado e push: registrados na entrada seguinte.
