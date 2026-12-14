@@ -411,3 +411,40 @@ futuro é declarado como tal, nunca com hash inventado.
 - Suíte: `./gradlew test --rerun-tasks --no-build-cache` = 29 casos, 0 falhas e
   0 erros; `./gradlew build` = `BUILD SUCCESSFUL`.
 - Commit assinado e push: registrados na entrada seguinte.
+
+## 2026-12-14 — Indexação técnica do site e dados estruturados
+
+- `docs/robots.txt` criado (4 linhas, 75 bytes, `sha256 42b910c4…`, UTF-8 sem
+  BOM, finais de linha LF): libera o rastreamento para todos os agentes
+  (`User-agent: *`, `Allow: /`) e declara o endereço do mapa do site em
+  `https://farol.caracore.com.br/sitemap.xml`.
+- `docs/sitemap.xml` criado (21 linhas, 636 bytes, `sha256 3b98d2ee…`, namespace
+  `www.sitemaps.org`, UTF-8 sem BOM): 3 URLs, todas medidas com resposta 200
+  antes de entrar na lista — a página canônica (`lastmod 2026-12-14`,
+  `monthly`, prioridade `1.0`), `REGISTRO.md` (`2026-12-14`, `0.6`) e
+  `PLANO_DESENVOLVIMENTO.md` (`2026-12-13`, `0.5`). Não entram imagens, folhas
+  de estilo nem endereço antigo que apenas redireciona.
+- `docs/index.html` (`sha256 78b1a41b…`) ganha o cabeçalho de apresentação:
+  título com as duas pontas e a casa (82 caracteres), resumo em linguagem de
+  balcão reduzido de 177 para **148 caracteres**, etiqueta de indexação,
+  `canonical` já existente e o conjunto de cartões de compartilhamento
+  (título, resumo, endereço e imagem de capa) mais o bloco de descrição
+  estruturada do aplicativo — categoria utilitário, gratuito, Android e
+  Windows/Linux, editor Cara Core Informática, licença `GPL-3.0-or-later` e
+  versão declarada como base em desenvolvimento, sem aplicativo publicado.
+- A imagem de capa `assets/dupla-vagalume-farol.svg` foi conferida no ar
+  (200, `image/svg+xml`); redes que não geram prévia de vetor mostram a página
+  sem imagem, o que fica anotado como limite conhecido.
+- Camada leiga preservada: varredura por palavras reservadas
+  (`P2P`, `RFCOMM`, `SPP`, `SMTP`, `IMAP`, `SQLite`, `WAL`, `NAT`, `Gradle`,
+  `Java`, `MVC`, `HUD`, `DCO`, `CNAME` e as siglas desta entrega) no texto
+  visível de `docs/index.html` e de `README.md` = **0 ocorrências**. Os rótulos
+  técnicos ficam só no cabeçalho da página e neste registro.
+- Sem cabeçalho `SPDX` nos dois arquivos de máquina (`robots.txt`,
+  `sitemap.xml`): o portão da casa alcança os 25 fontes Java, todos com
+  `SPDX-License-Identifier` medidos nesta passada.
+- Árvore restante intacta: `docs/CNAME` = `farol.caracore.com.br`, `LICENSE`
+  íntegra, nenhum arquivo de código alterado.
+- Suíte: `./gradlew test --rerun-tasks --no-build-cache` = 29 casos, 0 falhas e
+  0 erros; `./gradlew build` = `BUILD SUCCESSFUL`.
+- Commit assinado e push: registrados na entrada seguinte.
