@@ -4,7 +4,9 @@ Documento técnico da oficina aberta até 2028. Para a visão para leigos, volte
 [README.md](README.md). O histórico datado fica em
 [docs/REGISTRO.md](docs/REGISTRO.md) e o plano de desenvolvimento, com fases,
 telas-alvo e critérios de pronto, fica em
-[docs/PLANO_DESENVOLVIMENTO.md](docs/PLANO_DESENVOLVIMENTO.md).
+[docs/PLANO_DESENVOLVIMENTO.md](docs/PLANO_DESENVOLVIMENTO.md). A memória aberta
+e portável do projeto — fronteiras, matriz de protocolos e regras de trabalho
+para qualquer pessoa, ferramenta ou agente — fica em [AGENTS.md](AGENTS.md).
 
 ## 1. Escopo e estado
 
@@ -105,7 +107,7 @@ O repositório separa as duas pernas e mantém a governança na raiz:
 
 | Caminho | Conteúdo |
 | --- | --- |
-| raiz | `LICENSE`, `CONTRIBUTING.md`, `README.md`, `README_nerd.md`, `docs/`, `assets/`, `.gitignore`, `settings.gradle`, `build.gradle` e o wrapper (`gradlew`, `gradlew.bat`, `gradle/`) |
+| raiz | `LICENSE`, `CONTRIBUTING.md`, `AGENTS.md`, `README.md`, `README_nerd.md`, `docs/`, `assets/`, `.gitignore`, `settings.gradle`, `build.gradle` e o wrapper (`gradlew`, `gradlew.bat`, `gradle/`) |
 | `desktop/` | módulo Gradle do **Farol**: `build.gradle`, `src/main/java` e `src/test/java`; `./gradlew test` na raiz monta este módulo |
 | `android/` | módulo Gradle do **Vagalume** em Java (`java-library`): `build.gradle`, `src/main/java` e `src/test/java`; compila e testa sem Android SDK |
 
@@ -113,7 +115,35 @@ O módulo desktop mantém os 23 arquivos Java com SPDX e os 28 testes; o módulo
 android soma duas fontes Java com SPDX e 1 teste. O aplicativo Android completo
 continua desenho-alvo.
 
+### 3.2 Matriz oficial de protocolos abertos
+
+A dupla só se comunica por **padrões abertos**, sem aprisionamento a fornecedor.
+A matriz abaixo é a referência do projeto (espelho navegável em `AGENTS.md`); a
+numeração de camada é também a ordem de dependência do desenho.
+
+| Camada | Protocolo | Padrão | Estado na base |
+| --- | --- | --- | --- |
+| **1 — enlace local direto** | Bluetooth clássico **RFCOMM / SPP**, canal pareado Android ↔ PC | perfil serial Bluetooth (RFCOMM carrying SPP) | **contrato implementado** em `ponte/` (`EnvelopePonte`, `CodificadorSpp`, `TipoDeMensagem`, `QuadroInvalidoException`); socket e pareamento reais são Fase 2 |
+| **1 — enlace local direto (mesma LAN)** | **TCP** direto + descoberta por **mDNS / DNS-SD** | RFC 6762 e RFC 6763 | **previsto** — nenhum código de rede LAN nesta base |
+| **2 — travessia WAN fora de banda** | **SMTPS** (envio) + **IMAPS** (recepção/monitoramento) da conta do usuário | SMTP (RFC 5321) via SUBMISSION (RFC 6409) com TLS; IMAP (RFC 3501) com IDLE (RFC 2177) com TLS | **contrato implementado, transporte não**: `correio/` tem marcador, interface e rastreador; não há cliente SMTP/IMAP |
+| **3 — contingência de última milha** | **SMS nativo** pelo modem do próprio celular | 3GPP **TS 23.040** (SMS sobre GSM), API de telefonia do Android | **previsto** — o tipo `SMS` existe no envelope; nenhuma rotina de telefonia escrita |
+
+O **envelope é único** e independente do meio: `tipo` (`SMS`, `PING`, `ACK`,
+`EVENTO`), `identificador` (`[A-Za-z0-9._-]{1,64}`, chave de idempotência),
+`quandoMillis` (instante positivo) e `corpo` (UTF-8 até 2.048 bytes). Cada
+transporte apenas o serializa: linha `FAROL/1|TIPO|ID|QUANDO_MS|CRC32|CORPO_BASE64`
+no SPP, assunto `FAROL/1/TIPO/ID/QUANDO_MS/CRC32` no correio e resumo curto com o
+mesmo `ID` no SMS — o orçamento de 140 octetos por segmento (160 caracteres
+GSM-7 ou 70 UCS-2, ~459 GSM-7 em 3 segmentos concatenados) obriga a contingência
+a transportar resumo, nunca o corpo cheio. Nenhum transporte carrega regra de
+negócio de aplicativos clientes: a dupla é plano de transporte e sinalização e
+devolve o envelope limpo a quem consome.
+
 ## 4. Contratos implementados
+
+As seções 4.1 e 4.2 detalham as camadas 1 e 2 da matriz da seção 3.2. As camadas
+sem código hoje (TCP/mDNS na LAN e SMS nativo) têm contrato definido aqui e
+implementação prevista no plano, com fase e critério de pronto.
 
 ### 4.1 Ponte Bluetooth SPP
 
@@ -343,6 +373,13 @@ precisa respeitar:
   podem ser limitados por antispam. Desde 11/2026 a Anatel endureceu a
   rastreabilidade e o bloqueio de SMS; o desenho mantém o Bluetooth como via
   principal e o SMS apenas como fonte de eventos.
+- **SMS como camada 3 (contingência):** o formato é o nativo do modem,
+  3GPP **TS 23.040** sobre GSM, com orçamento de 140 octetos por segmento
+  (160 caracteres GSM-7, 70 caracteres UCS-2 ou ~459 GSM-7 em três segmentos
+  concatenados). Nesse papel o SMS **sai** do aparelho como aviso mínimo de
+  última milha, transportando resumo e `identificador` do envelope — nunca o
+  corpo de 2.048 bytes. Os dois papéis convivem: fonte de eventos (leitura) e
+  contingência curta (envio pontual, com custo declarado ao usuário).
 - **Google Play:** as permissões de SMS são restritas a aplicativos que sejam o
   handler padrão de SMS ou se enquadrem em isenções. A distribuição prevista é
   por download direto (APK), o que evita essa regra, mas exige guia de
@@ -366,6 +403,11 @@ precisa respeitar:
 - MACs de redes e de aparelhos são aleatórios; "movimento" só pode ser inferido
   por variação de sinal ou por sensores do próprio celular. O Vagalume lê o que
   o Android permite — não é radar.
+- A **varredura de redes visíveis não é canal de dados**: o mesmo plano 1 da
+  matriz prevê, quando os dois estiverem na mesma LAN, **TCP direto** com
+  descoberta por **mDNS / DNS-SD** (RFC 6762 e RFC 6763) no lugar do pareamento
+  físico. Isso é camada 1 (enlace local), não travessia WAN, e continua sem
+  servidor da Cara Core. Nenhum código de LAN existe nesta base.
 
 ### 9.4 Disco local para a base
 
@@ -377,6 +419,10 @@ precisa respeitar:
 
 ## 10. Contribuição e registro
 
+- A memória aberta e portável do projeto — fronteiras, matriz de protocolos,
+  separação envelope × transporte e regras de trabalho para qualquer pessoa,
+  ferramenta ou agente — está em [AGENTS.md](AGENTS.md). Decisão que não esteja
+  lá (ou neste documento) não conta como decidida.
 - DCO obrigatório (`git commit -s`) a partir de 2026-12-13, conforme
   [CONTRIBUTING.md](CONTRIBUTING.md).
 - Todo arquivo de código leva o cabeçalho SPDX e o copyright exigidos.

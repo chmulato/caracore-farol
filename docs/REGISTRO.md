@@ -500,3 +500,66 @@ futuro é declarado como tal, nunca com hash inventado.
 - Suíte: `./gradlew test --rerun-tasks --no-build-cache` = 29 casos, 0 falhas e
   0 erros; `./gradlew build` = `BUILD SUCCESSFUL`.
 - Commit assinado e push: registrados na entrada seguinte.
+
+## 2026-12-14 — Memória aberta: `AGENTS.md` e matriz de protocolos abertos
+
+- Fechamento da entrada anterior: `b5dc88c` e a correção de censo `90ca978`
+  foram enviados (`0fdcd20..b5dc88c`, `b5dc88c..90ca978`), `origin/master` ==
+  `HEAD`, árvore limpa, 28/28 commits com `Signed-off-by:` (censo commit a
+  commit) e build do Pages **built** para `90ca978`. No ar, `/` = 18.904 B,
+  `/sitemap.xml` = 273 B e `/robots.txt` = 75 B batem byte a byte com os blobs
+  do `HEAD` (`f42f46a9…`, `6ff6469a…`, `42b910c4…`).
+- `AGENTS.md` criado na raiz (185 linhas, 11.177 B, `sha256 39409000…`, UTF-8
+  sem BOM, LF, cabeçalho SPDX `GPL-3.0-or-later`): identidade e fronteiras da
+  dupla, stack/build/governança, matriz de protocolos, separação envelope ×
+  transporte, tabela "existe hoje × é contrato", blindagem da camada leiga e
+  regras de trabalho para qualquer pessoa, ferramenta ou agente.
+- A regra de portabilidade foi escrita com o que o repositório permite provar:
+  nenhuma pasta de IA/IDE está versionada (`git ls-files` = 0 ocorrências de
+  `.cursor/`, `.qoder/`, `.claude/`) e nenhuma existe no disco além de
+  `.gradle/`; `.qoder/` e `.cursor/` já são ignoradas (`.gitignore`, linhas 62
+  e 63). Pastas como `.claude/` ainda **não** estão nessa lista — o arquivo
+  declara o fato em vez de presumir, e a amplificação do `.gitignore` fica para
+  pedido próprio.
+- Matriz oficial fixada em três camadas: **1)** Bluetooth clássico `RFCOMM/SPP`
+  — contrato em `ponte/`, testado — e, na mesma LAN, `TCP` direto com descoberta
+  `mDNS`/`DNS-SD` (RFC 6762, RFC 6763) — previsto, sem código; **2)** travessia
+  WAN fora de banda por `SMTPS` (envio) e `IMAPS` (recepção/IDLE) da conta do
+  usuário, atrás de `CanalDeCorreio`/`RastreadorCorreio` — contrato pronto,
+  transporte ausente; **3)** contingência de última milha por SMS nativo
+  3GPP **TS 23.040** pelo modem do próprio aparelho — tipo `SMS` existe no
+  envelope, rotina de telefonia não existe.
+- Envelope único e agnóstico documentado com as regras do código real: `tipo`,
+  `identificador` idempotente `[A-Za-z0-9._-]{1,64}`, `quandoMillis` e `corpo`
+  UTF-8 de até 2.048 bytes, serializado por camada. O orçamento do SMS (140
+  octetos por segmento; 160 caracteres GSM-7, 70 UCS-2 ou ~459 GSM-7 em três
+  segmentos concatenados) deixa explícito que a contingência leva **resumo +
+  identificador**, nunca o corpo cheio — e que a segmentação de SMS ainda não tem
+  código.
+- Alinhamento declarado: o SMS passa a ter **papel duplo** (fonte de eventos,
+  como já constava, e saída de contingência de última milha), mantendo custo
+  declarado ao usuário e proibição de disparo em massa.
+- `README_nerd.md` (434 linhas, 24.062 B, `sha256 78b854e1…`): nova §3.2 com a
+  matriz e o envelope; §3.1 lista `AGENTS.md` no arranjo; abertura da §4 amarra
+  4.1/4.2 às camadas 1 e 2; §9.2 ganha o papel duplo do SMS com a referência
+  TS 23.040; §9.3 registra que varredura de redes visíveis não é canal e que a
+  rota LAN (TCP + mDNS/DNS-SD) é camada 1; §10 aponta a memória aberta como
+  referência e diz que decisão fora dela conta como não decidida.
+- `docs/PLANO_DESENVOLVIMENTO.md` (213 linhas, era 155; 11.569 B,
+  `sha256 e88131d6…`): princípios novos de memória portável e "só padrões
+  abertos", nota na linha de base, nova §3.3 com matriz × fase e quatro
+  invariantes, Fase 1 congelando o envelope como contrato interno, Fase 2 com a
+  rota LAN opcional, Fase 3 nomeando SMTPS/IMAPS e o SMS de última milha com
+  critério de pronto ampliado, portões novos na §6 e a proibição de mensageria
+  obrigatória de fornecedor na §7.
+- Vitrine leiga intacta, como pedido: `git diff --stat -- README.md
+  docs/index.html` = **vazio**; a página segue com os 0 termos técnicos e os
+  números validados em `90ca978`.
+- SPDX: `AGENTS.md` leva o cabeçalho, assim como o plano. `README_nerd.md` e
+  `docs/REGISTRO.md` continuam sem cabeçalho SPDX, como sempre estiveram — o
+  portão da casa alcança os 25 fontes Java, medidos 25/25 com
+  `SPDX-License-Identifier`.
+- Nenhum arquivo de código alterado nesta passada.
+- Suíte: `./gradlew test --rerun-tasks --no-build-cache` = 29 casos, 0 falhas e
+  0 erros; `./gradlew build` = `BUILD SUCCESSFUL`.
+- Commit assinado e push: registrados na entrada seguinte.

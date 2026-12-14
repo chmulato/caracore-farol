@@ -1,0 +1,185 @@
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Copyright (C) 2026 Cara Core Informatica - Christian Vladimir Uhdre Mulato
+-->
+
+# AGENTS.md — memória aberta e portável do CaraCore Farol
+
+Este arquivo é a **fonte de verdade versionada** do projeto. Qualquer pessoa,
+ferramenta ou agente que abrir o repositório deve conseguir entender as
+fronteiras, os protocolos e os critérios de pronto sem depender de conversa
+anterior, de pasta oculta ou de produto de fornecedor.
+
+**Regra de portabilidade:** nenhuma regra arquitetural, decisão de protocolo ou
+contrato entre as duas pontas vive só em pastas proprietárias de uma única
+IA/IDE. O que é decisão de projeto está em Markdown aberto neste repositório
+(`AGENTS.md`, `README_nerd.md`, `docs/PLANO_DESENVOLVIMENTO.md`,
+`docs/REGISTRO.md`). Pastas de ferramenta de IA/IDE — `.qoder/` e `.cursor/`,
+já fora do versionamento nas linhas 62 e 63 do `.gitignore`, e outras do tipo
+que ainda não estão nessa lista — **não** podem ser o único registro de nada:
+se a regra não está em Markdown rastreado, ela conta como não decidida.
+
+## 1. Identidade e fronteiras
+
+| Nome | Onde mora | Papel |
+| --- | --- | --- |
+| **Vagalume** | Android (celular) | perna móvel: lê o que o Android permite, conversa com o SMS do próprio chip e envia os sinais pela ponte |
+| **Farol** | Desktop (Windows 10/11 e Linux) | perna fixa: recebe, guarda no arquivo local, opera a segunda via de correio e desenha o feixe |
+
+- Modelo **ponto a ponto (P2P) local-first**: o par é direto. Não há servidor
+  central da Cara Core, não há conta obrigatória, não há telemetria.
+- **Zero hardware extra**: só os rádios do celular e o Bluetooth do computador.
+  Sem dongle, placa, modem ou roteador dedicado.
+- **Agnóstico de negócio:** Vagalume e Farol falam **apenas entre si** como
+  plano de transporte e sinalização. Eles entregam um **envelope limpo** para os
+  aplicativos/sistemas clientes; nenhuma regra de PDV, agenda, ponto de
+  retirada ou frota entra no protocolo da dupla. Produtos comerciais da casa são
+  repositórios separados e o Farol não depende deles.
+- Horizonte de trabalho declarado: **até 2028**. Datas são alvo, não promessa de
+  release.
+
+## 2. Stack, build e governança
+
+| Item | Estado medido |
+| --- | --- |
+| Linguagem | **Java 21** nas duas frentes |
+| Build | **Gradle multi-projeto** com wrapper versionado **8.11.1** (`settings.gradle`, `build.gradle`, `desktop/build.gradle`, `android/build.gradle`) |
+| Módulos | `:desktop` (Farol) e `:android` (Vagalume, `java-library`: compila e testa **sem** Android SDK) |
+| Suíte | **29 casos** = 28 do Farol + 1 do Vagalume; 0 falhas, 0 erros |
+| Fontes | 25 arquivos Java com cabeçalho SPDX (`GPL-3.0-or-later`) |
+| Licença | `GPL-3.0-or-later`, texto integral em `LICENSE` |
+| DCO | **100%** dos commits com `Signed-off-by:` (`git commit -s`) |
+| Mensagem de commit | **ASCII puro**, sem acento, sem emoji |
+| Site | `https://farol.caracore.com.br/` (GitHub Pages `master:/docs`, `docs/CNAME`, HTTPS forçado) |
+| Aplicativos | **nenhum** APK, instalador ou binário publicado |
+
+Comandos da casa:
+
+```sh
+./gradlew test --rerun-tasks --no-build-cache   # contagem real, sem cache
+./gradlew build                                 # build completo
+```
+
+`--rerun-tasks --no-build-cache` não é burocracia: tarefa `FROM-CACHE` ou
+`UP-TO-DATE` **não** é execução, e a suíte só vale quando roda.
+
+## 3. Matriz oficial de protocolos abertos
+
+Sem aprisionamento a fornecedor: cada camada abaixo é padrão aberto,
+implementável com bibliotecas da JDK/platform e verificável por qualquer
+terceiro. A numeração de camada é também a ordem de dependência do desenho.
+
+| Camada | Função | Protocolo aberto | Padrão | Estado no repositório |
+| --- | --- | --- | --- | --- |
+| **1 — enlace local direto** (sem internet, sem roteador) | canal primário da dupla | Bluetooth clássico **RFCOMM / SPP** (canal pareado Android ↔ PC) | perfil serial RFCOMM, porta SPP | **contrato implementado e testado** (`EnvelopePonte`, `CodificadorSpp`, `TipoDeMensagem`); soquete/pareamento reais ainda não existem |
+| **1 — enlace local direto** (mesma LAN) | alternativa quando os dois estão na mesma rede | **TCP** direto + **mDNS / DNS-SD** para descoberta do par | RFC 6762 (mDNS), RFC 6763 (DNS-SD) | **planejado** — nenhum código de rede LAN nesta base |
+| **2 — travessia WAN / redes bloqueadas** (fora de banda, sem servidor próprio) | segunda via quando o Bluetooth não alcança | e-mail federado: **SMTPS** (envio) + **IMAPS** (recepção/monitoramento) | SMTP (RFC 5321) sobre TLS via SUBMISSION (RFC 6409); IMAP (RFC 3501) com IDLE (RFC 2177) sobre TLS | **contrato implementado, transporte não**: `ProtocoloDeCorreio` (marcador), `CanalDeCorreio` (interface), `RastreadorCorreio` (fluxo); **não há cliente SMTP/IMAP** |
+| **3 — contingência crítica de última milha** (sem dados móveis, sem internet) | aviso mínimo quando nada mais passa | **SMS nativo** pelo modem do próprio aparelho Android | 3GPP **TS 23.040** (SMS-SMS / GSM), API `android.telephony` do aparelho do usuário | **planejado** — o tipo `SMS` já existe no envelope; nenhuma rotina de telefonia escrita |
+
+Limites de plataforma que a matriz carrega (medidos na especificação, seção 9):
+
+- O Android limita varreduras (~4 a cada 2 minutos em primeiro plano, 1 a cada
+  30 minutos em segundo) e entrega apenas o que se anuncia. Não é radar.
+- MACs são aleatórios: ausência de sinal ≠ ausência do aparelho.
+- Enlace cai com a tela apagada se o fabricante suspender o processo; por isso
+  serviço em primeiro plano do tipo `connectedDevice` e dispensa de
+  otimização de bateria são pré-requisito da Fase 2.
+- Correio pode sofrer antispam, atraso e bloqueio, e o conteúdo sai do aparelho.
+- SMS depende de permissão do Android e pode ter custo pela operadora; **nunca**
+  disparo em massa.
+
+## 4. Envelope único × transporte (separação estrita)
+
+O **envelope é um só** e não conhece o meio físico. Um mesmo evento pode sair
+por SPP, por TCP, por e-mail ou por SMS sem mudar de identidade.
+
+Campos do envelope (`br.com.caracore.farol.ponte.EnvelopePonte`):
+
+| Campo | Regra | Para que serve |
+| --- | --- | --- |
+| `tipo` | `SMS`, `PING`, `ACK`, `EVENTO` | tipo de sinal |
+| `identificador` | `[A-Za-z0-9._-]{1,64}` | **chave de idempotência**: reentrega não duplica evento |
+| `quandoMillis` | instante positivo em ms | ordenação e auditoria |
+| `corpo` | UTF-8 com até **2.048 bytes** | carga útil compacta |
+
+Tradução por transporte, mantendo o mesmo envelope:
+
+- **SPP (camada 1):** uma linha ASCII, `FAROL/1|TIPO|ID|QUANDO_MS|CRC32|CORPO_BASE64`
+  terminada em `\n`. O corpo vai em Base64 (infla ~4/3) e o CRC32 cobre cabeçalho
+  + corpo.
+- **Correio (camada 2):** o marcador vai no **assunto**,
+  `FAROL/1/TIPO/ID/QUANDO_MS/CRC32`, e o corpo segue como texto da mensagem.
+  Assunto que não casa com o prefixo é ignorado.
+- **SMS (camada 3):** orçamento de 140 octetos por segmento
+  (**160 caracteres GSM-7** ou **70 caracteres UCS-2**; concatenação com UDH
+  permite ~459 caracteres GSM-7 em 3 segmentos). Consequência de projeto: o
+  envelope **precisa caber em um segmento curto** para a contingência, então a
+  camada de contingência transporta **resumo + ID**, nunca o corpo de 2.048
+  bytes inteiro. Segmentação de SMS ainda **não** tem código.
+- **TCP/mDNS (camada 1 LAN):** reutiliza o quadro da camada 1 sem mudança de
+  envelope; a descoberta é por serviço DNS-SD, não por broadcast proprietário.
+
+Invariantes que qualquer transporte novo tem de respeitar:
+
+1. **Idempotência** por `identificador` — a base grava o evento uma vez.
+2. **Compactação** — o envelope sobrevive ao caminho mais estreito (SMS).
+3. **Detecção de corrupção** (CRC32) é integridade, **não autenticação**: a
+   confiança vem do pareamento Bluetooth, da conta de e-mail do usuário e, no
+   futuro, de HMAC por instalação (previsto, não implementado).
+4. **Nenhuma regra de negócio de cliente** dentro do envelope.
+
+## 5. O que existe hoje × o que é contrato
+
+| Existe e roda | Contrato escrito, código não existe |
+| --- | --- |
+| codificação/decodificação do quadro SPP com CRC, limites e rejeição de quadro inválido | abertura do socket RFCOMM, pareamento e reconexão em aparelho real |
+| marcador de correio, `CanalDeCorreio` e fluxo de coleta do `RastreadorCorreio` | cliente SMTPS/IMAPS atrás da interface |
+| HUD de três cores, feixe, protetor de tela, base SQLite em WAL | telas do Farol e do Vagalume, instaladores, APK |
+| módulo Vagalume como `java-library` com 1 teste | Android Gradle Plugin, permissões, serviço em primeiro plano, SMS nativo |
+| site e domínio próprios publicados | nada publicado de aplicativo |
+
+Ao descrever o projeto, use essas palavras: **previsto**, **contrato**,
+**implementado**, **publicado**. Não misture as quatro.
+
+## 6. Blindagem da camada leiga
+
+`README.md` e `docs/index.html` falam com pessoas fora da oficina. É **proibido**
+que qualquer um destes termos apareça no **texto visível** desses dois arquivos:
+
+`P2P`, `RFCOMM`, `SPP`, `SMTP`, `IMAP`, `SQLite`, `WAL`, `NAT`, `Gradle`,
+`Java`, `MVC`, `HUD`, `DCO`, `CNAME`, `SEO`, `JSON-LD`, `Sitemap`,
+`Open Graph`, `Twitter`.
+
+- Os rótulos técnicos ficam em `AGENTS.md`, `README_nerd.md`,
+  `docs/PLANO_DESENVOLVIMENTO.md` e `docs/REGISTRO.md` — ou no cabeçalho
+  (`<head>`) da página, que não é texto visível.
+- A varredura é por limite de palavra, em corpo visível, e o resultado tem de
+  ser **0**.
+- A vitrine leiga também não promete download: enquanto não houver binário
+  publicado, a página diz que ainda não há aplicativo para instalar.
+
+## 7. Como trabalhar neste repositório
+
+1. Toda entrega pequena, **medida** e **datada** em `docs/REGISTRO.md`. O
+   registro cita números medidos (testes, bytes, hashes, respostas HTTP) e
+   nunca hash inventado: a entrada que fecha um trabalho registra o commit
+   anterior, e o próprio commit fica na entrada seguinte.
+2. `git commit -s` sempre, mensagem em **ASCII puro**.
+3. Sem dependência nova sem justificativa escrita (problema resolvido,
+   alternativa considerada e custo de manutenção) no plano.
+4. Não reescrever histórico publicado sem pedido explícito do dono; quando
+   autorizado, usar `--force-with-lease` e provar que as árvores são idênticas.
+5. Não tocar em outros repositórios do ecossistema nem acessar chaves/credenciais
+   ao executar uma passada do Farol.
+6. Antes de afirmar que algo está no ar, medir: resposta HTTP, tamanho e
+   `sha256` do conteúdo servido contra o blob do `HEAD`.
+7. Se uma decisão existir só em ferramenta de IA, ela **não existe** para o
+   projeto: escreva-a aqui.
+
+## 8. Referências
+
+- Especificação técnica: [README_nerd.md](README_nerd.md)
+- Plano com fases até 2028: [docs/PLANO_DESENVOLVIMENTO.md](docs/PLANO_DESENVOLVIMENTO.md)
+- Diário datado da oficina: [docs/REGISTRO.md](docs/REGISTRO.md)
+- Guia de contribuição e DCO: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Página pública: `https://farol.caracore.com.br/`
