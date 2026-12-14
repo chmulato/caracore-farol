@@ -448,3 +448,50 @@ futuro é declarado como tal, nunca com hash inventado.
 - Suíte: `./gradlew test --rerun-tasks --no-build-cache` = 29 casos, 0 falhas e
   0 erros; `./gradlew build` = `BUILD SUCCESSFUL`.
 - Commit assinado e push: registrados na entrada seguinte.
+
+## 2026-12-14 — Exatidão de números, destinos e ficha da casa
+
+- A entrada anterior fechou em `0fdcd20` (`4087ac2..0fdcd20`, avanço rápido), com
+  `origin/master` == `HEAD`, 52/52 commits assinados, árvore limpa e os três
+  arquivos batendo byte a byte com o índice no ar: `/` = 18.242 B
+  (`78b1a41b…`), `/robots.txt` = 75 B (`42b910c4…`), `/sitemap.xml` = 636 B
+  (`3b98d2ee…`). O registro de build do Pages continuou apontando o rótulo de
+  commit antigo; a prova do conteúdo servido é o hash, não o rótulo.
+- `docs/index.html`: contagem de testes corrigida de 28 para **29** (estado real
+  da suíte), data visível do rodapé de 2026-12-13 para **2026-12-14** (mesma do
+  `dateModified` e do `lastmod`) e título encurtado de 82 para **57**
+  caracteres, dentro da faixa exibida pela busca.
+- Destinos comerciais medidos **antes** de escrever, todos com resposta 200 e
+  sem redirecionamento: `pdv.caracore.com.br` (26.328 B),
+  `ink.caracore.com.br` (25.575 B), `hub.caracore.com.br` (24.131 B) e
+  `cso.caracore.com.br` (41.543 B). `www.caracore.com.br` é 301 para
+  `caracore.com.br`, então os quatro cartões e a nota de portfólio passam a usar
+  o endereço direto, sem `www` — em `docs/index.html` e no `README.md`.
+- `cso-transp.caracore.com.br` também responde 200, mas declara a si mesmo como
+  canônico e não tem nenhum enlace para `cso.caracore.com.br` (que publica
+  cadastro, entrada e pagamento): o cartão usa `cso`, e o outro fica anotado
+  como endereço paralelo da mesma frente.
+- Descrições dos cartões alinhadas ao que cada site diz de si: Ink (agenda,
+  clientes e financeiro no computador), Hub (recebimento, guarda e entrega de
+  encomendas no ponto de retirada — não "central do dia a dia") e CSO
+  (quilometragem, combustível e manutenção da frota). O rótulo "Ink Agenda"
+  passa a "CaraCore Ink Agenda" nos dois arquivos leigos.
+- `docs/sitemap.xml` reduzido de 21 para 9 linhas (636 → 273 bytes,
+  `sha256 6ff6469a…`): saem os `.md` crus e fica a URL principal com
+  `lastmod 2026-12-14`. A lista de 3 URLs declarada na entrada anterior fica
+  vencida por esta; os dois documentos continuam acessíveis pelo repositório.
+- Ficha estruturada reorganizada em grafo com o aplicativo **e** a organização:
+  retirado o nó de oferta/preço, que declarava pacote disponível enquanto a
+  própria página avisa que ainda não há aplicativo para instalar; a versão passa
+  a "base em desenvolvimento (0.1.0); nenhum aplicativo publicado"; a Cara Core
+  Informática entra com `taxID` 23.969.028/0001-37 e localidade Campo Largo, PR.
+- Imagem social: permanecem os três vetores locais. Não existe rasterizador de
+  vetor disponível sem dependência nova, então nenhum PNG foi criado —
+  preferiu-se declarar o limite a inventar arquivo que não reproduz o mascote.
+- Camada leiga intacta: 0 termos técnicos no texto visível de `docs/index.html`
+  e `README.md`, re-medido com as descrições novas. `docs/index.html` = 472
+  linhas / 18.904 B / `sha256 f42f46a9…`; `README.md` = 153 linhas / 7.257 B /
+  `sha256 8dcde501…`. Nenhum arquivo de código alterado.
+- Suíte: `./gradlew test --rerun-tasks --no-build-cache` = 29 casos, 0 falhas e
+  0 erros; `./gradlew build` = `BUILD SUCCESSFUL`.
+- Commit assinado e push: registrados na entrada seguinte.

@@ -120,14 +120,14 @@ O CaraCore Farol é um **utilitário gratuito e aberto** que mostra, na prática
 a engenharia que mantém os dados no próprio aparelho, da Cara Core Informática
 — sem depender de nuvem.
 
-Conheça também os produtos comerciais da casa, no portfólio:
+Conheça também os produtos comerciais da casa:
 
-- [**CaraCore PDV**](https://www.caracore.com.br) — ponto de venda para o balcão, com os dados na loja.
-- [**Ink Agenda**](https://www.caracore.com.br) — agenda, equipe e atendimento no desktop.
-- [**CaraCore Hub**](https://www.caracore.com.br) — central local para o dia a dia da operação.
-- [**CaraCore CSO**](https://www.caracore.com.br) — gestão para frotas e transportes.
+- [**CaraCore PDV**](https://pdv.caracore.com.br) — caixa do balcão no computador da loja, funcionando mesmo sem internet.
+- [**CaraCore Ink Agenda**](https://ink.caracore.com.br) — agenda, clientes e financeiro no computador, sem depender de internet.
+- [**CaraCore Hub**](https://hub.caracore.com.br) — recebimento, guarda e entrega de encomendas no ponto de retirada.
+- [**CaraCore CSO**](https://cso.caracore.com.br) — km, combustível e manutenção da frota com a prova por trás da nota.
 
-Portfólio: [www.caracore.com.br](https://www.caracore.com.br) ·
+Portfólio: [caracore.com.br](https://caracore.com.br/) ·
 Downloads: [download.caracore.com.br](https://download.caracore.com.br)
 
 ## Licença e Propriedade Intelectual

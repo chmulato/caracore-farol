@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CaraCore Farol — Vagalume no celular e Farol no computador | Cara Core Informática</title>
+  <title>CaraCore Farol — Vagalume no celular, Farol no computador</title>
   <meta name="description" content="Vagalume no celular e Farol no computador: uma dupla de código aberto que conversa por Bluetooth, guarda tudo no próprio aparelho e avança até 2028.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0B132B">
@@ -24,36 +24,48 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "CaraCore Farol",
-    "alternateName": ["Vagalume", "Farol"],
-    "url": "https://farol.caracore.com.br/",
-    "description": "Dupla formada pelo Vagalume, no celular, e pelo Farol, no computador: os dois conversam por Bluetooth, guardam os dados no próprio aparelho e mostram a conexão em três cores. Projeto aberto da Cara Core Informática, com horizonte até 2028.",
-    "applicationCategory": "UtilitiesApplication",
-    "applicationSubCategory": "Comunicação entre celular e computador",
-    "operatingSystem": "Android, Windows 10, Windows 11, Linux",
-    "inLanguage": "pt-BR",
-    "isAccessibleForFree": true,
-    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-    "softwareVersion": "0.1.0 (base em desenvolvimento; nenhum aplicativo publicado)",
-    "dateCreated": "2026-12-13",
-    "dateModified": "2026-12-14",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "BRL"
-    },
-    "author": {
-      "@type": "Organization",
-      "name": "Cara Core Informática",
-      "url": "https://www.caracore.com.br/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Cara Core Informática",
-      "url": "https://www.caracore.com.br/"
-    },
-    "sameAs": ["https://github.com/chmulato/caracore-farol"]
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://farol.caracore.com.br/#aplicativo",
+        "name": "CaraCore Farol",
+        "alternateName": ["Vagalume", "Farol"],
+        "url": "https://farol.caracore.com.br/",
+        "description": "Dupla formada pelo Vagalume, no celular, e pelo Farol, no computador: os dois conversam por Bluetooth, guardam os dados no próprio aparelho e mostram a conexão em três cores. Projeto aberto da Cara Core Informática, com horizonte até 2028.",
+        "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Comunicação entre celular e computador",
+        "operatingSystem": "Android, Windows 10, Windows 11, Linux",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "softwareVersion": "base em desenvolvimento (0.1.0); nenhum aplicativo publicado",
+        "dateCreated": "2026-12-13",
+        "dateModified": "2026-12-14",
+        "author": { "@id": "https://farol.caracore.com.br/#casa" },
+        "publisher": { "@id": "https://farol.caracore.com.br/#casa" },
+        "sameAs": ["https://github.com/chmulato/caracore-farol"]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://farol.caracore.com.br/#casa",
+        "name": "Cara Core Informática",
+        "legalName": "Cara Core Informática",
+        "taxID": "23.969.028/0001-37",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "CNPJ (Brasil)",
+          "value": "23.969.028/0001-37"
+        },
+        "url": "https://caracore.com.br/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Campo Largo",
+          "addressRegion": "PR",
+          "addressCountry": "BR"
+        },
+        "sameAs": ["https://github.com/chmulato/caracore-farol"]
+      }
+    ]
   }
   </script>
   <style>
@@ -412,7 +424,7 @@
 
     <section class="bloco">
       <h2>O que existe hoje</h2>
-      <p>Esta é a <strong>base técnica</strong> do projeto: o desenho da dupla e do feixe, os formatos da conversa Bluetooth, do correio de reserva e da caderneta local já estão abertos e cobertos por 28 testes automáticos.</p>
+      <p>Esta é a <strong>base técnica</strong> do projeto: o desenho da dupla e do feixe, os formatos da conversa Bluetooth, do correio de reserva e da caderneta local já estão abertos e cobertos por 29 testes automáticos.</p>
       <p><strong>Ainda não há aplicativo para instalar.</strong> O Vagalume Android e o Farol desktop ainda não foram publicados; não há aplicativo nem binário neste repositório. Quando houver uma versão pronta, ela será publicada na vitrine. Nada aqui promete download que ainda não existe.</p>
       <p class="nota">O histórico do Farol fica num arquivo local do computador. Mantenha-o em disco local: pasta sincronizada (OneDrive, Dropbox) pode corromper o arquivo.</p>
       <p class="links">
@@ -426,35 +438,35 @@
       <h2>Da oficina ao portfólio</h2>
       <p>A dupla é gratuita e aberta, e mostra na prática a engenharia que mantém os dados no próprio aparelho, da Cara Core Informática. Conheça também os produtos comerciais da casa:</p>
       <div class="grade">
-        <a class="produto" href="https://www.caracore.com.br">
+        <a class="produto" href="https://pdv.caracore.com.br">
           <h3>CaraCore PDV</h3>
-          <p>Ponto de venda para o balcão, com os dados na loja.</p>
-          <span>Ver no portfólio</span>
+          <p>Caixa do balcão no computador da loja, funcionando mesmo sem internet.</p>
+          <span>Visitar o site</span>
         </a>
-        <a class="produto" href="https://www.caracore.com.br">
-          <h3>Ink Agenda</h3>
-          <p>Agenda, equipe e atendimento no desktop.</p>
-          <span>Ver no portfólio</span>
+        <a class="produto" href="https://ink.caracore.com.br">
+          <h3>CaraCore Ink Agenda</h3>
+          <p>Agenda, clientes e financeiro no computador, sem depender de internet.</p>
+          <span>Visitar o site</span>
         </a>
-        <a class="produto" href="https://www.caracore.com.br">
+        <a class="produto" href="https://hub.caracore.com.br">
           <h3>CaraCore Hub</h3>
-          <p>Central local para o dia a dia da operação.</p>
-          <span>Ver no portfólio</span>
+          <p>Recebimento, guarda e entrega de encomendas no ponto de retirada.</p>
+          <span>Visitar o site</span>
         </a>
-        <a class="produto" href="https://www.caracore.com.br">
+        <a class="produto" href="https://cso.caracore.com.br">
           <h3>CaraCore CSO</h3>
-          <p>Gestão para frotas e transportes.</p>
-          <span>Ver no portfólio</span>
+          <p>Km, combustível e manutenção da frota com a prova por trás da nota.</p>
+          <span>Visitar o site</span>
         </a>
       </div>
-      <p class="nota">Portfólio: <a href="https://www.caracore.com.br">www.caracore.com.br</a> · Downloads: <a href="https://download.caracore.com.br">download.caracore.com.br</a></p>
+      <p class="nota">Portfólio: <a href="https://caracore.com.br/">caracore.com.br</a> · Downloads: <a href="https://download.caracore.com.br">download.caracore.com.br</a></p>
     </section>
   </main>
 
   <footer>
     <p><strong>CaraCore Farol</strong> é projeto aberto da Cara Core Informática (CNPJ 23.969.028/0001-37), sob responsabilidade de Christian Vladimir Uhdre Mulato, em Campo Largo, Paraná. A dupla une <strong>Vagalume</strong>, no Android, e <strong>Farol</strong>, no desktop.</p>
     <p>Licença <a href="https://github.com/chmulato/caracore-farol/blob/master/LICENSE">GPL-3.0-or-later</a>. A marca, o nome e a identidade visual permanecem reservados. "CaraCore Farol", "Vagalume" e "Farol" são denominações próprias, sem vínculo com personagens, empresas ou marcas de terceiros.</p>
-    <p class="miudo">Atualizado em 2026-12-13 · página publicada em <a href="https://farol.caracore.com.br/">farol.caracore.com.br</a> · ativos locais: <a href="assets/dupla-vagalume-farol.svg">dupla</a>, <a href="assets/vagalume.svg">Vagalume</a> e <a href="assets/mascote-farol.svg">mascote</a></p>
+    <p class="miudo">Atualizado em 2026-12-14 · página publicada em <a href="https://farol.caracore.com.br/">farol.caracore.com.br</a> · ativos locais: <a href="assets/dupla-vagalume-farol.svg">dupla</a>, <a href="assets/vagalume.svg">Vagalume</a> e <a href="assets/mascote-farol.svg">mascote</a></p>
   </footer>
 </body>
 </html>
