@@ -865,3 +865,80 @@ futuro é declarado como tal, nunca com hash inventado.
   `README_nerd.md` e `docs/REGISTRO.md` seguem sem cabeçalho SPDX; as contagens
   de grafo envelhecem com o build — re-medir ao tocar versão de dependência.
 - Commit assinado e push: registrados na entrada seguinte.
+
+## 2026-12-14 — Etapa de regras tecnológicas de construção (R1–R4 e T1–T5)
+
+- **Fechamento da entrada anterior (`3da744e`).** Enviado em avanço rápido
+  (`f8e8948..3da744e`); `HEAD` == `origin/master` == `3da744e` e
+  `git status --short` = **0 linhas** na verificação de abertura desta passada;
+  censo DCO **33/33** commits com `Signed-off-by:`. Pages `built` às 20:36:37Z no
+  mesmo SHA. Servido × blob cru do commit, byte a byte: `/` = 18.904 B
+  `f42f46a945e1` (é o `docs/index.html`, que bate com o blob), `/REGISTRO.md` =
+  56.148 B `9e1f97ae1c05`, `/PLANO_DESENVOLVIMENTO.md` = 31.558 B `52dc924b1596`.
+  `/README_nerd.md` = **404**, esperado: o arquivo mora na raiz do repositório,
+  fora da vitrine publicada em `master:/docs`.
+- **Linhas deste arquivo em `3da744e`** — a medida que a entrada anterior deixou
+  para cá de propósito (autorreferência): **867** linhas / 56.148 B /
+  `sha256 9e1f97ae1c05…`. Coincide com o tamanho servido acima, o que também
+  confirma que o hash gravado na entrada anterior descrevia o estado **anterior**
+  ao próprio commit, como manda a régua da casa.
+- **O que esta passada grava.** A marca de etapa da seção 4.3 do plano dizia que
+  as regras tecnológicas viriam depois; elas existem a partir de agora:
+  - `docs/PLANO_DESENVOLVIMENTO.md` **§4.4** — tabela R1–R4 com *interface
+    chamada*, *teste nomeado*, *portão medido* e *onda* para cada vantagem, mais
+    as regras transversais **T1–T5** e a ordem das ondas **O-1…O-4**; a "Marca de
+    etapa" passou a apontar para essa seção e a **§6 (Portões)** ganhou o item que
+    exige o teste nomeado da regra verde na suíte forçada antes de fechar frente.
+  - `AGENTS.md` **§4.3** — resumo da mesma tabela; a memória aberta aponta para o
+    plano em vez de duplicar a justificativa. O item "Etapa atual" da §4.2 deixou
+    de dizer que a etapa de regras estava por vir.
+  - `README_nerd.md` **§4.5** — assinaturas reais × propostas por regra, censo dos
+    nomes propostos e o limite de módulo que pesa sobre R4.
+- **Nomes: contrato, não código (medido).** `grep -ro` em `desktop/src` +
+  `android/src` devolve **0** ocorrências para `RoteadorDeEnvelopes`,
+  `FilaDeReenvio`, `GeradorDeIdentificador`, `ResumoDeEnvelope`, `SeletorDeRota`,
+  `MaquinaDeCores`, `FatosDoEnlace` e `Orcamento` — 8 nomes, **7 assinaturas** de
+  método propostas. Existem e foram citados com assinatura lida:
+  `boolean BaseFarol.registrar(EventoFarol)`, `record EnvelopePonte(...)`,
+  `enum EstadoDoFarol`, `CoresDoFarol.corDo` e
+  `PintorDoFarol.pintar(Graphics2D, HudDoFarol, int, int)`.
+- **Portão de R2 já nasce cumprido.** Contagens em `hud/`, `ponte/` e
+  `android/src`: `beep`, `requestFocus`, `toFront`, `Desktop.getDesktop`,
+  `System.getenv`, `java.net`, `BluetoothAdapter` = **0** cada. O teste de R2 é de
+  manutenção do zero, não de conserto.
+- **Limite de módulo que R4 carrega (medido em `android/build.gradle`).** O
+  `:android` declara só `org.junit.jupiter:junit-jupiter:5.10.2` e
+  `org.junit.platform:junit-platform-launcher`, **sem**
+  `implementation project(':desktop')`. Como `EnvelopePonte` vive no `:desktop`, o
+  resumo de SMS começa no `:desktop` (Java puro, testa sem Android SDK) e a
+  movência para um módulo compartilhado fica registrada como item aberto da
+  Fase 3 com custo na §6.1 — não se resolve por decreto no texto.
+- **Tamanhos re-medidos com `wc -l` sobre o blob cru do índice (LF, 0 CR), antes
+  de editar este registro:** `AGENTS.md` **288** linhas / 21.214 B /
+  `sha256 f6f1c4543c35…`; `README_nerd.md` **597** / 36.997 B /
+  `sha256 d8b21535ff41…`; `docs/PLANO_DESENVOLVIMENTO.md` **488** / 37.435 B /
+  `sha256 c25860d15c5a…`. Delta contra `3da744e`: **+21**, **+31**, **+47** linhas
+  (267→288, 566→597, 441→488). Desvio de instrumento desta passada, declarado: um
+  `grep -c $'\r'` devolvia a contagem de linhas porque o padrão chegava vazio ao
+  grep; a régua correta é `tr -cd '\r' | wc -c`, que dá **0** CR nos quatro blobs —
+  a cópia de trabalho em CRLF (`README_nerd.md` e este arquivo) não contamina o
+  índice, e `AGENTS.md` e o plano estão LF também no disco.
+- **Envelhecimento declarado.** A entrada "Quatro vantagens de negócio fixadas"
+  continua dizendo, no bloco datado dela, que a "**próxima etapa** traduz cada
+  vantagem em regras tecnológicas". Diário datado não se reescreve: a superação
+  está registrada aqui e nos dois documentos técnicos.
+- Vitrine leiga intocada: `git diff --cached --name-only -- README.md
+  docs/index.html` = **0 arquivos**; varredura dos 19 termos proibidos em texto
+  visível = **0** nos dois. UTF-8 válido, sem BOM, sem mojibake e sem caractere de
+  controle invisível nos quatro documentos; SPDX em `AGENTS.md` e no plano;
+  **25/25** fontes Java com SPDX; nenhum `.java` e nenhum `build.gradle` alterados.
+- Suíte forçada: `./gradlew test build --rerun-tasks --no-build-cache` =
+  `BUILD SUCCESSFUL in 4s`, **8 actionable tasks: 8 executed**, soma dos 7
+  relatórios XML = **29 casos, 0 falhas, 0 erros**, com carimbo de arquivo desta
+  execução (não de cache).
+- Pendências declaradas: as 7 assinaturas propostas não têm código e nenhum ensaio
+  rodou em aparelho físico (T5) — as quatro vantagens seguem **fixadas**, não
+  homologadas; licença de `opentest4j` segue sem POM em cache; `README_nerd.md` e
+  este registro seguem sem cabeçalho SPDX; os censos de nomes acima precisam ser
+  refeitos quando a onda O-1 criar os arquivos.
+- Commit assinado e push: registrados na entrada seguinte.

@@ -285,13 +285,56 @@ recurso que não protege nenhuma das quatro vantagens não entra no escopo até 
    dependência nova (seção 6.1), sem serviço de terceiro no caminho crítico, sem
    hardware extra.
 
-**Marca de etapa.** Esta etapa **fixa as vantagens de negócio** dos quatro
-produtos na memória aberta do repositório — nada aqui é regra de construção
-ainda. A **próxima etapa** traduz cada vantagem fixada em **regras tecnológicas de
-construção**: interface e assinatura que o consumidor chama, o teste que prova a
-vantagem, o portão que impede a regressão e a ordem das ondas de entrega. Enquanto
-a etapa de regras não existir, o que vale é o que está nas seções 4.1, 4.2, 5 e 6
-deste plano e em `AGENTS.md`.
+**Marca de etapa.** Esta etapa **fixou as vantagens de negócio** dos quatro
+produtos na memória aberta do repositório. A etapa seguinte — **regras
+tecnológicas de construção** — foi escrita em 2026-12-14 na seção 4.4 deste plano
+(com espelho em `AGENTS.md` §4.3 e na seção 4.5 da especificação): cada vantagem
+ganha a assinatura que o consumidor chama, o teste nomeado que a prova e o portão
+que impede a regressão.
+
+### 4.4 Regras tecnológicas de construção (R1–R4): interface, teste e portão
+
+Cada vantagem da seção 4.3 vira aqui três coisas verificáveis. Palavras usadas:
+**existe** = assinatura lida no repositório em `3da744e`; **proposto** = nome
+escrito para a regra, **sem código** (censo de `RoteadorDeEnvelopes`,
+`FilaDeReenvio`, `GeradorDeIdentificador`, `ResumoDeEnvelope`, `SeletorDeRota`,
+`MaquinaDeCores` = **0 ocorrências** em `desktop/src` e `android/src`).
+
+| Regra | Vantagem (seção 4.3) | Interface que o consumidor chama | Teste nomeado que prova | Portão anti-regressão | Onda |
+| --- | --- | --- | --- | --- | --- |
+| **R1** | PDV — caixa não trava com a rede caída | `boolean BaseFarol.registrar(EventoFarol)` (**existe**); `FilaDeReenvio.oferecer(EnvelopePonte)` e `Optional<EnvelopePonte> proxima(Rota rota, long agoraMs)` (**propostos**) | `FilaDeReenvioTest.oferecerSemRotaDisponivelNadaSePerde`, `FilaDeReenvioTest.reenvioRespeitaTetoEsperaCrescente`, `RoteadorDeEnvelopesTest.reentregaDoMesmoIdentificadorNaoDuplica` | SQLite **real** em `@TempDir` (a régua de `BaseFarolTest`, sem mock de banco); suíte nunca abaixo dos 29 casos; `:desktop:runtimeClasspath` continua **1 módulo** | Fase 1 (F3) |
+| **R2** | Ink Agenda — aviso local e discreto, sem nuvem paga | `MaquinaDeCores.avaliar(FatosDoEnlace): EstadoDoFarol` (**proposto**) sobre `EstadoDoFarol`/`CoresDoFarol.corDo` (**existem**); pintura por `PintorDoFarol` offscreen (**existe**) | `MaquinaDeCoresTest.silencioAcimaDoLimiteVaiAVermelho`, `MaquinaDeCoresTest.rotaAlternativaFicaEmAmarelo`, `PintorDoFarolTest.mudancaDeCorNaoAbreJanelaNemRoubaFoco` | varredura estática com resultado **0** em `hud/` e `ponte/`: `beep`, `requestFocus`, `toFront`, `Desktop.getDesktop`, `System.getenv`; e nenhum cliente HTTP/cloud no grafo de execução (medido: 1 módulo) | Fase 1 |
+| **R3** | Hub — aviso de chegada com retorno de confirmação | `ResultadoRecebido RoteadorDeEnvelopes.receber(EnvelopePonte)` (devolve `GRAVOU`/`DUPLICADO` + `ACK` **proposto**); `GeradorDeIdentificador.deterministico(fonte, chaveDoFato)` (**proposto**) — mesmo fato, mesmo `identificador` | `RoteadorDeEnvelopesTest.ackDevolveOMesmoIdentificador`, `RoteadorDeEnvelopesTest.mesmoIdentificadorPorDuasRotasGeraUmaAnotacao`, `ProtocoloDeCorreioTest.assuntoPreservaIdentificador` (além de `CodificadorSppTest`, **verde hoje**) | o identificador tem de chegar **idêntico** por SPP e por correio no mesmo teste; `UNIQUE` + `INSERT OR IGNORE` na tabela `eventos` preservados; tipo novo só com direção declarada (§6) | contrato na Fase 1, laço na Fase 2 |
+| **R4** | CSO Transportes — elo com contingência por SMS | `Rota SeletorDeRota.escolher(FatosDoEnlace)` e `Resumo ResumoDeEnvelope.resumir(EnvelopePonte, Orcamento)` (**propostos**). Onde mora: `EnvelopePonte` é do `:desktop`, e o `:android` **não** declara dependência de projeto — enquanto a frente de telefonia não existir, o resumo fica no `:desktop` (Java puro, testa sem Android SDK) e a movência para um módulo compartilhado é item aberto da Fase 3 com custo declarado (§6.1) | `ResumoDeEnvelopeTest.cabeUmSegmentoGsm7`, `ResumoDeEnvelopeTest.ucs2NaoPassaDe70Caracteres`, `ResumoDeEnvelopeTest.tresSegmentosAte459ComUdh`, `ResumoDeEnvelopeTest.identificadorSobreviveAoResumo`, `ResumoDeEnvelopeTest.corpoGrandeMarcaResumoEJamaisCorteMudo`, `SeletorDeRotaTest.semDadosMoveisUsaSms` | orçamento cobrado por **byte** (UTF-8/GSM-7) em teste puro, sem modem; assinatura de envio aceita **um** destinatário pareado — gate: quando o pacote `sms/` existir (não existe hoje), **0** métodos aceitando coleção de destinatários nele (prova material de "sem disparo em massa") | Fase 3 |
+
+**Regras transversais (T1–T5)** — valem para as quatro e para qualquer frente:
+
+1. **T1 — envelope congelado.** `EnvelopePonte` tem quatro campos e corpo de até
+   2.048 bytes; **componente novo não entra por demanda de produto**. A prova não
+   é teste de reflexo (asserção sobre contagem de campos é tautológica): o portão
+   é o diff — mudança em `EnvelopePonte` exige item novo na seção 3.3, na §6.1 e
+   autorização explícita do dono.
+2. **T2 — tela nunca abre soquete.** Comunicação e persistência ficam fora da
+   tela, nas duas pontas. Gate: **0** imports de `java.net`/API de Bluetooth em
+   pacote de tela.
+3. **T3 — transporte novo reusa o quadro.** `CodificadorSpp` é o serializador da
+   camada 1 e o TCP/mDNS o reutiliza sem mudar o envelope. Gate: teste de
+   paridade do `identificador` entre os serializadores ativos.
+4. **T4 — dependência só com justificativa.** Nenhuma biblioteca nova sem item na
+   §6.1. Gate medido: `:desktop:runtimeClasspath` = **1** módulo (zero
+   transitivas) e `:desktop:testRuntimeClasspath` = **10 nós** (9 com jar + BOM).
+5. **T5 — vantagem só é fechada em aparelho real.** O ensaio da seção 4.3 roda em
+   hardware na Fase 2 (enlace) e na Fase 3 (SMS); enquanto não rodar, o registro
+   diz **não medido** — "regra escrita" e "teste verde" não promovem vantagem a
+   homologada.
+
+**Ordem das ondas.** O-1 (Fase 1): T1+T2, `GeradorDeIdentificador`,
+`RoteadorDeEnvelopes` e `FilaDeReenvio` com os testes de R1 e R3 (contrato),
+`MaquinaDeCores` com os de R2 — tudo headless, sem SDK novo. O-2 (Fase 2):
+`PonteSpp`/`CanalTcp` e o laço `PING`/`ACK` em aparelho físico, fechando o
+critério de pronto de R3 nos dois sentidos. O-3 (Fase 3): `CanalSmtpImaps`,
+`SeletorDeRota` e `ResumoDeEnvelope`/`SmsNativo`, fechando R4 com custo declarado.
+O-4 (Fase 4): empacotamento e matriz de homologação, sem regra nova.
 
 ## 5. Riscos e limites conhecidos
 
@@ -329,6 +372,10 @@ deste plano e em `AGENTS.md`.
 - **Escopo enxuto:** entrega nova aponta para **uma** das quatro vantagens da
   seção 4.3 ou para uma frente F1–F4 da seção 4.1. Sem essa ponta, não entra — e
   o ensaio medível da vantagem é parte do critério de pronto.
+- **Regra R1–R4 e T1–T5 da seção 4.4:** nenhuma frente fecha sem o **teste
+  nomeado** daquela regra verde na suíte forçada e sem o **portão** medido dela
+  (contagem de ocorrências, grafo de dependências ou SQLite real em `@TempDir`).
+  Regra escrita sem teste executado fica registrada como **não medido** (T5).
 
 ### 6.1 Justificativa escrita das dependências externas existentes
 

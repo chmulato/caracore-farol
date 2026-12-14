@@ -198,10 +198,31 @@ com o ensaio que a demonstra (detalhe na seção 4.3 de
 - Vantagem **não** vira campo de protocolo: ela é entregue pelas frentes e pelo
   `corpo` opaco. As telas do Farol e do Vagalume continuam sendo de enlace
   (painel, pareamento, histórico/contingência), nunca de negócio.
-- **Etapa atual:** as vantagens estão **fixadas** nesta memória aberta. A próxima
-  etapa escreve as **regras tecnológicas de construção** (interface chamada,
-  teste por vantagem, portão anti-regressão e ordem das ondas). Antes disso, vale
-  o que está nas seções 3, 4 e 5 deste arquivo e no plano.
+- **Etapa atual (2026-12-14):** as vantagens estão **fixadas** e a etapa de
+  **regras tecnológicas de construção** foi escrita — tabela R1–R4 e transversais
+  T1–T5 na seção 4.4 de `docs/PLANO_DESENVOLVIMENTO.md`, espelhadas na §4.3
+  abaixo. Regra escrita **não** é código: nenhum dos nomes propostos existe ainda.
+
+### 4.3 Regras de construção por vantagem (R1–R4)
+
+Cada vantagem tem **interface chamada**, **teste nomeado** e **portão medido**
+(detalhe e ordem das ondas na seção 4.4 do plano). Estado medido em `3da744e`: os
+seis nomes de classe abaixo têm **0 ocorrências** em `desktop/src` e
+`android/src` — são contrato, não código.
+
+| Regra | Vantagem (§4.2) | Interface chamada | Teste nomeado | Portão medido |
+| --- | --- | --- | --- | --- |
+| **R1** | PDV — caixa não trava | `BaseFarol.registrar` (**existe**) + `FilaDeReenvio.oferecer/proxima` (propostos) | `FilaDeReenvioTest.oferecerSemRotaDisponivelNadaSePerde`, `RoteadorDeEnvelopesTest.reentregaDoMesmoIdentificadorNaoDuplica` | SQLite real em `@TempDir`; 29 casos mínimos; `runtimeClasspath` do `:desktop` = **1 módulo** |
+| **R2** | Ink Agenda — aviso discreto | `MaquinaDeCores.avaliar` (proposto) sobre `EstadoDoFarol`/`CoresDoFarol`/`PintorDoFarol` (**existem**) | `MaquinaDeCoresTest.silencioAcimaDoLimiteVaiAVermelho`, `PintorDoFarolTest.mudancaDeCorNaoAbreJanelaNemRoubaFoco` | varredura **0** em `hud/`+`ponte/` de `beep`, `requestFocus`, `toFront`, `Desktop.getDesktop`, `System.getenv` (medido hoje: 0) |
+| **R3** | Hub — aviso com confirmação | `RoteadorDeEnvelopes.receber` devolvendo `GRAVOU`/`DUPLICADO` + `ACK` e `GeradorDeIdentificador.deterministico` (propostos) | `RoteadorDeEnvelopesTest.ackDevolveOMesmoIdentificador`, `.mesmoIdentificadorPorDuasRotasGeraUmaAnotacao` | `identificador` idêntico por SPP **e** por correio no mesmo teste; `UNIQUE` + `INSERT OR IGNORE` intactos |
+| **R4** | CSO — contingência por SMS | `SeletorDeRota.escolher` e `ResumoDeEnvelope.resumir(EnvelopePonte, Orcamento)` (propostos) | `ResumoDeEnvelopeTest.cabeUmSegmentoGsm7`, `.identificadorSobreviveAoResumo`, `.corpoGrandeMarcaResumoEJamaisCorteMudo` | orçamento por **byte** em teste puro (sem modem); envio só para **um** destinatário pareado |
+
+Transversais: **T1** o envelope não ganha campo por pedido de produto (mudança em
+`EnvelopePonte` exige item novo na seção 3.3 do plano, §6.1 e autorização do
+dono — teste de reflexo não conta como prova); **T2** tela nunca abre soquete;
+**T3** transporte novo reusa `CodificadorSpp`; **T4** dependência só com
+justificativa; **T5** vantagem só se homologa em aparelho real — sem ensaio
+rodado, o registro diz **não medido**.
 
 ## 5. O que existe hoje × o que é contrato
 

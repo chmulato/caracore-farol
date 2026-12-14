@@ -315,6 +315,37 @@ tentativas e escolha de rota, e `ponte/GeradorDeIdentificador`. O censo em
 `backoff`, `reenvio`, `PENDENTE`, `CONFIRMADO` é **0 ocorrência**, então nada
 disso pode ser descrito como implementado.
 
+### 4.5 Regras tecnológicas por vantagem (R1–R4)
+
+A especificação traduz as quatro vantagens em construção verificável: **assinatura
+chamada**, **teste nomeado**, **portão medido**. Tabela completa, justificativas e
+ordem das ondas (O-1…O-4) estão na seção 4.4 de `docs/PLANO_DESENVOLVIMENTO.md`;
+`AGENTS.md` §4.3 guarda o resumo. Medido em `3da744e`.
+
+| Regra | Assinatura que o consumidor chama | Teste que prova | Portão |
+| --- | --- | --- | --- |
+| **R1** PDV | existe: `boolean BaseFarol.registrar(EventoFarol)`; proposto: `FilaDeReenvio.oferecer(EnvelopePonte)`, `Optional<EnvelopePonte> FilaDeReenvio.proxima(Rota, long agoraMs)` | `FilaDeReenvioTest.oferecerSemRotaDisponivelNadaSePerde`, `RoteadorDeEnvelopesTest.reentregaDoMesmoIdentificadorNaoDuplica` | banco **real** em `@TempDir` (mesma régua de `BaseFarolTest`), mínimo 29 casos, `:desktop:runtimeClasspath` = 1 módulo |
+| **R2** Ink Agenda | existe: `EstadoDoFarol`, `CoresDoFarol.corDo`, `PintorDoFarol.pintar(Graphics2D, HudDoFarol, int, int)`; proposto: `EstadoDoFarol MaquinaDeCores.avaliar(FatosDoEnlace)` | `MaquinaDeCoresTest.silencioAcimaDoLimiteVaiAVermelho`, `PintorDoFarolTest.mudancaDeCorNaoAbreJanelaNemRoubaFoco` | varredura estática **0** em `hud/` + `ponte/` para `beep`, `requestFocus`, `toFront`, `Desktop.getDesktop`, `System.getenv`, `java.net`, `BluetoothAdapter` (medido hoje: todos 0) |
+| **R3** Hub | propostos: `ResultadoRecebido RoteadorDeEnvelopes.receber(EnvelopePonte)` (`GRAVOU`/`DUPLICADO` + `ACK`), `String GeradorDeIdentificador.deterministico(fonte, chave)` | `RoteadorDeEnvelopesTest.ackDevolveOMesmoIdentificador`, `.mesmoIdentificadorPorDuasRotasGeraUmaAnotacao`, `ProtocoloDeCorreioTest.assuntoPreservaIdentificador` | o mesmo `identificador` sobrevive a SPP **e** a assunto de correio; `UNIQUE(identificador)` + `INSERT OR IGNORE` intactos |
+| **R4** CSO | propostos: `Rota SeletorDeRota.escolher(FatosDoEnlace)`, `Resumo ResumoDeEnvelope.resumir(EnvelopePonte, Orcamento)` | `ResumoDeEnvelopeTest.cabeUmSegmentoGsm7`, `.ucs2NaoPassaDe70Caracteres`, `.tresSegmentosAte459ComUdh`, `.corpoGrandeMarcaResumoEJamaisCorteMudo` | orçamento em **byte** (140 octetos: 160 GSM-7 / 70 UCS-2 / ~459 em 3 segmentos) cobrado em teste puro, sem modem; **um** destinatário por envio |
+
+Censo de **0 ocorrência** em `desktop/src` + `android/src` para os nomes
+propostos: `RoteadorDeEnvelopes`, `FilaDeReenvio`, `GeradorDeIdentificador`,
+`ResumoDeEnvelope`, `SeletorDeRota`, `MaquinaDeCores`, `FatosDoEnlace`,
+`Orcamento`. Limite de módulo medido em `android/build.gradle`: o `:android` só
+declara as duas dependências de teste e **nenhuma** dependência de projeto, então
+o envelope do R4 mora no `:desktop` até a frente de telefonia abrir o item de
+custo correspondente.
+
+Regras transversais aceitas como portão de qualquer onda: **T1** nenhum campo novo
+em `EnvelopePonte` por pedido de produto (mudança exige item na seção 3.2 e na
+§4.1 deste arquivo, parágrafo novo na §6.1 e autorização do dono; contagem de
+campos em teste é tautológica e não conta como prova); **T2** classe de tela não
+abre soquete nem escreve no
+banco; **T3** transporte novo reusa `CodificadorSpp` sem tocar o envelope; **T4**
+biblioteca nova só com a §6.1 preenchida; **T5** a vantagem só se homologa com o
+ensaio rodado em aparelho físico — sem isso, o registro diz **não medido**.
+
 ## 5. HUD e protetor de tela
 
 | Estado | Cor | RGB | Uso |
