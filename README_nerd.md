@@ -183,7 +183,10 @@ inchar. Tabela com ensaio e detalhes na seção 4.3 de
 | **CaraCore CSO Transportes** | elo direto entre base e celular de quem está na rua, com contingência por SMS nativo quando a internet móvel falha | sinal em área de sombra sem dados móveis, com a cor correta na base |
 
 - **Escopo enxuto:** recurso novo precisa apontar para uma das quatro vantagens ou
-  para uma frente F1–F3; sem isso, fica fora do escopo até 2028.
+  para uma frente F1–F4 (F4 é a frente de dependências); sem isso, fica fora do
+  escopo até 2028. Onde este arquivo fala de código de produto — laço automático,
+  fila, transporte — o recorte continua sendo **F1–F3**, porque F4 não gera
+  código de produto.
 - **Agnosticismo preservado:** vantagem de produto não entra no envelope, na base
   `eventos`, no assunto do correio nem nas telas da dupla — que seguem tratando de
   enlace, pareamento, histórico e contingência.
@@ -357,13 +360,35 @@ a identidade do Vagalume; `./gradlew test` fecha 29 casos, 0 falhas e 0 erros.
 
 ### 6.1 Dependências externas do build
 
-Inventário medido no grafo resolvido em 2026-12-14 — **três** artefatos, e só:
+Duas contagens diferentes, medidas em 2026-12-14 e conferidas com
+`./gradlew :desktop:dependencies --configuration runtimeClasspath` e
+`testRuntimeClasspath` (e o equivalente em `:android`):
+
+- **3 coordenadas declaradas** nos arquivos Gradle — o que a casa escolhe e
+  nomeia.
+- **10 nós no grafo resolvido** do `testRuntimeClasspath` do `:desktop`: **9 com
+  jar** na classe de execução de teste + `org.junit:junit-bom:5.10.2`, que só
+  aparece como restrição de versão (POM, sem jar). O `runtimeClasspath` do
+  `:desktop` tem **1** módulo e nenhuma transitiva; o `testRuntimeClasspath` do
+  `:android` tem **8 com jar** + a BOM (**9 nós**), porque lá não há SQLite.
+
+**Declaradas (3):**
 
 | Artefato | Escopo Gradle | Licença (POM) | Papel |
 | --- | --- | --- | --- |
 | `org.xerial:sqlite-jdbc:3.51.2.0` | `implementation` (só `:desktop`) | Apache-2.0 | caderneta local do Farol (SQLite em WAL, idempotência por identificador) |
 | `org.junit.jupiter:junit-jupiter:5.10.2` | `testImplementation` (os dois módulos) | EPL-2.0 | os 29 casos; nada vai para o produto |
 | `org.junit.platform:junit-platform-launcher` | `testRuntimeOnly` (os dois módulos) | EPL-2.0 | lançador que o `useJUnitPlatform()` exige; versão **não declarada**, resolvida em **1.10.2** pela BOM do Jupiter |
+
+**Resolvidas além das declaradas (6 com jar + 1 POM):** `junit-jupiter-api`,
+`junit-jupiter-params` e `junit-jupiter-engine` (todos **5.10.2**),
+`junit-platform-commons` e `junit-platform-engine` (ambos **1.10.2**),
+`org.opentest4j:opentest4j:1.3.0` e `org.junit:junit-bom:5.10.2` (só restrição).
+Nenhum deles é escolha de funcionalidade: vêm pela BOM do Jupiter. Licenças lidas
+no POM em cache: **EPL-2.0** para os seis itens JUnit; para
+`org.opentest4j:opentest4j` o cache tem **apenas o jar** (nenhum POM), então a
+licença **não foi lida aqui** — conferir quando (e se) esse artefato passar a
+importar para distribuição. Nada disso sai do escopo de teste, salvo o SQLite.
 
 A justificativa escrita exigida pela regra de dependências — problema resolvido,
 alternativas consideradas e custo de manutenção de cada uma — está na

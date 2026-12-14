@@ -67,7 +67,7 @@ se a regra não está em Markdown rastreado, ela conta como não decidida.
 | Mensagem de commit | **ASCII puro**, sem acento, sem emoji |
 | Site | `https://farol.caracore.com.br/` (GitHub Pages `master:/docs`, `docs/CNAME`, HTTPS forçado) |
 | Aplicativos | **nenhum** APK, instalador ou binário publicado |
-| Dependências externas | exatamente **3** artefatos no grafo resolvido: `org.xerial:sqlite-jdbc:3.51.2.0` (`implementation`, só `:desktop`) e, apenas em teste, `org.junit.jupiter:junit-jupiter:5.10.2` com `org.junit.platform:junit-platform-launcher` (resolvido em **1.10.2** pela própria BOM). Justificativa escrita — problema, alternativas e custo de manutenção — na §6.1 de `docs/PLANO_DESENVOLVIMENTO.md`. Biblioteca nova sem essa justificativa registrada não entra |
+| Dependências externas | **3 coordenadas declaradas** nos arquivos Gradle: `org.xerial:sqlite-jdbc:3.51.2.0` (`implementation`, só `:desktop`), `org.junit.jupiter:junit-jupiter:5.10.2` (`testImplementation`) e `org.junit.platform:junit-platform-launcher` (`testRuntimeOnly`, versão **não declarada**, resolvida em **1.10.2**). O **grafo resolvido** do `:desktop:testRuntimeClasspath` tem **10 nós** — **9 com jar** (os 3 declarados + `junit-jupiter-api`/`-params`/`-engine`, `junit-platform-commons`/`-engine` e `org.opentest4j:opentest4j:1.3.0`) + `org.junit:junit-bom:5.10.2` só como restrição (POM, sem jar). O `runtimeClasspath` do `:desktop` tem **1** módulo e **zero** transitivas. Justificativa escrita — problema, alternativas e custo de manutenção — na §6.1 de `docs/PLANO_DESENVOLVIMENTO.md`. Biblioteca nova sem essa justificativa registrada não entra |
 
 Comandos da casa:
 

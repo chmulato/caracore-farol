@@ -682,10 +682,11 @@ futuro é declarado como tal, nunca com hash inventado.
   **proposto**, e `AGENTS.md` §5 passou a ter duas linhas novas — idempotência de
   gravação (existe) × fila de reenvio (contrato), e "nenhum adaptador de produto
   vive neste repositório".
-- Tamanhos e hashes medidos nesta passada, todos com **zero linhas removidas**:
-  `AGENTS.md` 245 linhas / 16.631 B / `sha256 c493cc966959…` (+35; era 209 /
-  13.529); `README_nerd.md` 517 linhas / 30.493 B / `sha256 7bdbc4fe1e32…` (+44;
-  era 472 / 26.645); `docs/PLANO_DESENVOLVIMENTO.md` 380 linhas / 25.969 B /
+- Tamanhos e hashes medidos nesta passada, todos com **zero linhas removidas**
+  (contagem por `wc -l`, corrigida de +1 na passada que fecha D1/D2/D3):
+  `AGENTS.md` 244 linhas / 16.631 B / `sha256 c493cc966959…` (+35; era 209 /
+  13.529); `README_nerd.md` 516 linhas / 30.493 B / `sha256 7bdbc4fe1e32…` (+44;
+  era 472 / 26.645); `docs/PLANO_DESENVOLVIMENTO.md` 379 linhas / 25.969 B /
   `sha256 10a06f2f44a3…` (+57; era 322 / 18.760). Ordem das seções conferida por
   lista de cabeçalhos (`grep -n '^#'`): no plano, 4.1 e 4.2 dentro da seção 4 e
   antes da 5; na especificação, 3.3 e 4.4 nos lugares certos.
@@ -760,11 +761,13 @@ futuro é declarado como tal, nunca com hash inventado.
 - Nada de código alterado: nenhum `.java` tocado, nenhuma dependência nova, os
   nomes `RoteadorDeEnvelopes`, `FilaDeReenvio`, `GeradorDeIdentificador`,
   `PonteSpp`, `CanalTcp`, `CanalSmtpImaps` e `SmsNativo` continuam **propostos**.
-- Tamanhos e hashes medidos, todos com **zero linhas removidas** (+89 no total):
-  `AGENTS.md` 268 linhas / 18.411 B / `sha256 af45ba704ac9…` (+23; era 245 /
-  16.631); `README_nerd.md` 542 linhas / 32.621 B / `sha256 d93ea1ceabb1…` (+25;
-  era 517 / 30.493); `docs/PLANO_DESENVOLVIMENTO.md` 421 linhas / 29.592 B /
-  `sha256 d219d7a215c0…` (+41; era 380 / 25.969). Ordem conferida: §4.1, §4.2,
+- Tamanhos e hashes medidos, todos com **zero linhas removidas** (+89 no total;
+  contagem por `wc -l` — os números desta entrada foram corrigidos de +1 na
+  passada que fecha D1/D2/D3): `AGENTS.md` 267 linhas / 18.411 B /
+  `sha256 af45ba704ac9…` (+23; era 244 / 16.631); `README_nerd.md` 541 linhas /
+  32.621 B / `sha256 d93ea1ceabb1…` (+25; era 516 / 30.493);
+  `docs/PLANO_DESENVOLVIMENTO.md` 420 linhas / 29.592 B /
+  `sha256 d219d7a215c0…` (+41; era 379 / 25.969). Ordem conferida: §4.1, §4.2,
   §4.3 antes da §5 no plano; §4.1 e §4.2 antes da §5 em `AGENTS.md`; §3.1 a §3.4
   antes da §4 na especificação.
 - Vitrine leiga intocada: `git diff -- README.md docs/index.html` = **vazio**, com
@@ -778,4 +781,87 @@ futuro é declarado como tal, nunca com hash inventado.
   não foi escrita; os ensaios das quatro vantagens dependem de F1–F3 e de
   aparelho real, então estão registrados como **critério de pronto**, não como
   resultado; `README_nerd.md` e `docs/REGISTRO.md` seguem sem cabeçalho SPDX.
+- Commit assinado e push: registrados na entrada seguinte.
+
+## 2026-12-14 — Achados D1, D2 e D3 do validador: alcance das frentes, contagem de dependências e régua de linhas
+
+- Fechamento da entrada anterior: `f8e8948` foi enviado (`3cd48eb..f8e8948`,
+  avanço rápido), `origin/master` == `HEAD`, `git status --short` = 0 linhas,
+  censo commit a commit = **32/32** com `Signed-off-by:` e Pages `building` →
+  `built` (20:06:02Z). No ar, batendo byte a byte com os blobs do `HEAD` (CRLF
+  normalizado): `/` = 18.904 B (`f42f46a945e1`), `/REGISTRO.md` = 49.908 B
+  (`5dc396ccd399`), `/PLANO_DESENVOLVIMENTO.md` = 29.592 B (`d219d7a215c0`), com
+  as quatro linhas de vantagem e o título desta casa de entradas presentes no
+  arquivo servido.
+- **D1 — alcance das frentes.** A §3.4 da especificação dizia "recurso novo
+  precisa apontar para uma das quatro vantagens ou para uma frente **F1–F3**", o
+  que contradizia a §4.1 do plano (F4 é a frente de dependências) e o `AGENTS.md`
+  (§4.2 e §7 já em **F1–F4**). Corrigido para **F1–F4**, com a ressalva escrita
+  na mesma linha: onde o texto trata estritamente de **código de produto** —
+  laço automático, fila, transporte — o recorte continua **F1–F3**, porque F4 não
+  gera código de produto. Essa segunda ocorrência foi preservada de propósito na
+  linha da frente F4 do plano ("nenhuma dependência nova prevista para F1–F3").
+  Census por token depois da correção (`grep -o`): `README_nerd.md` **2**×`F1–F4`
+  e **1**×`F1–F3`; `AGENTS.md` **3**×`F1–F4` e **0**×`F1–F3`;
+  `docs/PLANO_DESENVOLVIMENTO.md` **5**×`F1–F4` e **1**×`F1–F3` — esta única
+  ocorrência é a da linha da frente F4, no sentido de código de produto.
+- **D2 — duas contagens que o texto misturava.** Medido de novo em
+  2026-12-14 com `./gradlew :desktop:dependencies --configuration
+  runtimeClasspath` e `testRuntimeClasspath`, o equivalente em `:android`, e os
+  POMs lidos em `~/.gradle/caches/modules-2/files-2.1`:
+  - **3 coordenadas declaradas**: `org.xerial:sqlite-jdbc:3.51.2.0`,
+    `org.junit.jupiter:junit-jupiter:5.10.2`,
+    `org.junit.platform:junit-platform-launcher` (sem versão).
+  - **10 nós no grafo resolvido** de `:desktop:testRuntimeClasspath` = **9 com
+    jar** + `org.junit:junit-bom:5.10.2` (só restrição, **sem jar**). Os seis
+    transitivos que não aparecem em nenhum `build.gradle`:
+    `junit-jupiter-api`, `junit-jupiter-params`, `junit-jupiter-engine`
+    (**5.10.2**) e `junit-platform-commons`, `junit-platform-engine` (**1.10.2**),
+    mais `org.opentest4j:opentest4j:1.3.0`.
+  - **1 módulo** no `:desktop:runtimeClasspath`, **zero** transitivas (é o único
+    item que chega ao produto); **9 nós / 8 com jar** no
+    `:android:testRuntimeClasspath`, que não tem SQLite.
+  - Licenças lidas no POM em cache: **Apache-2.0** (SQLite) e **EPL-2.0** nos
+    seis itens da família JUnit + a BOM. **Lacuna declarada:** de
+    `org.opentest4j:opentest4j` o cache tem **apenas o jar**, nenhum POM, então a
+    licença **não foi lida** aqui — fica escrita como pendência, enquanto o escopo
+    é só teste.
+  - Os textos foram reescritos para nunca mais dizer "3 artefatos no grafo
+    resolvido": `AGENTS.md` §2, a linha da frente F4 e a **§6.1 do plano** (agora
+    com tabela das duas contagens) e a **§6.1 da especificação** (declaradas ×
+    resolvidas). A frase "Não há quarto artefato no build" virou "**não há quarta
+    coordenada declarada** — o que existe além das três é resolução, não
+    escolha". **Nenhum `build.gradle` foi alterado**: `git diff --name-only
+    -- '*build.gradle'` = **0 arquivos**.
+- **D3 — régua de contagem de linhas.** As duas últimas entradas gravaram linhas
+  por quebras-de-linha **+1**, o que conta uma linha fantasma quando o arquivo
+  termina em `\n`: `245/517/380` eram **244/516/379** e `268/542/421` eram
+  **267/541/420**. Corrigido nas duas entradas e adotada a régua única da casa:
+  **linha = `wc -l`**. A verificação histórica confirma que as entradas anteriores
+  não tinham o desvio — `git show <sha>:<arquivo> | wc -l` em `3e81dd5` devolve
+  **185/434/213** e em `ebc0166` devolve **209/472/322**, exatamente os números
+  gravados. Os deltas `+N` (numstat do Git) nunca dependeram da régua e continuam
+  batendo: 244 + 23 = 267, 516 + 25 = 541, 379 + 41 = 420.
+- Tamanhos e hashes re-medidos nesta passada, com a régua `wc -l`, **depois** de
+  aplicadas as três correções nos documentos técnicos: `AGENTS.md` **267** linhas
+  / 18.813 B / `sha256 9b8029f310ae…`; `README_nerd.md` **566** / 34.163 B /
+  `sha256 342b60c4e012…`; `docs/PLANO_DESENVOLVIMENTO.md` **441** / 31.558 B /
+  `sha256 52dc924b1596…`. Diff desta passada nos três documentos técnicos, pelo
+  numstat do Git: `AGENTS.md` **1/1**, `README_nerd.md` **27/2**,
+  `docs/PLANO_DESENVOLVIMENTO.md` **33/12** — as remoções são linhas reescritas,
+  conferidas par a par, nenhuma afirmação perdida. As linhas e o `sha256` **deste
+  arquivo** ficam para a entrada seguinte: medir o registro depois de escrever
+  nele desloca o próprio número (autorreferência), então a régua da casa é
+  gravar o tamanho dos arquivos **antes** de editar o registro.
+- Vitrine leiga intocada: `git diff -- README.md docs/index.html` = **vazio**, com
+  varredura dos 19 termos proibidos em texto visível = **0** nos dois. UTF-8 sem
+  BOM, sem mojibake e sem caractere invisível nos quatro documentos; SPDX
+  `GPL-3.0-or-later` em `AGENTS.md` e no plano; **25/25** fontes Java com SPDX;
+  nenhum `.java` e nenhum `build.gradle` alterados.
+- Suíte forçada: `./gradlew test build --rerun-tasks --no-build-cache` =
+  `BUILD SUCCESSFUL` com **8 actionable tasks: 8 executed**, soma dos XML =
+  **29 casos, 0 falhas, 0 erros**.
+- Pendências declaradas: licença de `opentest4j` não lida (sem POM em cache);
+  `README_nerd.md` e `docs/REGISTRO.md` seguem sem cabeçalho SPDX; as contagens
+  de grafo envelhecem com o build — re-medir ao tocar versão de dependência.
 - Commit assinado e push: registrados na entrada seguinte.

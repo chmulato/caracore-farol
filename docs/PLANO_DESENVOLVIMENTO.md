@@ -222,7 +222,7 @@ fontes Java, 29 casos) e a prova que fecha cada frente. Nome de classe aqui é
 | **F1 — contrato agnóstico e sinalização bidirecional** | `GeradorDeIdentificador` e `RoteadorDeEnvelopes` em `ponte/`: fonte única do `identificador`, laço que grava, devolve `ACK` com o **mesmo** `identificador` e atende `PING` sem intervenção. Um só roteador servindo SPP, TCP, correio e SMS — o transporte chama o roteador, o roteador não conhece transporte | `EnvelopePonte` valida os quatro campos (corpo ≤ 2.048 B, `identificador` `[A-Za-z0-9._-]{1,64}`); `CodificadorSpp` é simétrico; `BaseFarol.registrar` usa `INSERT OR IGNORE` e devolve `true`/`false`. **Não há** gerador de identificador nem laço automático: censo `UUID`, `ThreadLocalRandom`, `tentativa`, `backoff`, `reenvio` = **0 ocorrências** em `desktop/src` e `android/src` | 1 (contrato interno do painel) → 2 (laço em aparelho real) | teste com duas instâncias do roteador trocando o mesmo envelope 3×: **1** registro na base e **1** `ACK` por `identificador`; suíte cresce sem regressão dos 29 casos |
 | **F2 — camadas de transporte aberto** | `PonteSpp` (abrir enlace pareado + reconexão com espera crescente) em `:desktop/ponte/`; `CanalTcp` + descoberta **mDNS/DNS-SD** reusando `CodificadorSpp` **sem mudar o envelope**; `CanalSmtpImaps` implementando os dois métodos de `CanalDeCorreio`; no `:android`, `SmsNativo` levando **resumo + `identificador`** dentro do orçamento de 140 octetos | só contrato: interface `CanalDeCorreio` tem `enviar`/`receber`, `RastreadorCorreio` monta e filtra pelo marcador do assunto; **zero** cliente SMTP/IMAPS, **zero** soquete, **zero** rotina de telefonia | 2 (camada 1) → 3 (camadas 2 e 3) | o mesmo quadro percorre os quatro canais e o `identificador` chega **idêntico**; nenhum campo de produto aparece no quadro, no SQL ou no assunto |
 | **F3 — fila local, política de fallback e telemetria visual** | `FilaDeReenvio` sobre a base WAL com estado por envelope (`PENDENTE`/`ENVIADO`/`CONFIRMADO`), teto de tentativas com espera crescente e escolha de rota por disponibilidade medida (serial → LAN → correio → SMS); transição de `EstadoDoFarol` **dirigida por fato** do enlace, com contagem do dia lida por `BaseFarol.total`/`ultimos` | `BaseFarol` abre SQLite com `journal_mode=WAL`, `synchronous=NORMAL`, `busy_timeout=5000` e índice único no identificador; `EstadoDoFarol` tem `AZUL`/`AMARELO`/`VERMELHO` com `CoresDoFarol.corDo`; **não existe** fila, política de reenvio nem relógio de transição | 1 (fila e cor) → 2 (rota alternativa) → 3 (contingência) | cair a rota ativa **não** perde envelope (nada marcado como confirmado sem `ACK`); reentrega não duplica; a cor muda só por fato medido, provado em teste headless do pintor |
-| **F4 — justificativa formal das dependências (D2)** | manter a §6.1 como portão: cada artefato com problema resolvido, alternativas consideradas, custo de manutenção e licença lida no POM | **fechada em `ebc0166`**: inventário medido de **3** artefatos (`sqlite-jdbc 3.51.2.0` Apache-2.0; `junit-jupiter 5.10.2` e `junit-platform-launcher` 1.10.2 EPL-2.0) | contínua | nenhuma dependência nova prevista para F1–F3: TCP/mDNS pela JDK (`java.net`), SPP e SMS pela API da plataforma; se isso mudar, abre item na §6.1 **antes** de entrar no build |
+| **F4 — justificativa formal das dependências (D2)** | manter a §6.1 como portão: cada artefato com problema resolvido, alternativas consideradas, custo de manutenção e licença lida no POM | **fechada em `ebc0166`**: **3 coordenadas declaradas** (`sqlite-jdbc 3.51.2.0` Apache-2.0; `junit-jupiter 5.10.2`; `junit-platform-launcher` 1.10.2, EPL-2.0) num **grafo resolvido de 10 nós** do `:desktop:testRuntimeClasspath` (9 com jar + a BOM só restrição), detalhadas na §6.1 | contínua | nenhuma dependência nova prevista para F1–F3: TCP/mDNS pela JDK (`java.net`), SPP e SMS pela API da plataforma; se isso mudar, abre item na §6.1 **antes** de entrar no build |
 
 D1 (direcionalidade) e D2 (dependências) chegaram a este ponto assim: D1 foi
 declarado nos três documentos técnicos em `ebc0166` e vira **código** na frente
@@ -308,8 +308,9 @@ deste plano e em `AGENTS.md`.
 ## 6. Portões de qualidade
 
 - `./gradlew test` sem falhas nem erros; `./gradlew build` limpo.
-- Nenhuma dependência nova sem justificativa neste plano (seção 6.1, com o
-  inventário medido das três que já existem).
+- Nenhuma dependência nova sem justificativa neste plano (seção 6.1, com as
+  **3 coordenadas declaradas** justificadas item a item e o **grafo resolvido de
+  10 nós** listado).
 - Tipo novo de envelope só entra com **direção declarada** (Vagalume → Farol,
   Farol → Vagalume ou ambos) e com o comportamento do receptor escrito na
   seção 3.3.
@@ -332,14 +333,33 @@ deste plano e em `AGENTS.md`.
 ### 6.1 Justificativa escrita das dependências externas existentes
 
 A regra da seção 1 exige, para cada biblioteca externa, **problema resolvido**,
-**alternativas consideradas** e **custo de manutenção**. O inventário abaixo foi
-medido no grafo resolvido do Gradle (`./gradlew :desktop:dependencies
---configuration runtimeClasspath` e `testRuntimeClasspath`, e o equivalente em
-`:android`) em 2026-12-14, lendo as licenças dos POMs em cache.
+**alternativas consideradas** e **custo de manutenção**. A medição de
+2026-12-14 usou `./gradlew :desktop:dependencies --configuration
+runtimeClasspath` e `testRuntimeClasspath`, o equivalente em `:android`, e a
+leitura dos POMs em `~/.gradle/caches/modules-2/files-2.1`.
 
-**Inventário medido: 3 artefatos.** Dois foram nomeados na auditoria; o terceiro
-(`junit-platform-launcher`) aparece no grafo e passa a ter justificativa própria.
-Não há quarto artefato no build.
+**Duas contagens, e elas não são a mesma coisa:**
+
+| O que se conta | Número medido | Composição |
+| --- | --- | --- |
+| **Coordenadas declaradas** nos arquivos Gradle | **3** | `org.xerial:sqlite-jdbc:3.51.2.0` (`implementation`, só `:desktop`), `org.junit.jupiter:junit-jupiter:5.10.2` (`testImplementation`, os dois módulos) e `org.junit.platform:junit-platform-launcher` (`testRuntimeOnly`, **sem versão**) |
+| **Nós do grafo resolvido** em `:desktop:testRuntimeClasspath` | **10** | os 3 declarados + **6** transitivos de teste (`junit-jupiter-api`, `-params`, `-engine` em 5.10.2; `junit-platform-commons`, `junit-platform-engine` em 1.10.2; `org.opentest4j:opentest4j:1.3.0`) + `org.junit:junit-bom:5.10.2`, que aparece como **restrição** e tem só POM |
+| **Artefatos com jar** nessa mesma classe de execução | **9** | os 10 nós menos a BOM (sem jar) |
+| **`:desktop:runtimeClasspath`** (o que é distribuído) | **1** | apenas `sqlite-jdbc`, **zero** transitivas |
+| **`:android:testRuntimeClasspath`** | **9 nós / 8 com jar** | idem ao do `:desktop`, sem SQLite |
+
+**Nada disso muda o inventário de escolha da casa:** os **seis** transitivos e a
+BOM vêm do `org.junit:junit-bom` importado pelo próprio Jupiter, só em escopo de
+teste, e nenhum deles entra no produto. A auditoria nomeou duas coordenadas; a
+terceira (`junit-platform-launcher`) é declarada no build sem versão e passou a
+ter justificativa própria abaixo. **Não há quarta coordenada declarada** — o que
+existe além das três é resolução, não escolha.
+
+Os três itens declarados seguem justificados um a um abaixo; os transitivos de
+teste estão cobertos pela mesma família (EPL-2.0 lida no POM), exceto
+`org.opentest4j:opentest4j`, cujo **POM não está no cache** local (só o jar),
+então a licença **não foi lida** aqui e fica como lacuna declarada — irrelevante
+enquanto o escopo for só teste, a conferir se um dia for distribuído.
 
 #### `org.xerial:sqlite-jdbc:3.51.2.0` — `implementation`, só em `:desktop`
 
@@ -359,8 +379,9 @@ Não há quarto artefato no build.
   abstração pesada para o volume real do Farol e traria dependências transitivas
   novas; (5) JNI próprio contra o SQLite — custo de manutenção inaceitável.
 - **Custo de manutenção:** uma linha de versão fixa no `desktop/build.gradle`.
-  O grafo de execução do `:desktop` traz **somente** este artefato, sem
-  transitivas. O `BaseFarolTest` abre SQLite real em diretório temporário, então
+  O `runtimeClasspath` do `:desktop` traz **somente** este artefato medido, com
+  **zero** transitivas — é também o único item que chega ao produto. O
+  `BaseFarolTest` abre SQLite real em diretório temporário, então
   troca de versão é validada pela própria suíte. Risco específico declarado: o
   jar embuta bibliotecas nativas por plataforma — trocar JDK ou sistema
   operacional exige re-medir (inclusive no empacotamento). Licença lida no POM:
