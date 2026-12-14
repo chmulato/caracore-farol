@@ -452,11 +452,16 @@ futuro é declarado como tal, nunca com hash inventado.
 ## 2026-12-14 — Exatidão de números, destinos e ficha da casa
 
 - A entrada anterior fechou em `0fdcd20` (`4087ac2..0fdcd20`, avanço rápido), com
-  `origin/master` == `HEAD`, 52/52 commits assinados, árvore limpa e os três
+  `origin/master` == `HEAD`, 26/26 commits assinados, árvore limpa e os três
   arquivos batendo byte a byte com o índice no ar: `/` = 18.242 B
   (`78b1a41b…`), `/robots.txt` = 75 B (`42b910c4…`), `/sitemap.xml` = 636 B
   (`3b98d2ee…`). O registro de build do Pages continuou apontando o rótulo de
   commit antigo; a prova do conteúdo servido é o hash, não o rótulo.
+- Correção de medida própria: a versão inicial desta linha dizia `52/52` commits
+  assinados. O censo commit a commit dá **26 commits até `0fdcd20`, 26 com
+  `Signed-off-by:`** (e 27/27 após este). O denominador de 52 vinha de um
+  instrumento que contava registros vazios do formato do Git, não commits; a
+  conclusão de assinatura integral não muda.
 - `docs/index.html`: contagem de testes corrigida de 28 para **29** (estado real
   da suíte), data visível do rodapé de 2026-12-13 para **2026-12-14** (mesma do
   `dateModified` e do `lastmod`) e título encurtado de 82 para **57**
